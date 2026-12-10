@@ -162,6 +162,9 @@ mod tests {
         assert!(mode.contains(TermMode::BRACKETED_PASTE | TermMode::SGR_MOUSE));
         assert!(mode.contains(TermMode::FOCUS_IN_OUT) && keys::wants_mouse(mode));
         assert_eq!(screen.title(), Some("mi sesion"));
+        // Lo que la consola de Windows pone sola no cuenta como título.
+        screen.feed(b"\x1b]0;C:\\Windows\\system32\\cmd.EXE\x07");
+        assert_eq!(screen.title(), None);
     }
 
     #[test]

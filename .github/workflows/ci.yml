@@ -59,4 +59,5 @@ jobs:
       - name: Compilar
         run: cargo build --workspace --all-targets
       - name: Pruebas
-        run: cargo test --workspace
+        # Todas, aunque alguna falle: así una pasada dice todo lo que falta.
+        run: cargo test --workspace --no-fail-fast

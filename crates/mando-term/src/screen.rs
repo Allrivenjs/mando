@@ -400,9 +400,10 @@ impl Screen {
         self.term.scroll_display(Scroll::Bottom);
     }
 
-    /// El título que el programa le puso a su terminal.
+    /// El título que el programa le puso a su terminal. El que la consola
+    /// de Windows pone por su cuenta al arrancar no lo dijo el programa.
     pub fn title(&self) -> Option<&str> {
-        self.title.as_deref()
+        self.title.as_deref().filter(|title| !is_program_path(title))
     }
 
     /// Si sonó la campana desde la última vez que se preguntó.
@@ -413,5 +414,49 @@ impl Screen {
     /// Lo que el programa mandó a copiar al portapapeles.
     pub fn take_copied(&mut self) -> Vec<String> {
         std::mem::take(&mut self.copied)
+    }
+}
+
+/// Si el título es la ruta de un programa de Windows (`C:\…\cmd.exe`, con
+/// «Administrador: » delante si corre con privilegios): es lo que su consola
+/// pone mientras el programa no dice otra cosa.
+fn is_program_path(title: &str) -> bool {
+    let Some(colon) = title.find(":\\").filter(|at| *at > 0) else {
+        return false;
+    };
+    let Some((before, drive)) = title[..colon].split_at_checked(colon - 1) else {
+        return false;
+    };
+    let from_a_drive = drive.chars().all(|c| c.is_ascii_alphabetic())
+        && (before.is_empty() || before.ends_with(": "));
+    let program = title.len() >= 4
+        && title.get(title.len() - 4..).is_some_and(|end| end.eq_ignore_ascii_case(".exe"));
+    from_a_drive && program
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_title_a_windows_console_gives_on_its_own_is_not_a_title() {
+        for given in [
+            r"C:\Windows\system32\cmd.EXE",
+            r"C:\Program Files\PowerShell\7\pwsh.exe",
+            r"Administrador: C:\Windows\System32\cmd.exe",
+        ] {
+            assert!(is_program_path(given), "{given}");
+        }
+        let said = [
+            "proyecto · prueba",
+            "✳ ordenar las pruebas",
+            r"vim C:\notas.txt",
+            "a: b.exe",
+            "é:\\x.exe",
+            "",
+        ];
+        for title in said {
+            assert!(!is_program_path(title), "{title}");
+        }
     }
 }
