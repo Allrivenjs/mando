@@ -48,6 +48,9 @@ pub mod kind {
     pub const INFO: u8 = b'N';
     /// Termina el programa.
     pub const KILL: u8 = b'K';
+    /// Quien miraba se va. Decirlo no depende de que cerrar la conexión se
+    /// note al otro lado, que en Windows puede tardar.
+    pub const DETACH: u8 = b'D';
     /// La pantalla entera: tamaño y lo que la reproduce.
     pub const SCREEN: u8 = b'S';
     /// Lo que el programa acaba de escribir.
@@ -453,6 +456,10 @@ pub fn serve(spec: Spec) -> Result<i32> {
                     return;
                 }
                 while let Ok((kind, payload)) = read_frame(&mut reader) {
+                    // Se despidió: no hay más que leerle.
+                    if kind == kind::DETACH {
+                        break;
+                    }
                     if tx.send(Msg::Frame(id, kind, payload)).is_err() {
                         return;
                     }
@@ -559,6 +566,9 @@ impl Link {
                     kind::EXIT => {
                         let code = payload.first_chunk::<4>().map(|b| i32::from_le_bytes(*b));
                         state.exit.store(code.unwrap_or(0), Ordering::Relaxed);
+                        // Es lo último que dice un guardián: no hace falta
+                        // esperar a que la conexión se cierre.
+                        break;
                     }
                     _ => {}
                 }
@@ -634,9 +644,12 @@ impl Link {
 }
 
 impl Drop for Link {
-    /// Dejar de mirar no cierra el programa: solo suelta la conexión.
+    /// Dejar de mirar no cierra el programa: solo suelta la conexión. Se
+    /// despide antes, y cierra solo su mitad: el guardián cierra la otra al
+    /// enterarse, y con eso termina el hilo que leía de él.
     fn drop(&mut self) {
-        let _ = self.writer.shutdown(Shutdown::Both);
+        let _ = self.writer.write_all(&frame(kind::DETACH, &[]));
+        let _ = self.writer.shutdown(Shutdown::Write);
     }
 }
 
