@@ -1,0 +1,27 @@
+[package]
+name = "mando-adapters"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Lo que mando sabe leer de cada agente"
+
+# Un adaptador por agente, cada uno detrás de su feature: quitar un agente es
+# quitar su feature; agregar uno es un archivo nuevo y una línea en lib.rs.
+[features]
+default = ["claude", "codex", "gemini", "opencode", "cursor"]
+claude = []
+codex = []
+gemini = []
+opencode = []
+cursor = []
+
+[dependencies]
+mando-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

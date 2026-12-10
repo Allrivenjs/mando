@@ -1,0 +1,29 @@
+name: Error
+description: Algo no funciona como dice la documentación
+labels: [error]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó
+      description: Qué hiciste, qué esperabas y qué viste.
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema y terminal
+      placeholder: "Windows 11, Windows Terminal 1.21 · Arch Linux, kitty 0.51"
+    validations:
+      required: true
+  - type: input
+    id: agente
+    attributes:
+      label: Agente y versión
+      placeholder: "Claude Code 2.1, Codex 0.50…"
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Salida de `mando doctor`
+      description: Revisa antes que no lleve rutas ni nombres que no quieras hacer públicos.
+      render: text

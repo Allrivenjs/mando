@@ -1,0 +1,21 @@
+[package]
+name = "mando-term"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "La terminal embebida de mando"
+
+[dependencies]
+anyhow.workspace = true
+alacritty_terminal = "0.26"
+portable-pty = "0.9"
+ratatui.workspace = true
+terminput = "0.5"
+terminput-crossterm = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+[dev-dependencies]
+tempfile.workspace = true

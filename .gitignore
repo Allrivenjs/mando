@@ -1,0 +1,9 @@
+/target
+# Editores y sistema
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+# Sesiones y ajustes locales de agentes
+.claude/

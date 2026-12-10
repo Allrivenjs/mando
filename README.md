@@ -1,0 +1,695 @@
+# mando
+
+[![CI](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml/badge.svg)](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml)
+
+Un tablero para tus terminales con agentes de IA (Claude Code, Codex,
+opencode, Gemini CLI y Cursor): qué sesiones tienes, en qué proyecto y grupo
+de trabajo, cuáles están abiertas, cuánto han gastado, y un comando para
+reabrir lo que tenías abierto antes de apagar.
+
+![La ventana de mando: la lista de sesiones y dos de ellas a la vista](docs/vista/ventana-4-dos-sesiones.png)
+
+mando lee lo que cada agente ya guarda en disco: no lo ejecuta para
+consultarlo, no usa la red y no toca credenciales. Las sesiones se abren de
+dos maneras:
+
+- **En la ventana de mando** (`mando ventana`): todas en una sola pantalla,
+  con la lista al lado. Corre en cualquier terminal y es la manera de usarlo
+  en Windows. Ver [La ventana única](#la-ventana-única).
+- **En kitty** (Linux): cada sesión en su ventana o pestaña de kitty, que
+  mando abre, enfoca y lee por control remoto.
+
+> **In English.** mando is a dashboard for the terminal sessions of AI coding
+> agents (Claude Code, Codex, opencode, Gemini CLI, Cursor). It lists every
+> session by project and work group, shows which ones are open, what they
+> cost and how much memory they hold, reopens what was open before a reboot,
+> and can host the agents inside a single window with a session list beside
+> them. It only reads what the agents already store on disk. The interface
+> and the documentation are in Spanish; issues in English are welcome.
+
+## Qué funciona en cada sistema
+
+| | Linux | Windows |
+| --- | --- | --- |
+| Listar, buscar y agrupar sesiones; uso y costo | sí | experimental |
+| La ventana de mando, con las sesiones dentro | sí | experimental |
+| Sesiones en ventanas de kitty, barra lateral en kitty | sí | no: kitty no existe allí |
+| El vigilante que anota qué está abierto | servicio de systemd | arranca con tu sesión |
+| Memoria de cada sesión | exacta (PSS) | aproximada |
+
+Linux es donde mando se usa a diario. **Windows es nuevo**: qué está
+comprobado y qué no, cómo funciona allí y sus límites están en
+[docs/windows.md](docs/windows.md). En macOS debería compilar, pero nadie lo
+ha probado y el vigilante habría que lanzarlo a mano (`mando watch`).
+
+## Instalar
+
+Hace falta [Rust](https://rustup.rs) estable y reciente (se desarrolla con
+1.100).
+
+### Linux
+
+```sh
+cargo install --git https://github.com/Allrivenjs/mando mando
+mando setup --dry-run   # muestra qué cambiaría
+mando setup             # lo aplica
+mando doctor            # revisa que todo quedó bien
+```
+
+Desde una copia del repositorio: `cargo install --path crates/mando`.
+
+`mando setup` hace tres cosas fuera del proyecto, y `mando setup --remove` las
+deshace:
+
+1. Crea `~/.config/mando/config.toml` si no existe.
+2. Escribe `~/.config/kitty/mando.conf` (socket de control remoto y la tecla
+   `ctrl+shift+f9`) y agrega `include mando.conf` al final de `kitty.conf`.
+   Antes guarda una copia en `kitty.conf.antes-de-mando`. El socket solo lo
+   crean los kitty que abras después; para los ya abiertos, ver abajo.
+3. Instala y arranca `mando.service` (systemd de usuario), que corre
+   `mando watch`: cada 20 s anota qué sesiones están abiertas. Sin él, mando
+   solo sabe qué había abierto la última vez que lo usaste.
+
+Sin kitty, pon `host = "mando"` en `[terminal]` de la configuración y usa
+`mando ventana`.
+
+### Los kitty que ya tenías abiertos
+
+No hace falta cerrarlos. Sus sesiones ya aparecen en mando (se leen del
+agente, no de kitty) y se restauran igual. Lo que les falta es el socket:
+kitty solo lo crea al arrancar, así que mando no puede leer su pantalla,
+escribirles ni saltar a la pestaña exacta. Para dárselo sin cerrarlos, después
+de `mando setup`, en una ventana de cada kitty:
+
+1. `ctrl+shift+f5` recarga la configuración;
+2. `ctrl+shift+f9` lanza `mando kitty-bridge`, un proceso pequeño que ofrece
+   ese socket hasta que el kitty se cierra.
+
+Pulsa la primera antes que la segunda: sin recargar, `ctrl+shift+f9` le llega
+al programa de esa ventana. `mando doctor` dice qué kitty siguen sin control.
+Si tu escritorio deja libre `ctrl+shift+esc`, también sirve abrir con esa
+tecla la consola de kitty y pegar la línea `launch …` de `mando.conf`.
+
+### Windows
+
+En PowerShell, con Rust para MSVC instalado:
+
+```powershell
+cargo install --git https://github.com/Allrivenjs/mando mando
+mando setup --dry-run   # muestra qué cambiaría
+mando setup             # lo aplica
+mando ventana           # la lista de sesiones y los agentes, en una ventana
+```
+
+Allí `mando setup` crea `%APPDATA%\mando\config.toml` y deja anotado el
+vigilante para que arranque al iniciar tu sesión (y lo lanza en el momento,
+sin ventana). `mando setup --remove` lo quita. Antes de usarlo, lee
+[docs/windows.md](docs/windows.md): dice qué falta por comprobar.
+
+## Uso
+
+`mando` sin argumentos abre la interfaz.
+
+| Tecla | Acción |
+| --- | --- |
+| `↑ ↓` `j k` | moverse por las sesiones |
+| `← →` `h l` `tab` | cambiar de grupo |
+| `enter` | enfocar la sesión si está abierta; si no, reanudarla |
+| `n` | sesión nueva en el proyecto seleccionado |
+| `r` | restaurar lo que estaba abierto en el último apagado |
+| `c` · `C` | programar que se escriba «continua» en la sesión · quitarlo; ver [Continúa](#continúa) |
+| `/` | buscar |
+| `a` | filtrar por agente |
+| `m` | mover el proyecto a otro grupo |
+| `p` · `x` · `H` | fijar arriba · ocultar · ver las ocultas |
+| `u` | uso de tokens (`b` cambia el desglose, `t` el período) |
+| `d` | tablero de consumo, con gráficas (`t` día, semana o mes; `m` qué se mide) |
+| `R` | releer las sesiones del disco |
+| `?` · `q` | ayuda · salir |
+
+`●` abierta (verde te espera, amarillo trabaja, rojo pide respuesta) · `◐` por
+restaurar · `★` fijada. El color nunca va solo: al lado está la palabra.
+
+Los colores son los de tu terminal: mando usa los 16 colores del tema y, con
+kitty, calcula a partir del fondo y del texto los tonos que el tema no trae
+(texto secundario, fila elegida, bordes), de modo que el texto secundario
+llegue a un contraste de 4,5 a 1 también sobre la fila elegida. Si cambias de
+tema, la interfaz cambia con él. Con una terminal angosta se van primero las
+columnas de tokens y costo, después grupo, agente y proyecto.
+
+La columna `mem` y la franja de abajo dicen cuánta memoria ocupa cada agente y
+cuánto le queda de sus cupos; ver [Memoria y cupos](#memoria-y-cupos).
+
+A la derecha del título de cada sesión abierta va lo que el agente está
+usando en ese momento (`▸ vercel deploy 3m`), y debajo, con `↳`, los
+subagentes que lanzó; ver [Qué está usando cada agente](#qué-está-usando-cada-agente).
+
+Lo mismo desde la línea de comandos:
+
+```sh
+mando ls                      # sesiones recientes
+mando ls --live               # las abiertas ahora
+mando ls -g andes migración   # busca dentro de un grupo
+mando open bec8a5ea           # enfoca o reanuda (basta un prefijo del id)
+mando new ~/projects/x -a codex
+mando restore                 # reabre lo que estaba abierto al apagar
+mando restore giunti --dry-run
+mando app                     # la ventana de mando, con todo dentro
+mando usage --by model --since 30d
+mando mem                     # memoria de cada agente abierto
+mando limits                  # cuánto queda de los cupos de 5 horas y semanal
+mando peek bec8a5ea           # pantalla de una sesión abierta
+mando send bec8a5ea "continúa" --enter
+mando continua bec8a5ea 03:30 # escribe «continua» a esa hora (o +2h, o cuando vuelva el cupo)
+mando group /ruta/al/proyecto andes
+```
+
+`ls`, `usage`, `mem`, `limits` y `continua` aceptan `--json`.
+
+### Todo en una ventana
+
+(Esto es con pestañas de kitty. Para tener la barra y el chat en la misma
+pantalla, dibujados por mando, ver [La ventana única](#la-ventana-única).)
+
+Para que mando no solo te mande a las consolas sino que las tenga dentro:
+
+```toml
+[terminal]
+placement = "app"
+sidebar = true     # la lista de sesiones al lado de cada consola
+```
+
+```sh
+mando app    # abre la ventana de mando, o la trae al frente si ya existe
+```
+
+La ventana de mando es una ventana de kitty con el panel en una pestaña y cada
+sesión en la suya. Las consolas son terminales de kitty de verdad, así que los
+agentes se ven y responden igual que siempre. Lo que abras, reanudes o
+restaures queda ahí, y `enter` en el panel cambia de pestaña en vez de saltar a
+otra ventana. Hay un solo panel: abrir `mando` otra vez te lleva al que ya
+existe.
+
+Una sesión que ya estaba abierta en otro lado:
+
+- **en otra ventana del mismo kitty**: `enter` mueve su pestaña a la ventana
+  de mando, sin cerrar nada ni interrumpir al agente;
+- **en otro kitty, o en otra terminal**: una ventana no puede pasar de un
+  proceso de terminal a otro, así que el panel pregunta: `enter` te lleva a
+  donde está, `t` la trae: la cierra allá y la reanuda aquí. Si el agente
+  estaba en medio de algo, eso se corta; el panel lo avisa antes. En una
+  ventana que abriste a mano solo se termina el agente y queda tu shell.
+
+Conviene que el atajo de tu escritorio llame a `mando app`: crea la ventana
+dentro del kitty que estés usando, y entonces las sesiones de ese kitty se
+pueden traer sin reiniciarlas. Al restaurar varias sesiones, el foco se queda
+en el panel.
+
+### La barra lateral
+
+Para tener la lista de sesiones al lado del chat, sin ir y volver del panel:
+
+```toml
+[terminal]
+sidebar = true
+# sidebar_width = 30
+```
+
+Con eso, cada sesión que mando abre o enfoca lleva a su izquierda, en la misma
+pestaña, una barra angosta con lo que está en uso: abiertas, por restaurar y
+fijadas, por grupo. Hay una barra por pestaña y todas muestran la misma lista,
+así que al saltar de sesión solo se mueve la marca `▌` de la actual. El foco
+queda siempre en el chat.
+
+```sh
+mando dock      # la pone en las sesiones que ya están abiertas
+mando undock    # las quita todas
+```
+
+Se entra a la barra con un clic o con las teclas de kitty para cambiar de
+panel (`ctrl+shift+[` y `ctrl+shift+]`).
+
+| Tecla | Acción |
+| --- | --- |
+| `↑ ↓` `j k` | moverse |
+| `enter` o clic | ir a esa sesión; si no está abierta, reanudarla |
+| `esc` | volver al chat |
+| `n` | sesión nueva en el proyecto y con el agente de la sesión bajo el cursor |
+| `r` | restaurar lo que estaba abierto en el último apagado |
+| `c` · `C` | programar «continua» en la sesión elegida · quitarlo |
+| `/` | buscar entre todas las sesiones |
+| `t` | alternar entre "en uso" y "recientes" (última semana) |
+| `f` | abrir el panel completo en otra pestaña |
+| `?` · `q` | ayuda · cerrar la barra |
+
+Cada sesión abierta lleva a la derecha la memoria que ocupa, y abajo de la
+barra va, por agente, su memoria total y lo que le queda de los cupos de 5
+horas y semanal (ver [Memoria y cupos](#memoria-y-cupos)). Si la barra es muy
+baja, ese bloque se oculta para no comerse la lista.
+
+Si arrastras el borde de una barra para cambiarle el ancho, las demás toman
+ese ancho en un par de segundos y las que se abran después nacen con él; se
+recuerda entre sesiones. Cambiar el tamaño de la ventana entera no cuenta
+como elegir un ancho. `sidebar_width` es el ancho mientras no hayas elegido
+otro.
+
+La barra se cierra sola cuando se cierra su chat. Necesita un kitty con
+control remoto (ver arriba) y pasa esa pestaña al layout `splits` de kitty,
+el único que deja elegir el lado; en una pestaña que ya tenías partida en
+varios paneles eso los reacomoda.
+
+## Grupos
+
+Cada sesión pertenece al grupo de su carpeta. Se decide en este orden:
+
+1. carpetas de `ignore`: no se muestran;
+2. asignación manual (`m` en la interfaz o `mando group`), la más cercana;
+3. reglas `[[group]]` del archivo de configuración, la primera que coincide;
+4. la primera carpeta bajo una de las `roots`;
+5. `otros`.
+
+## Cómo sabe qué restaurar
+
+No depende de un aviso de apagado. `mando watch` anota cada 20 s las sesiones
+vivas. Cuando en una lectura ya no queda ninguna, o cambió el arranque del
+sistema, las que estaban vivas hasta dos minutos antes pasan a "por
+restaurar". Cerrar una sola sesión a mano no la marca.
+
+## Uso y costo
+
+Los tokens salen de las transcripciones de cada agente. El costo es el que el
+propio agente anota, sin estimaciones:
+
+- `$12.30` costo completo;
+- `$12.30+` falta una parte (el agente lo anotó antes de la última actividad,
+  o la suma incluye sesiones sin costo);
+- `—` el agente no lo reporta (Codex, Cursor).
+
+### El tablero
+
+Con `d` el panel muestra el consumo en gráficas:
+
+- arriba, las cifras del rango: tokens, costo, sesiones, lo de hoy, el
+  promedio por día, el tramo de más consumo y cuánto cambió frente al rango
+  anterior de igual largo, y cómo se reparten los tokens por tipo;
+- en medio, una columna por día (30), semana (12) o mes (12), apilada por
+  agente; `t` cambia la escala;
+- abajo, el reparto por agente, por grupo (por proyecto si estás filtrando
+  un grupo) y por modelo.
+
+`m` cambia qué se mide: todos los tokens, los tokens sin la lectura de caché
+(que es casi todo el volumen y casi nada del trabajo) o el costo. El costo
+es solo el que cada agente reporta: uno que no lo dice aparece como "no lo
+reporta", no como cero. `a` y `← →` limitan el tablero a un agente o a un
+grupo, igual que en la tabla de uso.
+
+Cada agente tiene siempre el mismo color, que no depende de quién gaste más
+ni del filtro. Son tonos fijos, medidos para distinguirse entre vecinos
+también con daltonismo, y nunca van solos: cada serie lleva su nombre y su
+valor.
+
+## Qué está usando cada agente
+
+Para cada sesión abierta mando lee el final de la transcripción del agente y
+muestra la llamada que todavía no tiene respuesta: el comando de terminal
+(`gcloud run deploy`, `vercel logs`, `gh pr list`), el archivo que lee o
+edita, la búsqueda, el servidor MCP o el subagente.
+
+- De un comando queda el programa y hasta dos palabras de subcomando. Las
+  opciones y sus valores no se muestran: pueden traer secretos.
+- `npx vercel@latest deploy` es `vercel deploy`; `sudo`, `timeout` y
+  similares se saltan; una función definida en el mismo comando cuenta como
+  lo que envuelve.
+- Si la sesión te está esperando, lo que quedó sin respuesta no se muestra
+  como en marcha.
+- El detalle de la sesión agrega lo que usó antes en ese tramo
+  (`vercel · gcloud · gh`).
+
+**Subagentes.** Los que lanza una sesión salen debajo de ella mientras
+trabajan, con su tipo, su encargo y lo que usan. En Claude Code se leen de
+la carpeta `subagents` de la sesión; en Codex, de los hilos hijos que anota
+en su base de estado. Dejan de mostrarse cuando terminan o tras 30 minutos
+sin actividad.
+
+`mando ls` agrega una columna `usando` cuando alguna sesión tiene algo en
+marcha, y `mando ls --json` trae `activity` con las llamadas y los
+subagentes.
+
+Lo saben decir Claude Code y Codex. Gemini, opencode y Cursor no dejan en
+disco qué están usando, y sus sesiones salen sin ese dato. Un comando que el
+agente dejó corriendo de fondo ya tiene respuesta en la transcripción, así
+que no aparece.
+
+## Memoria y cupos
+
+**Memoria.** Para cada sesión abierta se suma el proceso del agente y todo lo
+que lanzó (servidores MCP, comandos, subprocesos). Se usa la memoria
+proporcional (`Pss` de `/proc/<pid>/smaps_rollup`), que reparte lo compartido
+entre quienes lo comparten, así que los totales se pueden sumar sin contar dos
+veces. Lo que es del agente pero no cuelga de ninguna sesión va aparte como
+"de fondo": en Codex es el `app-server` que comparten todas sus sesiones, y
+suele ocupar más que las sesiones mismas.
+
+```
+$ mando mem
+Memoria de los agentes: 1.2G · 3.9% de 30.6G · libres 20.0G
+
+agente  sesiones  procesos  en sesiones  de fondo  total
+claude         3        15         759M       12M   771M
+codex          1         6          69M      392M   461M
+```
+
+No se cuenta lo que un agente dejó corriendo desligado de él (un servidor que
+lanzó en segundo plano y quedó huérfano), ni la memoria de la GPU.
+
+**Cupos.** mando no consulta a ningún servicio ni lee credenciales: muestra la
+última lectura que cada agente dejó en disco.
+
+| Agente | De dónde | Se actualiza |
+| --- | --- | --- |
+| Claude Code | lo que anotan los plugins Sub Meter y `limits-keeper` (`~/.claude/plugins/store/sub-meter_*.json`, `limits-keeper_*.json`) | con cada respuesta de Claude Code |
+| Codex | los `rate_limits` de sus sesiones (`~/.codex/sessions`) | con cada respuesta de Codex |
+
+Por eso el número es de la última respuesta del agente en este equipo: lo
+gastado después, o desde otra máquina, aparece con la siguiente. Pasados diez
+minutos la lectura lleva su edad al lado ("leído hace 25m"), y cuando llega la
+hora de renovación la ventana vuelve a 100% sola. Sin ninguno de esos dos
+plugins, Claude Code no deja sus cupos en disco y mando no los muestra. La
+barra muestra lo que queda: verde, amarillo por debajo de 40% y rojo por
+debajo de 15%.
+
+Sub Meter (`/plugin install sub-meter@better-claude` dentro de Claude Code)
+guarda dos ventanas, la de 5 horas y la semanal. `limits-keeper`, que viene
+con este proyecto en `claude/limits-keeper`, guarda todas las que Claude Code
+le entrega a un plugin. Hoy son esas mismas dos: comprobado con una sesión
+que usaba Fable (Claude Code 2.1.341), la ventana semanal por modelo no
+llega, así que **mando no muestra una barra de Fable**. Si una versión
+posterior la entrega (`seven_day_<modelo>`), mando la dibuja como una barra
+más, con ese nombre, sin cambiar nada. Mientras tanto `limits-keeper` no
+agrega nada a lo que ya da Sub Meter; sirve si no quieres tener Sub Meter.
+Se instala desde la carpeta del proyecto:
+
+```sh
+claude plugin marketplace add ./claude
+claude plugin install limits-keeper@mando
+```
+
+Las sesiones de Claude Code ya abiertas lo toman con `/reload-plugins`. Con
+los dos plugins puestos, de cada ventana vale la que se renueva más tarde y,
+si es la misma ventana, la cifra más alta: lo gastado solo crece, así que una
+cifra menor es una lectura vieja, aunque se haya guardado después.
+`limits-keeper` no usa la red ni lee credenciales: lo que Claude Code no le
+entrega, no hay de dónde sacarlo.
+
+## Continúa
+
+Cuando un agente se queda parado porque se le acabó el cupo, mando puede
+escribirle «continua» más tarde para que siga con lo que hacía, sin que
+tengas que estar ahí.
+
+En el panel o en la barra lateral, `c` sobre una sesión abierta pregunta
+cuándo (la barra arranca con la sesión de su pestaña ya elegida, así que desde
+el chat es pasar a la barra con `ctrl+shift+[` y pulsar `c`):
+
+- una hora, `03:30`: la próxima vez que el reloj la marque;
+- un plazo, `+2h`, `+45m`, `+1h30m`;
+- nada (solo `enter`): cuando el agente vuelva a tener cupo. mando toma la
+  hora de renovación de la misma lectura que muestra en la franja de cupos y
+  escribe un minuto y medio después. Si hay otra ventana agotada (la semanal
+  en cero), espera a esa: que vuelva la de 5 horas no alcanza.
+
+La sesión queda marcada con `↪` y la hora, en el panel y en la barra lateral,
+y el detalle dice qué se va a escribir. `C` lo quita. Una sesión tiene uno
+programado como mucho: el nuevo reemplaza al anterior.
+
+```sh
+mando continua bec8a5ea 03:30          # a esa hora
+mando continua bec8a5ea +2h            # dentro de dos horas
+mando continua codex:019a              # cuando Codex vuelva a tener cupo
+mando continua bec8a5ea 06:00 --text "sigue con lo pendiente"
+mando continua                         # qué hay programado y qué pasó con lo de hoy
+mando continua bec8a5ea --cancel
+```
+
+Sin salir del chat: `.` en vez del id es la sesión desde la que se llama a
+mando. En Claude Code y en Codex una línea que empieza con `!` ejecuta un
+comando, así que basta escribir en la entrada del agente:
+
+```
+! mando continua .          # esta sesión, cuando vuelva el cupo
+! mando continua . 03:30
+! mando continua . --cancel
+```
+
+El texto por defecto se cambia en la configuración:
+
+```toml
+[continua]
+text = "continua"
+```
+
+**Quién lo escribe.** El vigilante (`mando watch`, el servicio que instala
+`mando setup`), haya o no un panel abierto; el panel también, mientras esté
+abierto. Lo toma uno solo, así que no se escribe dos veces. Si el vigilante no
+está corriendo con esta versión, mando lo avisa al programar.
+
+**Cómo lo escribe.** Escribe el texto en la terminal de la sesión, mira la
+pantalla y pulsa Enter solo si el texto quedó a la vista. Si hay un diálogo
+abierto (un permiso, un menú de opciones), lo escrito no aparece y mando no
+pulsa Enter: un Enter a ciegas elegiría la opción que esté marcada. En ese
+caso queda anotado como no enviado, con el motivo.
+
+Lo que conviene saber:
+
+- La sesión tiene que seguir abierta en kitty a esa hora. Si el agente la
+  reanudó o la compactó y cambió de id, mando escribe en la misma ventana
+  mientras siga habiendo ahí una sesión del mismo agente.
+- Si mando no estaba corriendo a esa hora (el equipo dormía) y pasa más de
+  media hora, ya no lo escribe: a esas alturas puede haber alguien usando la
+  sesión.
+- Si en la entrada del agente había un borrador a medio escribir, el texto se
+  le suma y se envía todo junto.
+- El cupo es el de la última lectura que el agente dejó en disco: si el
+  servicio lo renueva más tarde de lo que dijo, el agente contestará otra vez
+  que no tiene cupo y habrá que programarlo de nuevo.
+
+## La ventana única
+
+Con kitty como anfitrión, la barra de mando y el chat son dos ventanas de
+kitty, y mando le pide a kitty lo que necesita. En la ventana única mando es
+el dueño de la terminal del agente: lanza el programa en un PTY propio,
+interpreta lo que escribe y lo dibuja en un panel suyo, con la barra de
+sesiones al lado. Todo vive en una sola pantalla, y mando puede dibujar
+encima, quedarse con teclas y escribirle al agente sin intermediarios.
+
+```sh
+mando ventana        # o `mando win`, en cualquier terminal
+```
+
+No toca lo que tengas abierto en kitty: esas sesiones siguen en la barra y
+`↵` salta a su ventana como siempre. Lo que se abra desde la ventana única
+(`n`, `r`, restaurar un grupo) queda embebido en ella.
+
+Para que sea lo normal, en `~/.config/mando/config.toml`:
+
+```toml
+[terminal]
+host = "mando"
+```
+
+Con eso `mando` a secas abre la ventana única, `mando app` (y el atajo que
+`mando setup` dejó en Hyprland) la abre o la trae al frente, y `mando open`,
+`mando restore` y compañía abren embebido aunque se llamen desde otra
+terminal (y abren la ventana si no la había). Con `host = "kitty"` todo
+sigue como antes y `mando ventana` es opcional.
+
+### Teclas y ratón
+
+`ctrl+espacio` es la tecla de mando. Desde el chat o desde la barra, abre
+la lista de todos los atajos y espera una tecla más; `esc` la cierra. No
+usa la fila de funciones, así que sirve igual en un teclado que no la
+tiene. Cómo se ve: `docs/vista/ventana-6-atajos.png`.
+
+| Tras `ctrl+espacio` | Directo | Hace |
+| --- | --- | --- |
+| `b` | `F2` | pasa de la barra al chat y vuelta |
+| `j` o `↓` · `k` o `↑` | `alt+↓` · `alt+↑` | sesión siguiente · anterior, en el orden de la barra |
+| `1`…`9` | `alt+1`…`alt+9` | la sesión con ese número |
+| `o` | `F3` | con dos sesiones a la vista, pasa el teclado a la otra |
+| `n` · `t` | | sesión nueva · terminal suelta, en la carpeta de la que se muestra |
+| `c` | | programar «continúa» en esta sesión |
+| `x` | | cerrar este panel (pregunta antes) |
+| `d` | | ver dos sesiones a la vez, o volver a una |
+| `/` · `y` | | buscar en lo escrito · copiar todo lo escrito |
+| `p` | | el panel completo: grupos, consumo y cupos |
+| `l` | | pasar la próxima tecla al programa |
+| `:` | `F1` | la lista de comandos, que se filtra escribiendo |
+| `q` | | salir de mando; lo abierto sigue corriendo |
+| `?` | | pasa a las teclas de la barra y del chat, si no caben al lado |
+
+El número de cada sesión abierta va en la barra, al final de su título, y
+en la franja de arriba del chat (`2/4`). `ctrl+AvPág` y `ctrl+RePág` también
+cambian de sesión, y `mayús+RePág` y `mayús+AvPág` suben y bajan por lo ya
+escrito.
+
+La tecla de mando se cambia en la configuración (`ctrl+b`, `alt+m`, `f12`…;
+una letra sola no vale, se comería lo que se escribe):
+
+```toml
+[terminal]
+leader = "ctrl+space"
+```
+
+Todo lo demás llega al programa tal cual, incluido `mayús+enter` si la
+terminal de fuera habla el teclado moderno (kitty lo hace). Si el programa
+usa una de las teclas de mando (Codex abre sus avisos con `F2`), el comando
+«Pasar la próxima tecla al programa» se la entrega esa vez.
+
+En la barra valen sus teclas de siempre; `?` las lista junto con todas las
+demás. `f` abre el panel completo encima y `q` sale de la ventana, después
+de preguntar. Con el teclado en la barra el borde se enciende y la franja
+del chat lo dice; ahí una letra que no hace nada, o `ctrl+c`, no cierra ni
+abre nada: recuerda que `esc` vuelve al chat.
+
+Con el ratón: un clic lleva el foco a la barra o al chat; arrastrar sobre el
+chat selecciona y copia al portapapeles (doble clic, la palabra; triple, el
+renglón); la rueda mueve lo ya escrito; arrastrar la línea divisoria cambia
+el ancho de la barra, que se recuerda. Si el programa pidió el ratón (vim,
+htop), los clics son para él: con `mayús` se los queda mando.
+
+Los comandos de `F1`: sesión nueva o terminal suelta en la carpeta de la
+sesión que se muestra, programar «continúa» para ella, buscar en lo escrito
+(`↵` o `↑` van al hallazgo anterior, `↓` al siguiente), copiar todo lo
+escrito, ver dos sesiones a la vez, el panel completo, cerrar el panel y
+salir.
+
+«Ver dos sesiones a la vez» parte el lado del chat: la que se muestra se
+queda con el teclado y la siguiente aparece al lado (o debajo, si la
+pantalla no da para dos columnas de 40). `F3` o un clic pasan el teclado a
+la otra sin mover ninguna de su sitio; `ctrl+AvPág` cambia la sesión de la
+mitad que tiene el teclado; elegir en la barra una que ya está a la vista
+solo lleva el teclado allá. El mismo comando vuelve a una sola.
+
+En una pantalla de menos de 70 columnas se ve la barra o el chat, no los
+dos: `ctrl+espacio` y `b`, o `F2`, alternan.
+
+### Lo abierto no depende de la ventana
+
+Cada programa embebido corre bajo un proceso guardián propio (`mando hold`,
+que no se llama a mano): es el dueño del PTY, guarda la pantalla y lo ya
+escrito, y atiende por un socket en `$XDG_RUNTIME_DIR/mando/`. La ventana
+solo se conecta a ellos. Por eso:
+
+- cerrar la ventana (o que se caiga) no cierra nada: al reabrirla, cada
+  sesión está como quedó, también un editor a pantalla completa;
+- `mando send`, `mando continua` y el vigilante le escriben a una sesión
+  embebida aunque no haya ventana abierta;
+- un panel se cierra cuando termina su programa, o con «Cerrar este panel».
+
+Solo hay una ventana a la vez por instancia: una segunda trae la primera al
+frente. Los guardianes no sobreviven a cerrar la sesión del escritorio ni a
+reiniciar el equipo; ahí lo que queda es lo de siempre, `mando restore`.
+
+### Qué está comprobado
+
+Cada cosa dice cómo se comprobó: con pruebas automáticas, que corren sin
+pantalla y no tocan tus sesiones, o a mano en una terminal de verdad con
+agentes de verdad. La lista completa, con fechas y capturas, está en
+[docs/comprobado.md](docs/comprobado.md).
+
+## Agentes
+
+| Agente | Lee de | Reanuda con | Estado |
+| --- | --- | --- | --- |
+| Claude Code | `~/.claude/projects/**/*.jsonl` | `claude --resume <id>` | probado con datos reales |
+| Codex | `~/.codex/sessions/**/rollout-*.jsonl` | `codex resume <id>` | probado con datos reales |
+| opencode | `~/.local/share/opencode/opencode.db` | `opencode --session <id>` | probado con datos reales |
+| Gemini CLI | `~/.gemini/tmp/<proyecto>/chats/` | `gemini --resume <id>` | lectura probada; reanudar sin ejecutar |
+| Cursor | `<raíz>/chats/<hash>/<id>/meta.json` | `cursor-agent --resume <id>` | formato sin verificar con datos reales |
+
+Todo se abre en solo lectura. mando nunca ejecuta un agente para consultarlo:
+solo lo lanza cuando abres o reanudas una sesión.
+
+Claude Code puede pasar una conversación a un trabajo de fondo y dejar la
+terminal como su vista (el proceso de la terminal pasa a ser `claude attach
+<trabajo>`). mando la sigue mostrando en esa ventana, con la sesión y el
+estado del trabajo, y cuenta la memoria de ese trabajo como «de fondo» de
+Claude.
+
+## Extender
+
+- **Complementos**: un ejecutable `mando-<nombre>` en `PATH` se usa como
+  `mando <nombre>`. Recibe `MANDO_BIN` con la ruta de mando; con
+  `mando ls --json`, `mando usage --json`, `mando mem --json` y
+  `mando limits --json` tiene los datos.
+- **Atajos**: `[[action]]` en la configuración liga una tecla de la interfaz a
+  un comando con `{cwd} {id} {agent} {group} {title}`.
+- **Otro agente**: implementar `AgentAdapter` (`crates/mando-core/src/adapter.rs`)
+  en `crates/mando-adapters`, detrás de una feature de Cargo, y agregarlo en
+  `all()`. `limits()` y `owns_process()` son opcionales: cupos y procesos de
+  fondo del agente.
+- **Otra terminal**: implementar `TerminalHost` (`crates/mando-core/src/host.rs`)
+  en `crates/mando-hosts` y registrarlo en `by_name`.
+
+## Estructura
+
+```
+crates/mando-core      modelo, configuración, grupos, índice SQLite, sesiones vivas, memoria, cupos
+crates/mando-adapters  un módulo por agente
+crates/mando-hosts     kitty, su puente para instancias ya abiertas, Hyprland y los paneles propios
+crates/mando-term      terminal embebida: PTY, emulador, copia de pantalla y guardián
+crates/mando           línea de comandos e interfaz
+```
+
+Datos en `~/.local/share/mando/mando.db` (en Windows,
+`%LOCALAPPDATA%\mando\mando.db`). El índice de sesiones es una caché que se
+reconstruye sola; grupos manuales, fijadas y ocultas viven en la misma base y
+se conservan. `MANDO_CONFIG_DIR` y `MANDO_DATA_DIR` cambian las rutas.
+
+## Varias instancias
+
+`mando --instance pruebas` (o `MANDO_INSTANCE=pruebas`) es otro mando que
+convive con el principal:
+
+- tiene sus datos aparte, en `~/.local/share/mando/instances/pruebas`, y usa
+  la configuración principal salvo que exista
+  `~/.config/mando/instances/pruebas/config.toml`;
+- tiene su propia ventana (clase `mando-pruebas`) y su propio panel: abrir
+  uno no trae al frente ni reemplaza el de otra instancia;
+- marca en kitty lo que abre, y lo que lleva la marca de otra instancia se
+  deja como está: se puede ver y enfocar, pero no se mueve a otra ventana,
+  no se le pone barra y `undock` no lo cierra;
+- sus barras laterales y su panel heredan la instancia.
+
+Las sesiones de los agentes son las mismas para todas: están en el disco de
+cada agente, no en mando. Una instancia nueva las lee completas la primera
+vez. El nombre admite hasta 24 letras minúsculas, dígitos, `-` y `_`.
+
+Sin `--instance`, un segundo `mando` no abre otro panel ni cierra nada: trae
+al frente el que ya está abierto.
+
+## Pruebas
+
+```sh
+cargo test --workspace
+cargo test --workspace -- --ignored   # lee tus sesiones reales, sin modificarlas
+```
+
+Las pruebas de la ventana única corren `mando` de verdad, pero en carpetas
+aparte y dentro de un terminal emulado: no abren ventanas ni tocan lo que
+tengas corriendo. Algunas usan `vim`, `python3` y `kitty` si están
+instalados (de kitty, solo su intérprete, sin ventana) y se saltan si no.
+
+En cada cambio, GitHub corre formato, clippy y las pruebas en Linux, y
+compila y prueba en Windows (`.github/workflows/ci.yml`).
+
+## Contribuir
+
+Los reportes de error y las ideas van en los
+[issues](https://github.com/Allrivenjs/mando/issues); cómo preparar un cambio
+y qué se le pide está en [CONTRIBUTING.md](CONTRIBUTING.md). Lo que más ayuda
+ahora mismo: probar mando en Windows y contar qué pasó.
+
+## Licencia
+
+[MIT](LICENSE).

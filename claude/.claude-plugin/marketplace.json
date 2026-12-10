@@ -1,0 +1,11 @@
+{
+  "name": "mando",
+  "owner": { "name": "mando" },
+  "plugins": [
+    {
+      "name": "limits-keeper",
+      "source": "./limits-keeper",
+      "description": "Guarda en disco cada ventana de cupo que Claude Code informa, para que mando las muestre."
+    }
+  ]
+}

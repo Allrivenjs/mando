@@ -1,0 +1,26 @@
+[package]
+name = "mando-core"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "El modelo de mando: configuración, grupos, índice y sesiones vivas"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+toml.workspace = true
+rusqlite.workspace = true
+chrono.workspace = true
+rayon.workspace = true
+globset.workspace = true
+
+# Fuera de Linux los procesos se leen con sysinfo. En Linux se leen de
+# /proc, y sysinfo solo entra en las pruebas, para que esa otra lectura se
+# compile y se compruebe también aquí.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+sysinfo.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+sysinfo.workspace = true

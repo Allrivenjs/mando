@@ -1,0 +1,17 @@
+[package]
+name = "mando-hosts"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Las terminales donde mando abre sesiones"
+
+[dependencies]
+mando-core.workspace = true
+mando-term.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

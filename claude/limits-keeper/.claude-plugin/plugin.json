@@ -1,0 +1,5 @@
+{
+  "name": "limits-keeper",
+  "version": "0.1.0",
+  "description": "Guarda en disco cada ventana de cupo de la suscripción que Claude Code informa (5 horas, semanal y las que haya por modelo), para que otras herramientas de este equipo las lean sin red ni credenciales."
+}

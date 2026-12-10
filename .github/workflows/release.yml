@@ -1,0 +1,64 @@
+name: Publicar
+
+# Al empujar una etiqueta `v*`, compila mando para Linux y Windows y deja los
+# binarios en una versión de GitHub.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-latest
+            bin: mando
+          - name: windows-x86_64
+            os: windows-latest
+            bin: mando.exe
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust estable
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Compilar
+        run: cargo build --release --locked -p mando
+      - name: Empaquetar
+        shell: bash
+        run: |
+          mkdir dist
+          cp "target/release/${{ matrix.bin }}" README.md dist/
+          if [ -f LICENSE ]; then cp LICENSE dist/; fi
+          cd dist
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a "../mando-${{ github.ref_name }}-${{ matrix.name }}.zip" .
+          else
+            tar czf "../mando-${{ github.ref_name }}-${{ matrix.name }}.tar.gz" .
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: mando-${{ github.ref_name }}-${{ matrix.name }}.*
+
+  release:
+    name: Versión
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Crear la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes

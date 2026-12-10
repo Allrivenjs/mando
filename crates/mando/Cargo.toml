@@ -1,0 +1,25 @@
+[package]
+name = "mando"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Un tablero para tus terminales con agentes de IA"
+
+[dependencies]
+mando-core.workspace = true
+mando-adapters.workspace = true
+mando-hosts.workspace = true
+mando-term.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+chrono.workspace = true
+ratatui.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

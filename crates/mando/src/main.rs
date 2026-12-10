@@ -1,0 +1,324 @@
+//! mando: centro de mando para sesiones de agentes de código.
+
+mod app;
+mod cmd;
+mod dash;
+mod embed;
+mod nudge;
+mod setup;
+mod side;
+mod theme;
+mod tui;
+mod usage;
+mod win;
+
+use clap::{Args, Parser, Subcommand};
+use mando_core::config;
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+#[derive(Parser)]
+#[command(
+    name = "mando",
+    version,
+    about = "Centro de mando para sesiones de agentes de código",
+    long_about = "Sin subcomando abre la interfaz. Un subcomando que mando no conoce se busca \
+                  como ejecutable `mando-<nombre>` en PATH: así se agregan complementos."
+)]
+struct Cli {
+    /// Otra instancia de mando, con su ventana y sus datos aparte: convive
+    /// con la principal sin moverle ni cerrarle nada (también `$MANDO_INSTANCE`)
+    #[arg(long, global = true, value_name = "NOMBRE")]
+    instance: Option<String>,
+    #[command(subcommand)]
+    cmd: Option<Cmd>,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Lista sesiones, la más reciente primero
+    Ls(LsArgs),
+    /// Enfoca una sesión abierta o reanuda una cerrada
+    Open {
+        /// Id, prefijo de id o `agente:prefijo`
+        session: String,
+    },
+    /// Abre una sesión nueva en una carpeta
+    New {
+        /// Carpeta del proyecto (por defecto, la actual)
+        path: Option<PathBuf>,
+        /// Agente (por defecto, `default_agent` de la configuración)
+        #[arg(short, long)]
+        agent: Option<String>,
+    },
+    /// Reabre las sesiones que estaban abiertas en el último apagado
+    Restore {
+        /// Solo las de este grupo
+        group: Option<String>,
+        /// Muestra qué se abriría, sin abrir nada
+        #[arg(long)]
+        dry_run: bool,
+    },
+    /// Resumen de tokens y costo
+    Usage(UsageArgs),
+    /// Muestra la pantalla de una sesión abierta
+    Peek {
+        session: String,
+        /// Incluye el historial de la ventana, no solo lo visible
+        #[arg(long)]
+        all: bool,
+    },
+    /// Escribe texto en la terminal de una sesión abierta
+    Send {
+        session: String,
+        text: Vec<String>,
+        /// Pulsa Enter al final
+        #[arg(long)]
+        enter: bool,
+    },
+    /// Programa que mando escriba «continua» en una sesión abierta, a una
+    /// hora o cuando el agente vuelva a tener cupo. Sin sesión, lista lo programado
+    Continua(ContinuaArgs),
+    /// En prueba: corre un programa dentro de mando, en un panel suyo
+    /// (`mando term -- claude`). F12 sale
+    Term {
+        #[arg(last = true, required = true)]
+        command: Vec<String>,
+    },
+    /// La ventana única: la barra de sesiones y, al lado, el chat de la
+    /// elegida, embebido. Cerrarla no cierra lo que corre dentro
+    #[command(visible_alias = "win")]
+    Ventana,
+    /// Guardián de un programa embebido. Lo lanza mando: mantiene vivo el
+    /// programa aunque se cierre la ventana que lo muestra
+    #[command(hide = true)]
+    Hold(HoldArgs),
+    /// Asigna una carpeta a un grupo (sin nombre, quita la asignación)
+    Group { path: PathBuf, name: Option<String> },
+    /// Lista los grupos con sus conteos
+    Groups,
+    /// Actualiza el índice y el estado de sesiones abiertas
+    Sync,
+    /// Vigila en segundo plano qué sesiones están abiertas
+    Watch {
+        /// Segundos entre pasadas
+        #[arg(long, default_value_t = 20)]
+        interval: u64,
+        /// Lo deja corriendo suelto de esta consola y vuelve: así arranca
+        /// en Windows al iniciar la sesión, sin dejar una ventana abierta
+        #[arg(long)]
+        detach: bool,
+    },
+    /// Revisa agentes, terminal y servicio
+    Doctor,
+    /// Deja listo lo de fuera del proyecto: la configuración, el vigilante
+    /// y, donde hay kitty, su control remoto
+    Setup {
+        /// Muestra los cambios sin aplicarlos
+        #[arg(long)]
+        dry_run: bool,
+        /// Deshace lo que hizo `setup`
+        #[arg(long)]
+        remove: bool,
+    },
+    /// Abre la ventana de mando, o la trae al frente si ya está abierta
+    App,
+    /// Memoria que ocupa cada agente abierto, con todo lo que lanzó
+    Mem {
+        #[arg(long)]
+        json: bool,
+    },
+    /// Cuánto queda de los cupos de uso (5 horas, semana)
+    Limits {
+        #[arg(long)]
+        json: bool,
+    },
+    /// Pone la barra lateral de sesiones junto a todas las sesiones abiertas
+    Dock,
+    /// Quita todas las barras laterales
+    Undock,
+    /// La barra lateral. La abre mando junto a cada sesión.
+    #[command(hide = true)]
+    Side {
+        /// Ventana de la terminal a la que acompaña
+        #[arg(long)]
+        window: Option<u64>,
+    },
+    /// Da control sobre un kitty que ya estaba abierto. Lo lanza el propio
+    /// kitty; `mando doctor` dice cómo.
+    #[command(hide = true)]
+    KittyBridge,
+    #[command(external_subcommand)]
+    External(Vec<String>),
+}
+
+#[derive(Args)]
+struct LsArgs {
+    /// Texto a buscar en título, carpeta, rama o id
+    query: Vec<String>,
+    #[arg(short, long)]
+    group: Option<String>,
+    #[arg(short, long)]
+    agent: Option<String>,
+    /// Solo las abiertas ahora
+    #[arg(long)]
+    live: bool,
+    /// Solo las pendientes de restaurar
+    #[arg(long)]
+    pending: bool,
+    /// Incluye las ocultas
+    #[arg(long)]
+    all: bool,
+    /// Máximo de filas (0 = todas)
+    #[arg(short = 'n', long, default_value_t = 30)]
+    limit: usize,
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Args)]
+struct ContinuaArgs {
+    /// Id, prefijo de id o `agente:prefijo` de una sesión abierta; `.` es la
+    /// sesión desde la que se llama (`! mando continua .` escrito en el chat)
+    session: Option<String>,
+    /// Una hora (03:30), un plazo (+2h, +45m) o `cupo`: cuando el agente
+    /// vuelva a tener cupo. Sin nada, `cupo`
+    when: Option<String>,
+    /// Otro texto, en vez del de la configuración (`[continua] text`)
+    #[arg(long)]
+    text: Option<String>,
+    /// Quita lo programado para esa sesión
+    #[arg(long)]
+    cancel: bool,
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Args)]
+struct UsageArgs {
+    /// Cómo agrupar
+    #[arg(long, value_enum, default_value = "group")]
+    by: usage::By,
+    /// Período: hoy, 7d, 30d o todo
+    #[arg(long, default_value = "7d")]
+    since: String,
+    #[arg(short, long)]
+    group: Option<String>,
+    #[arg(short, long)]
+    agent: Option<String>,
+    #[arg(long)]
+    json: bool,
+}
+
+/// Rust arranca ignorando SIGPIPE, y entonces `mando ls | head` termina con
+/// un pánico al escribir en una tubería que ya se cerró. Los comandos que
+/// solo imprimen vuelven al manejo normal: terminan en silencio, como
+/// cualquier otro. Los que hablan por sockets (el puente de kitty, el
+/// vigilante, las vistas) se quedan como están: ahí un corte es un error que
+/// se maneja, no una razón para morir.
+fn quiet_on_closed_pipe(cmd: &Cmd) {
+    let prints = matches!(
+        cmd,
+        Cmd::Ls(_)
+            | Cmd::Usage(_)
+            | Cmd::Mem { .. }
+            | Cmd::Limits { .. }
+            | Cmd::Groups
+            | Cmd::Continua(_)
+            | Cmd::Doctor
+            | Cmd::Peek { .. }
+    );
+    #[cfg(unix)]
+    if prints {
+        // SAFETY: solo cambia la disposición de SIGPIPE a la que trae el
+        // sistema, antes de crear ningún hilo.
+        unsafe { libc::signal(libc::SIGPIPE, libc::SIG_DFL) };
+    }
+    // En Windows no hay esa señal: escribir en una tubería cerrada es un
+    // error como cualquier otro.
+    #[cfg(not(unix))]
+    let _ = prints;
+}
+
+#[derive(Args)]
+pub struct HoldArgs {
+    /// Carpeta donde deja su socket
+    #[arg(long)]
+    pub dir: PathBuf,
+    #[arg(long)]
+    pub cwd: Option<PathBuf>,
+    #[arg(long, default_value = "")]
+    pub title: String,
+    #[arg(long)]
+    pub tag: Option<String>,
+    #[arg(long)]
+    pub group: Option<String>,
+    #[arg(long, default_value_t = 110)]
+    pub cols: u16,
+    #[arg(long, default_value_t = 32)]
+    pub rows: u16,
+    #[arg(last = true, required = true)]
+    pub command: Vec<String>,
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    if let Some(cmd) = &cli.cmd {
+        quiet_on_closed_pipe(cmd);
+    }
+    // Antes de leer nada: de la instancia dependen la configuración, los
+    // datos y qué ventanas son de este mando.
+    let named = cli
+        .instance
+        .clone()
+        .or_else(|| std::env::var(config::ENV_INSTANCE).ok())
+        .filter(|name| !name.is_empty());
+    if let Some(name) = &named
+        && !config::valid_instance(name)
+    {
+        eprintln!(
+            "mando: `{name}` no sirve como nombre de instancia: usa hasta 24 letras \
+             minúsculas, dígitos, `-` o `_`"
+        );
+        return ExitCode::from(2);
+    }
+    config::set_instance(named);
+    let result = match cli.cmd {
+        None => cmd::tui(),
+        Some(Cmd::Ls(args)) => cmd::ls(args),
+        Some(Cmd::Open { session }) => cmd::open(&session),
+        Some(Cmd::New { path, agent }) => cmd::new(path, agent),
+        Some(Cmd::Restore { group, dry_run }) => cmd::restore(group.as_deref(), dry_run),
+        Some(Cmd::Usage(args)) => cmd::usage(args),
+        Some(Cmd::Peek { session, all }) => cmd::peek(&session, all),
+        Some(Cmd::Send { session, text, enter }) => cmd::send(&session, &text.join(" "), enter),
+        Some(Cmd::Continua(args)) => cmd::continua(args),
+        Some(Cmd::Term { command }) => embed::run(&command),
+        Some(Cmd::Ventana) => win::run(),
+        Some(Cmd::Hold(args)) => cmd::hold(args),
+        Some(Cmd::Group { path, name }) => cmd::group(&path, name.as_deref()),
+        Some(Cmd::Groups) => cmd::groups(),
+        Some(Cmd::Sync) => cmd::sync(),
+        Some(Cmd::Watch { interval, detach }) => cmd::watch(interval, detach),
+        Some(Cmd::Doctor) => cmd::doctor(),
+        Some(Cmd::Setup { dry_run, remove }) => setup::run(dry_run, remove),
+        Some(Cmd::App) => cmd::app(),
+        Some(Cmd::Mem { json }) => cmd::mem(json),
+        Some(Cmd::Limits { json }) => cmd::limits(json),
+        Some(Cmd::Dock) => cmd::dock(),
+        Some(Cmd::Undock) => cmd::undock(),
+        Some(Cmd::Side { window }) => side::run(window),
+        #[cfg(unix)]
+        Some(Cmd::KittyBridge) => mando_hosts::kitty_bridge::run(),
+        #[cfg(not(unix))]
+        Some(Cmd::KittyBridge) => Err(anyhow::anyhow!("kitty no existe en este sistema")),
+        Some(Cmd::External(args)) => cmd::external(&args),
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("mando: {e:#}");
+            ExitCode::FAILURE
+        }
+    }
+}

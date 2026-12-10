@@ -1,0 +1,22 @@
+# Cambios
+
+Lo notable de cada versión. El formato sigue
+[Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## Sin publicar
+
+### Agregado
+
+- Lista de sesiones de Claude Code, Codex, opencode, Gemini CLI y Cursor, por
+  proyecto y grupo de trabajo, con búsqueda, uso y costo.
+- Restaurar lo que estaba abierto antes de apagar, con un vigilante que lo
+  anota.
+- Sesiones en ventanas de kitty (Linux), con barra lateral, y la ventana de
+  mando, que embebe a los agentes en una sola pantalla.
+- Memoria por sesión y por agente, cupos de la suscripción y «continúa»
+  programado.
+- Atajos sin teclas de función: `ctrl+espacio` y una tecla, `alt+↑/↓`,
+  `alt+1…9`, y la lista de atajos a la vista.
+- Windows, experimental: la ventana de mando sobre ConPTY, PowerShell como
+  shell, el vigilante al iniciar la sesión y guardianes por un puerto local.
+  Ver `docs/windows.md`.

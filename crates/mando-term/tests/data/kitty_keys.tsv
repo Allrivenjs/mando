@@ -1,0 +1,2745 @@
+# Generado con kitty_keys.py y kitty 0.51.1. No editar a mano.
+0	0	a		press	61
+0	0	a	s	press	41
+0	0	a	c	press	01
+0	0	a	a	press	1b61
+0	0	a	cs	press	1b5b39373b3675
+0	0	a	ca	press	1b01
+0	0	a	sa	press	1b41
+0	0	space		press	20
+0	0	space	s	press	20
+0	0	space	c	press	00
+0	0	space	a	press	1b20
+0	0	space	cs	press	00
+0	0	space	ca	press	1b00
+0	0	space	sa	press	1b20
+0	0	enter		press	0d
+0	0	enter	s	press	0d
+0	0	enter	c	press	0d
+0	0	enter	a	press	1b0d
+0	0	enter	cs	press	0d
+0	0	enter	ca	press	1b0d
+0	0	enter	sa	press	1b0d
+0	0	tab		press	09
+0	0	tab	s	press	1b5b5a
+0	0	tab	c	press	09
+0	0	tab	a	press	1b09
+0	0	tab	cs	press	1b5b5a
+0	0	tab	ca	press	1b09
+0	0	tab	sa	press	1b1b5b5a
+0	0	backspace		press	7f
+0	0	backspace	s	press	7f
+0	0	backspace	c	press	08
+0	0	backspace	a	press	1b7f
+0	0	backspace	cs	press	08
+0	0	backspace	ca	press	1b08
+0	0	backspace	sa	press	1b7f
+0	0	escape		press	1b
+0	0	escape	s	press	1b
+0	0	escape	c	press	1b
+0	0	escape	a	press	1b1b
+0	0	escape	cs	press	1b
+0	0	escape	ca	press	1b1b
+0	0	escape	sa	press	1b1b
+0	0	up		press	1b5b41
+0	0	up	s	press	1b5b313b3241
+0	0	up	c	press	1b5b313b3541
+0	0	up	a	press	1b5b313b3341
+0	0	up	cs	press	1b5b313b3641
+0	0	up	ca	press	1b5b313b3741
+0	0	up	sa	press	1b5b313b3441
+0	0	down		press	1b5b42
+0	0	down	s	press	1b5b313b3242
+0	0	down	c	press	1b5b313b3542
+0	0	down	a	press	1b5b313b3342
+0	0	down	cs	press	1b5b313b3642
+0	0	down	ca	press	1b5b313b3742
+0	0	down	sa	press	1b5b313b3442
+0	0	left		press	1b5b44
+0	0	left	s	press	1b5b313b3244
+0	0	left	c	press	1b5b313b3544
+0	0	left	a	press	1b5b313b3344
+0	0	left	cs	press	1b5b313b3644
+0	0	left	ca	press	1b5b313b3744
+0	0	left	sa	press	1b5b313b3444
+0	0	right		press	1b5b43
+0	0	right	s	press	1b5b313b3243
+0	0	right	c	press	1b5b313b3543
+0	0	right	a	press	1b5b313b3343
+0	0	right	cs	press	1b5b313b3643
+0	0	right	ca	press	1b5b313b3743
+0	0	right	sa	press	1b5b313b3443
+0	0	home		press	1b5b48
+0	0	home	s	press	1b5b313b3248
+0	0	home	c	press	1b5b313b3548
+0	0	home	a	press	1b5b313b3348
+0	0	home	cs	press	1b5b313b3648
+0	0	home	ca	press	1b5b313b3748
+0	0	home	sa	press	1b5b313b3448
+0	0	end		press	1b5b46
+0	0	end	s	press	1b5b313b3246
+0	0	end	c	press	1b5b313b3546
+0	0	end	a	press	1b5b313b3346
+0	0	end	cs	press	1b5b313b3646
+0	0	end	ca	press	1b5b313b3746
+0	0	end	sa	press	1b5b313b3446
+0	0	page_up		press	1b5b357e
+0	0	page_up	s	press	1b5b353b327e
+0	0	page_up	c	press	1b5b353b357e
+0	0	page_up	a	press	1b5b353b337e
+0	0	page_up	cs	press	1b5b353b367e
+0	0	page_up	ca	press	1b5b353b377e
+0	0	page_up	sa	press	1b5b353b347e
+0	0	page_down		press	1b5b367e
+0	0	page_down	s	press	1b5b363b327e
+0	0	page_down	c	press	1b5b363b357e
+0	0	page_down	a	press	1b5b363b337e
+0	0	page_down	cs	press	1b5b363b367e
+0	0	page_down	ca	press	1b5b363b377e
+0	0	page_down	sa	press	1b5b363b347e
+0	0	insert		press	1b5b327e
+0	0	insert	s	press	1b5b323b327e
+0	0	insert	c	press	1b5b323b357e
+0	0	insert	a	press	1b5b323b337e
+0	0	insert	cs	press	1b5b323b367e
+0	0	insert	ca	press	1b5b323b377e
+0	0	insert	sa	press	1b5b323b347e
+0	0	delete		press	1b5b337e
+0	0	delete	s	press	1b5b333b327e
+0	0	delete	c	press	1b5b333b357e
+0	0	delete	a	press	1b5b333b337e
+0	0	delete	cs	press	1b5b333b367e
+0	0	delete	ca	press	1b5b333b377e
+0	0	delete	sa	press	1b5b333b347e
+0	0	f1		press	1b4f50
+0	0	f1	s	press	1b5b313b3250
+0	0	f1	c	press	1b5b313b3550
+0	0	f1	a	press	1b5b313b3350
+0	0	f1	cs	press	1b5b313b3650
+0	0	f1	ca	press	1b5b313b3750
+0	0	f1	sa	press	1b5b313b3450
+0	0	f2		press	1b4f51
+0	0	f2	s	press	1b5b313b3251
+0	0	f2	c	press	1b5b313b3551
+0	0	f2	a	press	1b5b313b3351
+0	0	f2	cs	press	1b5b313b3651
+0	0	f2	ca	press	1b5b313b3751
+0	0	f2	sa	press	1b5b313b3451
+0	0	f3		press	1b4f52
+0	0	f3	s	press	1b5b31333b327e
+0	0	f3	c	press	1b5b31333b357e
+0	0	f3	a	press	1b5b31333b337e
+0	0	f3	cs	press	1b5b31333b367e
+0	0	f3	ca	press	1b5b31333b377e
+0	0	f3	sa	press	1b5b31333b347e
+0	0	f4		press	1b4f53
+0	0	f4	s	press	1b5b313b3253
+0	0	f4	c	press	1b5b313b3553
+0	0	f4	a	press	1b5b313b3353
+0	0	f4	cs	press	1b5b313b3653
+0	0	f4	ca	press	1b5b313b3753
+0	0	f4	sa	press	1b5b313b3453
+0	0	f5		press	1b5b31357e
+0	0	f5	s	press	1b5b31353b327e
+0	0	f5	c	press	1b5b31353b357e
+0	0	f5	a	press	1b5b31353b337e
+0	0	f5	cs	press	1b5b31353b367e
+0	0	f5	ca	press	1b5b31353b377e
+0	0	f5	sa	press	1b5b31353b347e
+0	0	f6		press	1b5b31377e
+0	0	f6	s	press	1b5b31373b327e
+0	0	f6	c	press	1b5b31373b357e
+0	0	f6	a	press	1b5b31373b337e
+0	0	f6	cs	press	1b5b31373b367e
+0	0	f6	ca	press	1b5b31373b377e
+0	0	f6	sa	press	1b5b31373b347e
+0	0	f7		press	1b5b31387e
+0	0	f7	s	press	1b5b31383b327e
+0	0	f7	c	press	1b5b31383b357e
+0	0	f7	a	press	1b5b31383b337e
+0	0	f7	cs	press	1b5b31383b367e
+0	0	f7	ca	press	1b5b31383b377e
+0	0	f7	sa	press	1b5b31383b347e
+0	0	f8		press	1b5b31397e
+0	0	f8	s	press	1b5b31393b327e
+0	0	f8	c	press	1b5b31393b357e
+0	0	f8	a	press	1b5b31393b337e
+0	0	f8	cs	press	1b5b31393b367e
+0	0	f8	ca	press	1b5b31393b377e
+0	0	f8	sa	press	1b5b31393b347e
+0	0	f9		press	1b5b32307e
+0	0	f9	s	press	1b5b32303b327e
+0	0	f9	c	press	1b5b32303b357e
+0	0	f9	a	press	1b5b32303b337e
+0	0	f9	cs	press	1b5b32303b367e
+0	0	f9	ca	press	1b5b32303b377e
+0	0	f9	sa	press	1b5b32303b347e
+0	0	f10		press	1b5b32317e
+0	0	f10	s	press	1b5b32313b327e
+0	0	f10	c	press	1b5b32313b357e
+0	0	f10	a	press	1b5b32313b337e
+0	0	f10	cs	press	1b5b32313b367e
+0	0	f10	ca	press	1b5b32313b377e
+0	0	f10	sa	press	1b5b32313b347e
+0	0	f11		press	1b5b32337e
+0	0	f11	s	press	1b5b32333b327e
+0	0	f11	c	press	1b5b32333b357e
+0	0	f11	a	press	1b5b32333b337e
+0	0	f11	cs	press	1b5b32333b367e
+0	0	f11	ca	press	1b5b32333b377e
+0	0	f11	sa	press	1b5b32333b347e
+0	0	f12		press	1b5b32347e
+0	0	f12	s	press	1b5b32343b327e
+0	0	f12	c	press	1b5b32343b357e
+0	0	f12	a	press	1b5b32343b337e
+0	0	f12	cs	press	1b5b32343b367e
+0	0	f12	ca	press	1b5b32343b377e
+0	0	f12	sa	press	1b5b32343b347e
+0	1	a		press	61
+0	1	a	s	press	41
+0	1	a	c	press	01
+0	1	a	a	press	1b61
+0	1	a	cs	press	1b5b39373b3675
+0	1	a	ca	press	1b01
+0	1	a	sa	press	1b41
+0	1	space		press	20
+0	1	space	s	press	20
+0	1	space	c	press	00
+0	1	space	a	press	1b20
+0	1	space	cs	press	00
+0	1	space	ca	press	1b00
+0	1	space	sa	press	1b20
+0	1	enter		press	0d
+0	1	enter	s	press	0d
+0	1	enter	c	press	0d
+0	1	enter	a	press	1b0d
+0	1	enter	cs	press	0d
+0	1	enter	ca	press	1b0d
+0	1	enter	sa	press	1b0d
+0	1	tab		press	09
+0	1	tab	s	press	1b5b5a
+0	1	tab	c	press	09
+0	1	tab	a	press	1b09
+0	1	tab	cs	press	1b5b5a
+0	1	tab	ca	press	1b09
+0	1	tab	sa	press	1b1b5b5a
+0	1	backspace		press	7f
+0	1	backspace	s	press	7f
+0	1	backspace	c	press	08
+0	1	backspace	a	press	1b7f
+0	1	backspace	cs	press	08
+0	1	backspace	ca	press	1b08
+0	1	backspace	sa	press	1b7f
+0	1	escape		press	1b
+0	1	escape	s	press	1b
+0	1	escape	c	press	1b
+0	1	escape	a	press	1b1b
+0	1	escape	cs	press	1b
+0	1	escape	ca	press	1b1b
+0	1	escape	sa	press	1b1b
+0	1	up		press	1b4f41
+0	1	up	s	press	1b5b313b3241
+0	1	up	c	press	1b5b313b3541
+0	1	up	a	press	1b5b313b3341
+0	1	up	cs	press	1b5b313b3641
+0	1	up	ca	press	1b5b313b3741
+0	1	up	sa	press	1b5b313b3441
+0	1	down		press	1b4f42
+0	1	down	s	press	1b5b313b3242
+0	1	down	c	press	1b5b313b3542
+0	1	down	a	press	1b5b313b3342
+0	1	down	cs	press	1b5b313b3642
+0	1	down	ca	press	1b5b313b3742
+0	1	down	sa	press	1b5b313b3442
+0	1	left		press	1b4f44
+0	1	left	s	press	1b5b313b3244
+0	1	left	c	press	1b5b313b3544
+0	1	left	a	press	1b5b313b3344
+0	1	left	cs	press	1b5b313b3644
+0	1	left	ca	press	1b5b313b3744
+0	1	left	sa	press	1b5b313b3444
+0	1	right		press	1b4f43
+0	1	right	s	press	1b5b313b3243
+0	1	right	c	press	1b5b313b3543
+0	1	right	a	press	1b5b313b3343
+0	1	right	cs	press	1b5b313b3643
+0	1	right	ca	press	1b5b313b3743
+0	1	right	sa	press	1b5b313b3443
+0	1	home		press	1b4f48
+0	1	home	s	press	1b5b313b3248
+0	1	home	c	press	1b5b313b3548
+0	1	home	a	press	1b5b313b3348
+0	1	home	cs	press	1b5b313b3648
+0	1	home	ca	press	1b5b313b3748
+0	1	home	sa	press	1b5b313b3448
+0	1	end		press	1b4f46
+0	1	end	s	press	1b5b313b3246
+0	1	end	c	press	1b5b313b3546
+0	1	end	a	press	1b5b313b3346
+0	1	end	cs	press	1b5b313b3646
+0	1	end	ca	press	1b5b313b3746
+0	1	end	sa	press	1b5b313b3446
+0	1	page_up		press	1b5b357e
+0	1	page_up	s	press	1b5b353b327e
+0	1	page_up	c	press	1b5b353b357e
+0	1	page_up	a	press	1b5b353b337e
+0	1	page_up	cs	press	1b5b353b367e
+0	1	page_up	ca	press	1b5b353b377e
+0	1	page_up	sa	press	1b5b353b347e
+0	1	page_down		press	1b5b367e
+0	1	page_down	s	press	1b5b363b327e
+0	1	page_down	c	press	1b5b363b357e
+0	1	page_down	a	press	1b5b363b337e
+0	1	page_down	cs	press	1b5b363b367e
+0	1	page_down	ca	press	1b5b363b377e
+0	1	page_down	sa	press	1b5b363b347e
+0	1	insert		press	1b5b327e
+0	1	insert	s	press	1b5b323b327e
+0	1	insert	c	press	1b5b323b357e
+0	1	insert	a	press	1b5b323b337e
+0	1	insert	cs	press	1b5b323b367e
+0	1	insert	ca	press	1b5b323b377e
+0	1	insert	sa	press	1b5b323b347e
+0	1	delete		press	1b5b337e
+0	1	delete	s	press	1b5b333b327e
+0	1	delete	c	press	1b5b333b357e
+0	1	delete	a	press	1b5b333b337e
+0	1	delete	cs	press	1b5b333b367e
+0	1	delete	ca	press	1b5b333b377e
+0	1	delete	sa	press	1b5b333b347e
+0	1	f1		press	1b4f50
+0	1	f1	s	press	1b5b313b3250
+0	1	f1	c	press	1b5b313b3550
+0	1	f1	a	press	1b5b313b3350
+0	1	f1	cs	press	1b5b313b3650
+0	1	f1	ca	press	1b5b313b3750
+0	1	f1	sa	press	1b5b313b3450
+0	1	f2		press	1b4f51
+0	1	f2	s	press	1b5b313b3251
+0	1	f2	c	press	1b5b313b3551
+0	1	f2	a	press	1b5b313b3351
+0	1	f2	cs	press	1b5b313b3651
+0	1	f2	ca	press	1b5b313b3751
+0	1	f2	sa	press	1b5b313b3451
+0	1	f3		press	1b4f52
+0	1	f3	s	press	1b5b31333b327e
+0	1	f3	c	press	1b5b31333b357e
+0	1	f3	a	press	1b5b31333b337e
+0	1	f3	cs	press	1b5b31333b367e
+0	1	f3	ca	press	1b5b31333b377e
+0	1	f3	sa	press	1b5b31333b347e
+0	1	f4		press	1b4f53
+0	1	f4	s	press	1b5b313b3253
+0	1	f4	c	press	1b5b313b3553
+0	1	f4	a	press	1b5b313b3353
+0	1	f4	cs	press	1b5b313b3653
+0	1	f4	ca	press	1b5b313b3753
+0	1	f4	sa	press	1b5b313b3453
+0	1	f5		press	1b5b31357e
+0	1	f5	s	press	1b5b31353b327e
+0	1	f5	c	press	1b5b31353b357e
+0	1	f5	a	press	1b5b31353b337e
+0	1	f5	cs	press	1b5b31353b367e
+0	1	f5	ca	press	1b5b31353b377e
+0	1	f5	sa	press	1b5b31353b347e
+0	1	f6		press	1b5b31377e
+0	1	f6	s	press	1b5b31373b327e
+0	1	f6	c	press	1b5b31373b357e
+0	1	f6	a	press	1b5b31373b337e
+0	1	f6	cs	press	1b5b31373b367e
+0	1	f6	ca	press	1b5b31373b377e
+0	1	f6	sa	press	1b5b31373b347e
+0	1	f7		press	1b5b31387e
+0	1	f7	s	press	1b5b31383b327e
+0	1	f7	c	press	1b5b31383b357e
+0	1	f7	a	press	1b5b31383b337e
+0	1	f7	cs	press	1b5b31383b367e
+0	1	f7	ca	press	1b5b31383b377e
+0	1	f7	sa	press	1b5b31383b347e
+0	1	f8		press	1b5b31397e
+0	1	f8	s	press	1b5b31393b327e
+0	1	f8	c	press	1b5b31393b357e
+0	1	f8	a	press	1b5b31393b337e
+0	1	f8	cs	press	1b5b31393b367e
+0	1	f8	ca	press	1b5b31393b377e
+0	1	f8	sa	press	1b5b31393b347e
+0	1	f9		press	1b5b32307e
+0	1	f9	s	press	1b5b32303b327e
+0	1	f9	c	press	1b5b32303b357e
+0	1	f9	a	press	1b5b32303b337e
+0	1	f9	cs	press	1b5b32303b367e
+0	1	f9	ca	press	1b5b32303b377e
+0	1	f9	sa	press	1b5b32303b347e
+0	1	f10		press	1b5b32317e
+0	1	f10	s	press	1b5b32313b327e
+0	1	f10	c	press	1b5b32313b357e
+0	1	f10	a	press	1b5b32313b337e
+0	1	f10	cs	press	1b5b32313b367e
+0	1	f10	ca	press	1b5b32313b377e
+0	1	f10	sa	press	1b5b32313b347e
+0	1	f11		press	1b5b32337e
+0	1	f11	s	press	1b5b32333b327e
+0	1	f11	c	press	1b5b32333b357e
+0	1	f11	a	press	1b5b32333b337e
+0	1	f11	cs	press	1b5b32333b367e
+0	1	f11	ca	press	1b5b32333b377e
+0	1	f11	sa	press	1b5b32333b347e
+0	1	f12		press	1b5b32347e
+0	1	f12	s	press	1b5b32343b327e
+0	1	f12	c	press	1b5b32343b357e
+0	1	f12	a	press	1b5b32343b337e
+0	1	f12	cs	press	1b5b32343b367e
+0	1	f12	ca	press	1b5b32343b377e
+0	1	f12	sa	press	1b5b32343b347e
+1	0	a		press	61
+1	0	a	s	press	41
+1	0	a	c	press	1b5b39373b3575
+1	0	a	a	press	1b5b39373b3375
+1	0	a	cs	press	1b5b39373b3675
+1	0	a	ca	press	1b5b39373b3775
+1	0	a	sa	press	1b5b39373b3475
+1	0	space		press	20
+1	0	space	s	press	20
+1	0	space	c	press	1b5b33323b3575
+1	0	space	a	press	1b5b33323b3375
+1	0	space	cs	press	1b5b33323b3675
+1	0	space	ca	press	1b5b33323b3775
+1	0	space	sa	press	1b5b33323b3475
+1	0	enter		press	0d
+1	0	enter	s	press	1b5b31333b3275
+1	0	enter	c	press	1b5b31333b3575
+1	0	enter	a	press	1b5b31333b3375
+1	0	enter	cs	press	1b5b31333b3675
+1	0	enter	ca	press	1b5b31333b3775
+1	0	enter	sa	press	1b5b31333b3475
+1	0	tab		press	09
+1	0	tab	s	press	1b5b393b3275
+1	0	tab	c	press	1b5b393b3575
+1	0	tab	a	press	1b5b393b3375
+1	0	tab	cs	press	1b5b393b3675
+1	0	tab	ca	press	1b5b393b3775
+1	0	tab	sa	press	1b5b393b3475
+1	0	backspace		press	7f
+1	0	backspace	s	press	1b5b3132373b3275
+1	0	backspace	c	press	1b5b3132373b3575
+1	0	backspace	a	press	1b5b3132373b3375
+1	0	backspace	cs	press	1b5b3132373b3675
+1	0	backspace	ca	press	1b5b3132373b3775
+1	0	backspace	sa	press	1b5b3132373b3475
+1	0	escape		press	1b5b323775
+1	0	escape	s	press	1b5b32373b3275
+1	0	escape	c	press	1b5b32373b3575
+1	0	escape	a	press	1b5b32373b3375
+1	0	escape	cs	press	1b5b32373b3675
+1	0	escape	ca	press	1b5b32373b3775
+1	0	escape	sa	press	1b5b32373b3475
+1	0	up		press	1b5b41
+1	0	up	s	press	1b5b313b3241
+1	0	up	c	press	1b5b313b3541
+1	0	up	a	press	1b5b313b3341
+1	0	up	cs	press	1b5b313b3641
+1	0	up	ca	press	1b5b313b3741
+1	0	up	sa	press	1b5b313b3441
+1	0	down		press	1b5b42
+1	0	down	s	press	1b5b313b3242
+1	0	down	c	press	1b5b313b3542
+1	0	down	a	press	1b5b313b3342
+1	0	down	cs	press	1b5b313b3642
+1	0	down	ca	press	1b5b313b3742
+1	0	down	sa	press	1b5b313b3442
+1	0	left		press	1b5b44
+1	0	left	s	press	1b5b313b3244
+1	0	left	c	press	1b5b313b3544
+1	0	left	a	press	1b5b313b3344
+1	0	left	cs	press	1b5b313b3644
+1	0	left	ca	press	1b5b313b3744
+1	0	left	sa	press	1b5b313b3444
+1	0	right		press	1b5b43
+1	0	right	s	press	1b5b313b3243
+1	0	right	c	press	1b5b313b3543
+1	0	right	a	press	1b5b313b3343
+1	0	right	cs	press	1b5b313b3643
+1	0	right	ca	press	1b5b313b3743
+1	0	right	sa	press	1b5b313b3443
+1	0	home		press	1b5b48
+1	0	home	s	press	1b5b313b3248
+1	0	home	c	press	1b5b313b3548
+1	0	home	a	press	1b5b313b3348
+1	0	home	cs	press	1b5b313b3648
+1	0	home	ca	press	1b5b313b3748
+1	0	home	sa	press	1b5b313b3448
+1	0	end		press	1b5b46
+1	0	end	s	press	1b5b313b3246
+1	0	end	c	press	1b5b313b3546
+1	0	end	a	press	1b5b313b3346
+1	0	end	cs	press	1b5b313b3646
+1	0	end	ca	press	1b5b313b3746
+1	0	end	sa	press	1b5b313b3446
+1	0	page_up		press	1b5b357e
+1	0	page_up	s	press	1b5b353b327e
+1	0	page_up	c	press	1b5b353b357e
+1	0	page_up	a	press	1b5b353b337e
+1	0	page_up	cs	press	1b5b353b367e
+1	0	page_up	ca	press	1b5b353b377e
+1	0	page_up	sa	press	1b5b353b347e
+1	0	page_down		press	1b5b367e
+1	0	page_down	s	press	1b5b363b327e
+1	0	page_down	c	press	1b5b363b357e
+1	0	page_down	a	press	1b5b363b337e
+1	0	page_down	cs	press	1b5b363b367e
+1	0	page_down	ca	press	1b5b363b377e
+1	0	page_down	sa	press	1b5b363b347e
+1	0	insert		press	1b5b327e
+1	0	insert	s	press	1b5b323b327e
+1	0	insert	c	press	1b5b323b357e
+1	0	insert	a	press	1b5b323b337e
+1	0	insert	cs	press	1b5b323b367e
+1	0	insert	ca	press	1b5b323b377e
+1	0	insert	sa	press	1b5b323b347e
+1	0	delete		press	1b5b337e
+1	0	delete	s	press	1b5b333b327e
+1	0	delete	c	press	1b5b333b357e
+1	0	delete	a	press	1b5b333b337e
+1	0	delete	cs	press	1b5b333b367e
+1	0	delete	ca	press	1b5b333b377e
+1	0	delete	sa	press	1b5b333b347e
+1	0	f1		press	1b5b50
+1	0	f1	s	press	1b5b313b3250
+1	0	f1	c	press	1b5b313b3550
+1	0	f1	a	press	1b5b313b3350
+1	0	f1	cs	press	1b5b313b3650
+1	0	f1	ca	press	1b5b313b3750
+1	0	f1	sa	press	1b5b313b3450
+1	0	f2		press	1b5b51
+1	0	f2	s	press	1b5b313b3251
+1	0	f2	c	press	1b5b313b3551
+1	0	f2	a	press	1b5b313b3351
+1	0	f2	cs	press	1b5b313b3651
+1	0	f2	ca	press	1b5b313b3751
+1	0	f2	sa	press	1b5b313b3451
+1	0	f3		press	1b5b31337e
+1	0	f3	s	press	1b5b31333b327e
+1	0	f3	c	press	1b5b31333b357e
+1	0	f3	a	press	1b5b31333b337e
+1	0	f3	cs	press	1b5b31333b367e
+1	0	f3	ca	press	1b5b31333b377e
+1	0	f3	sa	press	1b5b31333b347e
+1	0	f4		press	1b5b53
+1	0	f4	s	press	1b5b313b3253
+1	0	f4	c	press	1b5b313b3553
+1	0	f4	a	press	1b5b313b3353
+1	0	f4	cs	press	1b5b313b3653
+1	0	f4	ca	press	1b5b313b3753
+1	0	f4	sa	press	1b5b313b3453
+1	0	f5		press	1b5b31357e
+1	0	f5	s	press	1b5b31353b327e
+1	0	f5	c	press	1b5b31353b357e
+1	0	f5	a	press	1b5b31353b337e
+1	0	f5	cs	press	1b5b31353b367e
+1	0	f5	ca	press	1b5b31353b377e
+1	0	f5	sa	press	1b5b31353b347e
+1	0	f6		press	1b5b31377e
+1	0	f6	s	press	1b5b31373b327e
+1	0	f6	c	press	1b5b31373b357e
+1	0	f6	a	press	1b5b31373b337e
+1	0	f6	cs	press	1b5b31373b367e
+1	0	f6	ca	press	1b5b31373b377e
+1	0	f6	sa	press	1b5b31373b347e
+1	0	f7		press	1b5b31387e
+1	0	f7	s	press	1b5b31383b327e
+1	0	f7	c	press	1b5b31383b357e
+1	0	f7	a	press	1b5b31383b337e
+1	0	f7	cs	press	1b5b31383b367e
+1	0	f7	ca	press	1b5b31383b377e
+1	0	f7	sa	press	1b5b31383b347e
+1	0	f8		press	1b5b31397e
+1	0	f8	s	press	1b5b31393b327e
+1	0	f8	c	press	1b5b31393b357e
+1	0	f8	a	press	1b5b31393b337e
+1	0	f8	cs	press	1b5b31393b367e
+1	0	f8	ca	press	1b5b31393b377e
+1	0	f8	sa	press	1b5b31393b347e
+1	0	f9		press	1b5b32307e
+1	0	f9	s	press	1b5b32303b327e
+1	0	f9	c	press	1b5b32303b357e
+1	0	f9	a	press	1b5b32303b337e
+1	0	f9	cs	press	1b5b32303b367e
+1	0	f9	ca	press	1b5b32303b377e
+1	0	f9	sa	press	1b5b32303b347e
+1	0	f10		press	1b5b32317e
+1	0	f10	s	press	1b5b32313b327e
+1	0	f10	c	press	1b5b32313b357e
+1	0	f10	a	press	1b5b32313b337e
+1	0	f10	cs	press	1b5b32313b367e
+1	0	f10	ca	press	1b5b32313b377e
+1	0	f10	sa	press	1b5b32313b347e
+1	0	f11		press	1b5b32337e
+1	0	f11	s	press	1b5b32333b327e
+1	0	f11	c	press	1b5b32333b357e
+1	0	f11	a	press	1b5b32333b337e
+1	0	f11	cs	press	1b5b32333b367e
+1	0	f11	ca	press	1b5b32333b377e
+1	0	f11	sa	press	1b5b32333b347e
+1	0	f12		press	1b5b32347e
+1	0	f12	s	press	1b5b32343b327e
+1	0	f12	c	press	1b5b32343b357e
+1	0	f12	a	press	1b5b32343b337e
+1	0	f12	cs	press	1b5b32343b367e
+1	0	f12	ca	press	1b5b32343b377e
+1	0	f12	sa	press	1b5b32343b347e
+3	0	a		press	61
+3	0	a		repeat	61
+3	0	a		release	1b5b39373b313a3375
+3	0	a	s	press	41
+3	0	a	s	repeat	41
+3	0	a	s	release	1b5b39373b323a3375
+3	0	a	c	press	1b5b39373b3575
+3	0	a	c	repeat	1b5b39373b353a3275
+3	0	a	c	release	1b5b39373b353a3375
+3	0	a	a	press	1b5b39373b3375
+3	0	a	a	repeat	1b5b39373b333a3275
+3	0	a	a	release	1b5b39373b333a3375
+3	0	a	cs	press	1b5b39373b3675
+3	0	a	cs	repeat	1b5b39373b363a3275
+3	0	a	cs	release	1b5b39373b363a3375
+3	0	a	ca	press	1b5b39373b3775
+3	0	a	ca	repeat	1b5b39373b373a3275
+3	0	a	ca	release	1b5b39373b373a3375
+3	0	a	sa	press	1b5b39373b3475
+3	0	a	sa	repeat	1b5b39373b343a3275
+3	0	a	sa	release	1b5b39373b343a3375
+3	0	space		press	20
+3	0	space		repeat	20
+3	0	space		release	1b5b33323b313a3375
+3	0	space	s	press	20
+3	0	space	s	repeat	20
+3	0	space	s	release	1b5b33323b323a3375
+3	0	space	c	press	1b5b33323b3575
+3	0	space	c	repeat	1b5b33323b353a3275
+3	0	space	c	release	1b5b33323b353a3375
+3	0	space	a	press	1b5b33323b3375
+3	0	space	a	repeat	1b5b33323b333a3275
+3	0	space	a	release	1b5b33323b333a3375
+3	0	space	cs	press	1b5b33323b3675
+3	0	space	cs	repeat	1b5b33323b363a3275
+3	0	space	cs	release	1b5b33323b363a3375
+3	0	space	ca	press	1b5b33323b3775
+3	0	space	ca	repeat	1b5b33323b373a3275
+3	0	space	ca	release	1b5b33323b373a3375
+3	0	space	sa	press	1b5b33323b3475
+3	0	space	sa	repeat	1b5b33323b343a3275
+3	0	space	sa	release	1b5b33323b343a3375
+3	0	enter		press	0d
+3	0	enter		repeat	0d
+3	0	enter		release	
+3	0	enter	s	press	1b5b31333b3275
+3	0	enter	s	repeat	1b5b31333b323a3275
+3	0	enter	s	release	1b5b31333b323a3375
+3	0	enter	c	press	1b5b31333b3575
+3	0	enter	c	repeat	1b5b31333b353a3275
+3	0	enter	c	release	1b5b31333b353a3375
+3	0	enter	a	press	1b5b31333b3375
+3	0	enter	a	repeat	1b5b31333b333a3275
+3	0	enter	a	release	1b5b31333b333a3375
+3	0	enter	cs	press	1b5b31333b3675
+3	0	enter	cs	repeat	1b5b31333b363a3275
+3	0	enter	cs	release	1b5b31333b363a3375
+3	0	enter	ca	press	1b5b31333b3775
+3	0	enter	ca	repeat	1b5b31333b373a3275
+3	0	enter	ca	release	1b5b31333b373a3375
+3	0	enter	sa	press	1b5b31333b3475
+3	0	enter	sa	repeat	1b5b31333b343a3275
+3	0	enter	sa	release	1b5b31333b343a3375
+3	0	tab		press	09
+3	0	tab		repeat	09
+3	0	tab		release	
+3	0	tab	s	press	1b5b393b3275
+3	0	tab	s	repeat	1b5b393b323a3275
+3	0	tab	s	release	1b5b393b323a3375
+3	0	tab	c	press	1b5b393b3575
+3	0	tab	c	repeat	1b5b393b353a3275
+3	0	tab	c	release	1b5b393b353a3375
+3	0	tab	a	press	1b5b393b3375
+3	0	tab	a	repeat	1b5b393b333a3275
+3	0	tab	a	release	1b5b393b333a3375
+3	0	tab	cs	press	1b5b393b3675
+3	0	tab	cs	repeat	1b5b393b363a3275
+3	0	tab	cs	release	1b5b393b363a3375
+3	0	tab	ca	press	1b5b393b3775
+3	0	tab	ca	repeat	1b5b393b373a3275
+3	0	tab	ca	release	1b5b393b373a3375
+3	0	tab	sa	press	1b5b393b3475
+3	0	tab	sa	repeat	1b5b393b343a3275
+3	0	tab	sa	release	1b5b393b343a3375
+3	0	backspace		press	7f
+3	0	backspace		repeat	7f
+3	0	backspace		release	
+3	0	backspace	s	press	1b5b3132373b3275
+3	0	backspace	s	repeat	1b5b3132373b323a3275
+3	0	backspace	s	release	1b5b3132373b323a3375
+3	0	backspace	c	press	1b5b3132373b3575
+3	0	backspace	c	repeat	1b5b3132373b353a3275
+3	0	backspace	c	release	1b5b3132373b353a3375
+3	0	backspace	a	press	1b5b3132373b3375
+3	0	backspace	a	repeat	1b5b3132373b333a3275
+3	0	backspace	a	release	1b5b3132373b333a3375
+3	0	backspace	cs	press	1b5b3132373b3675
+3	0	backspace	cs	repeat	1b5b3132373b363a3275
+3	0	backspace	cs	release	1b5b3132373b363a3375
+3	0	backspace	ca	press	1b5b3132373b3775
+3	0	backspace	ca	repeat	1b5b3132373b373a3275
+3	0	backspace	ca	release	1b5b3132373b373a3375
+3	0	backspace	sa	press	1b5b3132373b3475
+3	0	backspace	sa	repeat	1b5b3132373b343a3275
+3	0	backspace	sa	release	1b5b3132373b343a3375
+3	0	escape		press	1b5b323775
+3	0	escape		repeat	1b5b32373b313a3275
+3	0	escape		release	1b5b32373b313a3375
+3	0	escape	s	press	1b5b32373b3275
+3	0	escape	s	repeat	1b5b32373b323a3275
+3	0	escape	s	release	1b5b32373b323a3375
+3	0	escape	c	press	1b5b32373b3575
+3	0	escape	c	repeat	1b5b32373b353a3275
+3	0	escape	c	release	1b5b32373b353a3375
+3	0	escape	a	press	1b5b32373b3375
+3	0	escape	a	repeat	1b5b32373b333a3275
+3	0	escape	a	release	1b5b32373b333a3375
+3	0	escape	cs	press	1b5b32373b3675
+3	0	escape	cs	repeat	1b5b32373b363a3275
+3	0	escape	cs	release	1b5b32373b363a3375
+3	0	escape	ca	press	1b5b32373b3775
+3	0	escape	ca	repeat	1b5b32373b373a3275
+3	0	escape	ca	release	1b5b32373b373a3375
+3	0	escape	sa	press	1b5b32373b3475
+3	0	escape	sa	repeat	1b5b32373b343a3275
+3	0	escape	sa	release	1b5b32373b343a3375
+3	0	up		press	1b5b41
+3	0	up		repeat	1b5b313b313a3241
+3	0	up		release	1b5b313b313a3341
+3	0	up	s	press	1b5b313b3241
+3	0	up	s	repeat	1b5b313b323a3241
+3	0	up	s	release	1b5b313b323a3341
+3	0	up	c	press	1b5b313b3541
+3	0	up	c	repeat	1b5b313b353a3241
+3	0	up	c	release	1b5b313b353a3341
+3	0	up	a	press	1b5b313b3341
+3	0	up	a	repeat	1b5b313b333a3241
+3	0	up	a	release	1b5b313b333a3341
+3	0	up	cs	press	1b5b313b3641
+3	0	up	cs	repeat	1b5b313b363a3241
+3	0	up	cs	release	1b5b313b363a3341
+3	0	up	ca	press	1b5b313b3741
+3	0	up	ca	repeat	1b5b313b373a3241
+3	0	up	ca	release	1b5b313b373a3341
+3	0	up	sa	press	1b5b313b3441
+3	0	up	sa	repeat	1b5b313b343a3241
+3	0	up	sa	release	1b5b313b343a3341
+3	0	down		press	1b5b42
+3	0	down		repeat	1b5b313b313a3242
+3	0	down		release	1b5b313b313a3342
+3	0	down	s	press	1b5b313b3242
+3	0	down	s	repeat	1b5b313b323a3242
+3	0	down	s	release	1b5b313b323a3342
+3	0	down	c	press	1b5b313b3542
+3	0	down	c	repeat	1b5b313b353a3242
+3	0	down	c	release	1b5b313b353a3342
+3	0	down	a	press	1b5b313b3342
+3	0	down	a	repeat	1b5b313b333a3242
+3	0	down	a	release	1b5b313b333a3342
+3	0	down	cs	press	1b5b313b3642
+3	0	down	cs	repeat	1b5b313b363a3242
+3	0	down	cs	release	1b5b313b363a3342
+3	0	down	ca	press	1b5b313b3742
+3	0	down	ca	repeat	1b5b313b373a3242
+3	0	down	ca	release	1b5b313b373a3342
+3	0	down	sa	press	1b5b313b3442
+3	0	down	sa	repeat	1b5b313b343a3242
+3	0	down	sa	release	1b5b313b343a3342
+3	0	left		press	1b5b44
+3	0	left		repeat	1b5b313b313a3244
+3	0	left		release	1b5b313b313a3344
+3	0	left	s	press	1b5b313b3244
+3	0	left	s	repeat	1b5b313b323a3244
+3	0	left	s	release	1b5b313b323a3344
+3	0	left	c	press	1b5b313b3544
+3	0	left	c	repeat	1b5b313b353a3244
+3	0	left	c	release	1b5b313b353a3344
+3	0	left	a	press	1b5b313b3344
+3	0	left	a	repeat	1b5b313b333a3244
+3	0	left	a	release	1b5b313b333a3344
+3	0	left	cs	press	1b5b313b3644
+3	0	left	cs	repeat	1b5b313b363a3244
+3	0	left	cs	release	1b5b313b363a3344
+3	0	left	ca	press	1b5b313b3744
+3	0	left	ca	repeat	1b5b313b373a3244
+3	0	left	ca	release	1b5b313b373a3344
+3	0	left	sa	press	1b5b313b3444
+3	0	left	sa	repeat	1b5b313b343a3244
+3	0	left	sa	release	1b5b313b343a3344
+3	0	right		press	1b5b43
+3	0	right		repeat	1b5b313b313a3243
+3	0	right		release	1b5b313b313a3343
+3	0	right	s	press	1b5b313b3243
+3	0	right	s	repeat	1b5b313b323a3243
+3	0	right	s	release	1b5b313b323a3343
+3	0	right	c	press	1b5b313b3543
+3	0	right	c	repeat	1b5b313b353a3243
+3	0	right	c	release	1b5b313b353a3343
+3	0	right	a	press	1b5b313b3343
+3	0	right	a	repeat	1b5b313b333a3243
+3	0	right	a	release	1b5b313b333a3343
+3	0	right	cs	press	1b5b313b3643
+3	0	right	cs	repeat	1b5b313b363a3243
+3	0	right	cs	release	1b5b313b363a3343
+3	0	right	ca	press	1b5b313b3743
+3	0	right	ca	repeat	1b5b313b373a3243
+3	0	right	ca	release	1b5b313b373a3343
+3	0	right	sa	press	1b5b313b3443
+3	0	right	sa	repeat	1b5b313b343a3243
+3	0	right	sa	release	1b5b313b343a3343
+3	0	home		press	1b5b48
+3	0	home		repeat	1b5b313b313a3248
+3	0	home		release	1b5b313b313a3348
+3	0	home	s	press	1b5b313b3248
+3	0	home	s	repeat	1b5b313b323a3248
+3	0	home	s	release	1b5b313b323a3348
+3	0	home	c	press	1b5b313b3548
+3	0	home	c	repeat	1b5b313b353a3248
+3	0	home	c	release	1b5b313b353a3348
+3	0	home	a	press	1b5b313b3348
+3	0	home	a	repeat	1b5b313b333a3248
+3	0	home	a	release	1b5b313b333a3348
+3	0	home	cs	press	1b5b313b3648
+3	0	home	cs	repeat	1b5b313b363a3248
+3	0	home	cs	release	1b5b313b363a3348
+3	0	home	ca	press	1b5b313b3748
+3	0	home	ca	repeat	1b5b313b373a3248
+3	0	home	ca	release	1b5b313b373a3348
+3	0	home	sa	press	1b5b313b3448
+3	0	home	sa	repeat	1b5b313b343a3248
+3	0	home	sa	release	1b5b313b343a3348
+3	0	end		press	1b5b46
+3	0	end		repeat	1b5b313b313a3246
+3	0	end		release	1b5b313b313a3346
+3	0	end	s	press	1b5b313b3246
+3	0	end	s	repeat	1b5b313b323a3246
+3	0	end	s	release	1b5b313b323a3346
+3	0	end	c	press	1b5b313b3546
+3	0	end	c	repeat	1b5b313b353a3246
+3	0	end	c	release	1b5b313b353a3346
+3	0	end	a	press	1b5b313b3346
+3	0	end	a	repeat	1b5b313b333a3246
+3	0	end	a	release	1b5b313b333a3346
+3	0	end	cs	press	1b5b313b3646
+3	0	end	cs	repeat	1b5b313b363a3246
+3	0	end	cs	release	1b5b313b363a3346
+3	0	end	ca	press	1b5b313b3746
+3	0	end	ca	repeat	1b5b313b373a3246
+3	0	end	ca	release	1b5b313b373a3346
+3	0	end	sa	press	1b5b313b3446
+3	0	end	sa	repeat	1b5b313b343a3246
+3	0	end	sa	release	1b5b313b343a3346
+3	0	page_up		press	1b5b357e
+3	0	page_up		repeat	1b5b353b313a327e
+3	0	page_up		release	1b5b353b313a337e
+3	0	page_up	s	press	1b5b353b327e
+3	0	page_up	s	repeat	1b5b353b323a327e
+3	0	page_up	s	release	1b5b353b323a337e
+3	0	page_up	c	press	1b5b353b357e
+3	0	page_up	c	repeat	1b5b353b353a327e
+3	0	page_up	c	release	1b5b353b353a337e
+3	0	page_up	a	press	1b5b353b337e
+3	0	page_up	a	repeat	1b5b353b333a327e
+3	0	page_up	a	release	1b5b353b333a337e
+3	0	page_up	cs	press	1b5b353b367e
+3	0	page_up	cs	repeat	1b5b353b363a327e
+3	0	page_up	cs	release	1b5b353b363a337e
+3	0	page_up	ca	press	1b5b353b377e
+3	0	page_up	ca	repeat	1b5b353b373a327e
+3	0	page_up	ca	release	1b5b353b373a337e
+3	0	page_up	sa	press	1b5b353b347e
+3	0	page_up	sa	repeat	1b5b353b343a327e
+3	0	page_up	sa	release	1b5b353b343a337e
+3	0	page_down		press	1b5b367e
+3	0	page_down		repeat	1b5b363b313a327e
+3	0	page_down		release	1b5b363b313a337e
+3	0	page_down	s	press	1b5b363b327e
+3	0	page_down	s	repeat	1b5b363b323a327e
+3	0	page_down	s	release	1b5b363b323a337e
+3	0	page_down	c	press	1b5b363b357e
+3	0	page_down	c	repeat	1b5b363b353a327e
+3	0	page_down	c	release	1b5b363b353a337e
+3	0	page_down	a	press	1b5b363b337e
+3	0	page_down	a	repeat	1b5b363b333a327e
+3	0	page_down	a	release	1b5b363b333a337e
+3	0	page_down	cs	press	1b5b363b367e
+3	0	page_down	cs	repeat	1b5b363b363a327e
+3	0	page_down	cs	release	1b5b363b363a337e
+3	0	page_down	ca	press	1b5b363b377e
+3	0	page_down	ca	repeat	1b5b363b373a327e
+3	0	page_down	ca	release	1b5b363b373a337e
+3	0	page_down	sa	press	1b5b363b347e
+3	0	page_down	sa	repeat	1b5b363b343a327e
+3	0	page_down	sa	release	1b5b363b343a337e
+3	0	insert		press	1b5b327e
+3	0	insert		repeat	1b5b323b313a327e
+3	0	insert		release	1b5b323b313a337e
+3	0	insert	s	press	1b5b323b327e
+3	0	insert	s	repeat	1b5b323b323a327e
+3	0	insert	s	release	1b5b323b323a337e
+3	0	insert	c	press	1b5b323b357e
+3	0	insert	c	repeat	1b5b323b353a327e
+3	0	insert	c	release	1b5b323b353a337e
+3	0	insert	a	press	1b5b323b337e
+3	0	insert	a	repeat	1b5b323b333a327e
+3	0	insert	a	release	1b5b323b333a337e
+3	0	insert	cs	press	1b5b323b367e
+3	0	insert	cs	repeat	1b5b323b363a327e
+3	0	insert	cs	release	1b5b323b363a337e
+3	0	insert	ca	press	1b5b323b377e
+3	0	insert	ca	repeat	1b5b323b373a327e
+3	0	insert	ca	release	1b5b323b373a337e
+3	0	insert	sa	press	1b5b323b347e
+3	0	insert	sa	repeat	1b5b323b343a327e
+3	0	insert	sa	release	1b5b323b343a337e
+3	0	delete		press	1b5b337e
+3	0	delete		repeat	1b5b333b313a327e
+3	0	delete		release	1b5b333b313a337e
+3	0	delete	s	press	1b5b333b327e
+3	0	delete	s	repeat	1b5b333b323a327e
+3	0	delete	s	release	1b5b333b323a337e
+3	0	delete	c	press	1b5b333b357e
+3	0	delete	c	repeat	1b5b333b353a327e
+3	0	delete	c	release	1b5b333b353a337e
+3	0	delete	a	press	1b5b333b337e
+3	0	delete	a	repeat	1b5b333b333a327e
+3	0	delete	a	release	1b5b333b333a337e
+3	0	delete	cs	press	1b5b333b367e
+3	0	delete	cs	repeat	1b5b333b363a327e
+3	0	delete	cs	release	1b5b333b363a337e
+3	0	delete	ca	press	1b5b333b377e
+3	0	delete	ca	repeat	1b5b333b373a327e
+3	0	delete	ca	release	1b5b333b373a337e
+3	0	delete	sa	press	1b5b333b347e
+3	0	delete	sa	repeat	1b5b333b343a327e
+3	0	delete	sa	release	1b5b333b343a337e
+3	0	f1		press	1b5b50
+3	0	f1		repeat	1b5b313b313a3250
+3	0	f1		release	1b5b313b313a3350
+3	0	f1	s	press	1b5b313b3250
+3	0	f1	s	repeat	1b5b313b323a3250
+3	0	f1	s	release	1b5b313b323a3350
+3	0	f1	c	press	1b5b313b3550
+3	0	f1	c	repeat	1b5b313b353a3250
+3	0	f1	c	release	1b5b313b353a3350
+3	0	f1	a	press	1b5b313b3350
+3	0	f1	a	repeat	1b5b313b333a3250
+3	0	f1	a	release	1b5b313b333a3350
+3	0	f1	cs	press	1b5b313b3650
+3	0	f1	cs	repeat	1b5b313b363a3250
+3	0	f1	cs	release	1b5b313b363a3350
+3	0	f1	ca	press	1b5b313b3750
+3	0	f1	ca	repeat	1b5b313b373a3250
+3	0	f1	ca	release	1b5b313b373a3350
+3	0	f1	sa	press	1b5b313b3450
+3	0	f1	sa	repeat	1b5b313b343a3250
+3	0	f1	sa	release	1b5b313b343a3350
+3	0	f2		press	1b5b51
+3	0	f2		repeat	1b5b313b313a3251
+3	0	f2		release	1b5b313b313a3351
+3	0	f2	s	press	1b5b313b3251
+3	0	f2	s	repeat	1b5b313b323a3251
+3	0	f2	s	release	1b5b313b323a3351
+3	0	f2	c	press	1b5b313b3551
+3	0	f2	c	repeat	1b5b313b353a3251
+3	0	f2	c	release	1b5b313b353a3351
+3	0	f2	a	press	1b5b313b3351
+3	0	f2	a	repeat	1b5b313b333a3251
+3	0	f2	a	release	1b5b313b333a3351
+3	0	f2	cs	press	1b5b313b3651
+3	0	f2	cs	repeat	1b5b313b363a3251
+3	0	f2	cs	release	1b5b313b363a3351
+3	0	f2	ca	press	1b5b313b3751
+3	0	f2	ca	repeat	1b5b313b373a3251
+3	0	f2	ca	release	1b5b313b373a3351
+3	0	f2	sa	press	1b5b313b3451
+3	0	f2	sa	repeat	1b5b313b343a3251
+3	0	f2	sa	release	1b5b313b343a3351
+3	0	f3		press	1b5b31337e
+3	0	f3		repeat	1b5b31333b313a327e
+3	0	f3		release	1b5b31333b313a337e
+3	0	f3	s	press	1b5b31333b327e
+3	0	f3	s	repeat	1b5b31333b323a327e
+3	0	f3	s	release	1b5b31333b323a337e
+3	0	f3	c	press	1b5b31333b357e
+3	0	f3	c	repeat	1b5b31333b353a327e
+3	0	f3	c	release	1b5b31333b353a337e
+3	0	f3	a	press	1b5b31333b337e
+3	0	f3	a	repeat	1b5b31333b333a327e
+3	0	f3	a	release	1b5b31333b333a337e
+3	0	f3	cs	press	1b5b31333b367e
+3	0	f3	cs	repeat	1b5b31333b363a327e
+3	0	f3	cs	release	1b5b31333b363a337e
+3	0	f3	ca	press	1b5b31333b377e
+3	0	f3	ca	repeat	1b5b31333b373a327e
+3	0	f3	ca	release	1b5b31333b373a337e
+3	0	f3	sa	press	1b5b31333b347e
+3	0	f3	sa	repeat	1b5b31333b343a327e
+3	0	f3	sa	release	1b5b31333b343a337e
+3	0	f4		press	1b5b53
+3	0	f4		repeat	1b5b313b313a3253
+3	0	f4		release	1b5b313b313a3353
+3	0	f4	s	press	1b5b313b3253
+3	0	f4	s	repeat	1b5b313b323a3253
+3	0	f4	s	release	1b5b313b323a3353
+3	0	f4	c	press	1b5b313b3553
+3	0	f4	c	repeat	1b5b313b353a3253
+3	0	f4	c	release	1b5b313b353a3353
+3	0	f4	a	press	1b5b313b3353
+3	0	f4	a	repeat	1b5b313b333a3253
+3	0	f4	a	release	1b5b313b333a3353
+3	0	f4	cs	press	1b5b313b3653
+3	0	f4	cs	repeat	1b5b313b363a3253
+3	0	f4	cs	release	1b5b313b363a3353
+3	0	f4	ca	press	1b5b313b3753
+3	0	f4	ca	repeat	1b5b313b373a3253
+3	0	f4	ca	release	1b5b313b373a3353
+3	0	f4	sa	press	1b5b313b3453
+3	0	f4	sa	repeat	1b5b313b343a3253
+3	0	f4	sa	release	1b5b313b343a3353
+3	0	f5		press	1b5b31357e
+3	0	f5		repeat	1b5b31353b313a327e
+3	0	f5		release	1b5b31353b313a337e
+3	0	f5	s	press	1b5b31353b327e
+3	0	f5	s	repeat	1b5b31353b323a327e
+3	0	f5	s	release	1b5b31353b323a337e
+3	0	f5	c	press	1b5b31353b357e
+3	0	f5	c	repeat	1b5b31353b353a327e
+3	0	f5	c	release	1b5b31353b353a337e
+3	0	f5	a	press	1b5b31353b337e
+3	0	f5	a	repeat	1b5b31353b333a327e
+3	0	f5	a	release	1b5b31353b333a337e
+3	0	f5	cs	press	1b5b31353b367e
+3	0	f5	cs	repeat	1b5b31353b363a327e
+3	0	f5	cs	release	1b5b31353b363a337e
+3	0	f5	ca	press	1b5b31353b377e
+3	0	f5	ca	repeat	1b5b31353b373a327e
+3	0	f5	ca	release	1b5b31353b373a337e
+3	0	f5	sa	press	1b5b31353b347e
+3	0	f5	sa	repeat	1b5b31353b343a327e
+3	0	f5	sa	release	1b5b31353b343a337e
+3	0	f6		press	1b5b31377e
+3	0	f6		repeat	1b5b31373b313a327e
+3	0	f6		release	1b5b31373b313a337e
+3	0	f6	s	press	1b5b31373b327e
+3	0	f6	s	repeat	1b5b31373b323a327e
+3	0	f6	s	release	1b5b31373b323a337e
+3	0	f6	c	press	1b5b31373b357e
+3	0	f6	c	repeat	1b5b31373b353a327e
+3	0	f6	c	release	1b5b31373b353a337e
+3	0	f6	a	press	1b5b31373b337e
+3	0	f6	a	repeat	1b5b31373b333a327e
+3	0	f6	a	release	1b5b31373b333a337e
+3	0	f6	cs	press	1b5b31373b367e
+3	0	f6	cs	repeat	1b5b31373b363a327e
+3	0	f6	cs	release	1b5b31373b363a337e
+3	0	f6	ca	press	1b5b31373b377e
+3	0	f6	ca	repeat	1b5b31373b373a327e
+3	0	f6	ca	release	1b5b31373b373a337e
+3	0	f6	sa	press	1b5b31373b347e
+3	0	f6	sa	repeat	1b5b31373b343a327e
+3	0	f6	sa	release	1b5b31373b343a337e
+3	0	f7		press	1b5b31387e
+3	0	f7		repeat	1b5b31383b313a327e
+3	0	f7		release	1b5b31383b313a337e
+3	0	f7	s	press	1b5b31383b327e
+3	0	f7	s	repeat	1b5b31383b323a327e
+3	0	f7	s	release	1b5b31383b323a337e
+3	0	f7	c	press	1b5b31383b357e
+3	0	f7	c	repeat	1b5b31383b353a327e
+3	0	f7	c	release	1b5b31383b353a337e
+3	0	f7	a	press	1b5b31383b337e
+3	0	f7	a	repeat	1b5b31383b333a327e
+3	0	f7	a	release	1b5b31383b333a337e
+3	0	f7	cs	press	1b5b31383b367e
+3	0	f7	cs	repeat	1b5b31383b363a327e
+3	0	f7	cs	release	1b5b31383b363a337e
+3	0	f7	ca	press	1b5b31383b377e
+3	0	f7	ca	repeat	1b5b31383b373a327e
+3	0	f7	ca	release	1b5b31383b373a337e
+3	0	f7	sa	press	1b5b31383b347e
+3	0	f7	sa	repeat	1b5b31383b343a327e
+3	0	f7	sa	release	1b5b31383b343a337e
+3	0	f8		press	1b5b31397e
+3	0	f8		repeat	1b5b31393b313a327e
+3	0	f8		release	1b5b31393b313a337e
+3	0	f8	s	press	1b5b31393b327e
+3	0	f8	s	repeat	1b5b31393b323a327e
+3	0	f8	s	release	1b5b31393b323a337e
+3	0	f8	c	press	1b5b31393b357e
+3	0	f8	c	repeat	1b5b31393b353a327e
+3	0	f8	c	release	1b5b31393b353a337e
+3	0	f8	a	press	1b5b31393b337e
+3	0	f8	a	repeat	1b5b31393b333a327e
+3	0	f8	a	release	1b5b31393b333a337e
+3	0	f8	cs	press	1b5b31393b367e
+3	0	f8	cs	repeat	1b5b31393b363a327e
+3	0	f8	cs	release	1b5b31393b363a337e
+3	0	f8	ca	press	1b5b31393b377e
+3	0	f8	ca	repeat	1b5b31393b373a327e
+3	0	f8	ca	release	1b5b31393b373a337e
+3	0	f8	sa	press	1b5b31393b347e
+3	0	f8	sa	repeat	1b5b31393b343a327e
+3	0	f8	sa	release	1b5b31393b343a337e
+3	0	f9		press	1b5b32307e
+3	0	f9		repeat	1b5b32303b313a327e
+3	0	f9		release	1b5b32303b313a337e
+3	0	f9	s	press	1b5b32303b327e
+3	0	f9	s	repeat	1b5b32303b323a327e
+3	0	f9	s	release	1b5b32303b323a337e
+3	0	f9	c	press	1b5b32303b357e
+3	0	f9	c	repeat	1b5b32303b353a327e
+3	0	f9	c	release	1b5b32303b353a337e
+3	0	f9	a	press	1b5b32303b337e
+3	0	f9	a	repeat	1b5b32303b333a327e
+3	0	f9	a	release	1b5b32303b333a337e
+3	0	f9	cs	press	1b5b32303b367e
+3	0	f9	cs	repeat	1b5b32303b363a327e
+3	0	f9	cs	release	1b5b32303b363a337e
+3	0	f9	ca	press	1b5b32303b377e
+3	0	f9	ca	repeat	1b5b32303b373a327e
+3	0	f9	ca	release	1b5b32303b373a337e
+3	0	f9	sa	press	1b5b32303b347e
+3	0	f9	sa	repeat	1b5b32303b343a327e
+3	0	f9	sa	release	1b5b32303b343a337e
+3	0	f10		press	1b5b32317e
+3	0	f10		repeat	1b5b32313b313a327e
+3	0	f10		release	1b5b32313b313a337e
+3	0	f10	s	press	1b5b32313b327e
+3	0	f10	s	repeat	1b5b32313b323a327e
+3	0	f10	s	release	1b5b32313b323a337e
+3	0	f10	c	press	1b5b32313b357e
+3	0	f10	c	repeat	1b5b32313b353a327e
+3	0	f10	c	release	1b5b32313b353a337e
+3	0	f10	a	press	1b5b32313b337e
+3	0	f10	a	repeat	1b5b32313b333a327e
+3	0	f10	a	release	1b5b32313b333a337e
+3	0	f10	cs	press	1b5b32313b367e
+3	0	f10	cs	repeat	1b5b32313b363a327e
+3	0	f10	cs	release	1b5b32313b363a337e
+3	0	f10	ca	press	1b5b32313b377e
+3	0	f10	ca	repeat	1b5b32313b373a327e
+3	0	f10	ca	release	1b5b32313b373a337e
+3	0	f10	sa	press	1b5b32313b347e
+3	0	f10	sa	repeat	1b5b32313b343a327e
+3	0	f10	sa	release	1b5b32313b343a337e
+3	0	f11		press	1b5b32337e
+3	0	f11		repeat	1b5b32333b313a327e
+3	0	f11		release	1b5b32333b313a337e
+3	0	f11	s	press	1b5b32333b327e
+3	0	f11	s	repeat	1b5b32333b323a327e
+3	0	f11	s	release	1b5b32333b323a337e
+3	0	f11	c	press	1b5b32333b357e
+3	0	f11	c	repeat	1b5b32333b353a327e
+3	0	f11	c	release	1b5b32333b353a337e
+3	0	f11	a	press	1b5b32333b337e
+3	0	f11	a	repeat	1b5b32333b333a327e
+3	0	f11	a	release	1b5b32333b333a337e
+3	0	f11	cs	press	1b5b32333b367e
+3	0	f11	cs	repeat	1b5b32333b363a327e
+3	0	f11	cs	release	1b5b32333b363a337e
+3	0	f11	ca	press	1b5b32333b377e
+3	0	f11	ca	repeat	1b5b32333b373a327e
+3	0	f11	ca	release	1b5b32333b373a337e
+3	0	f11	sa	press	1b5b32333b347e
+3	0	f11	sa	repeat	1b5b32333b343a327e
+3	0	f11	sa	release	1b5b32333b343a337e
+3	0	f12		press	1b5b32347e
+3	0	f12		repeat	1b5b32343b313a327e
+3	0	f12		release	1b5b32343b313a337e
+3	0	f12	s	press	1b5b32343b327e
+3	0	f12	s	repeat	1b5b32343b323a327e
+3	0	f12	s	release	1b5b32343b323a337e
+3	0	f12	c	press	1b5b32343b357e
+3	0	f12	c	repeat	1b5b32343b353a327e
+3	0	f12	c	release	1b5b32343b353a337e
+3	0	f12	a	press	1b5b32343b337e
+3	0	f12	a	repeat	1b5b32343b333a327e
+3	0	f12	a	release	1b5b32343b333a337e
+3	0	f12	cs	press	1b5b32343b367e
+3	0	f12	cs	repeat	1b5b32343b363a327e
+3	0	f12	cs	release	1b5b32343b363a337e
+3	0	f12	ca	press	1b5b32343b377e
+3	0	f12	ca	repeat	1b5b32343b373a327e
+3	0	f12	ca	release	1b5b32343b373a337e
+3	0	f12	sa	press	1b5b32343b347e
+3	0	f12	sa	repeat	1b5b32343b343a327e
+3	0	f12	sa	release	1b5b32343b343a337e
+5	0	a		press	61
+5	0	a	s	press	41
+5	0	a	c	press	1b5b39373b3575
+5	0	a	a	press	1b5b39373b3375
+5	0	a	cs	press	1b5b39373a36353b3675
+5	0	a	ca	press	1b5b39373b3775
+5	0	a	sa	press	1b5b39373a36353b3475
+5	0	space		press	20
+5	0	space	s	press	20
+5	0	space	c	press	1b5b33323b3575
+5	0	space	a	press	1b5b33323b3375
+5	0	space	cs	press	1b5b33323b3675
+5	0	space	ca	press	1b5b33323b3775
+5	0	space	sa	press	1b5b33323b3475
+5	0	enter		press	0d
+5	0	enter	s	press	1b5b31333b3275
+5	0	enter	c	press	1b5b31333b3575
+5	0	enter	a	press	1b5b31333b3375
+5	0	enter	cs	press	1b5b31333b3675
+5	0	enter	ca	press	1b5b31333b3775
+5	0	enter	sa	press	1b5b31333b3475
+5	0	tab		press	09
+5	0	tab	s	press	1b5b393b3275
+5	0	tab	c	press	1b5b393b3575
+5	0	tab	a	press	1b5b393b3375
+5	0	tab	cs	press	1b5b393b3675
+5	0	tab	ca	press	1b5b393b3775
+5	0	tab	sa	press	1b5b393b3475
+5	0	backspace		press	7f
+5	0	backspace	s	press	1b5b3132373b3275
+5	0	backspace	c	press	1b5b3132373b3575
+5	0	backspace	a	press	1b5b3132373b3375
+5	0	backspace	cs	press	1b5b3132373b3675
+5	0	backspace	ca	press	1b5b3132373b3775
+5	0	backspace	sa	press	1b5b3132373b3475
+5	0	escape		press	1b5b323775
+5	0	escape	s	press	1b5b32373b3275
+5	0	escape	c	press	1b5b32373b3575
+5	0	escape	a	press	1b5b32373b3375
+5	0	escape	cs	press	1b5b32373b3675
+5	0	escape	ca	press	1b5b32373b3775
+5	0	escape	sa	press	1b5b32373b3475
+5	0	up		press	1b5b41
+5	0	up	s	press	1b5b313b3241
+5	0	up	c	press	1b5b313b3541
+5	0	up	a	press	1b5b313b3341
+5	0	up	cs	press	1b5b313b3641
+5	0	up	ca	press	1b5b313b3741
+5	0	up	sa	press	1b5b313b3441
+5	0	down		press	1b5b42
+5	0	down	s	press	1b5b313b3242
+5	0	down	c	press	1b5b313b3542
+5	0	down	a	press	1b5b313b3342
+5	0	down	cs	press	1b5b313b3642
+5	0	down	ca	press	1b5b313b3742
+5	0	down	sa	press	1b5b313b3442
+5	0	left		press	1b5b44
+5	0	left	s	press	1b5b313b3244
+5	0	left	c	press	1b5b313b3544
+5	0	left	a	press	1b5b313b3344
+5	0	left	cs	press	1b5b313b3644
+5	0	left	ca	press	1b5b313b3744
+5	0	left	sa	press	1b5b313b3444
+5	0	right		press	1b5b43
+5	0	right	s	press	1b5b313b3243
+5	0	right	c	press	1b5b313b3543
+5	0	right	a	press	1b5b313b3343
+5	0	right	cs	press	1b5b313b3643
+5	0	right	ca	press	1b5b313b3743
+5	0	right	sa	press	1b5b313b3443
+5	0	home		press	1b5b48
+5	0	home	s	press	1b5b313b3248
+5	0	home	c	press	1b5b313b3548
+5	0	home	a	press	1b5b313b3348
+5	0	home	cs	press	1b5b313b3648
+5	0	home	ca	press	1b5b313b3748
+5	0	home	sa	press	1b5b313b3448
+5	0	end		press	1b5b46
+5	0	end	s	press	1b5b313b3246
+5	0	end	c	press	1b5b313b3546
+5	0	end	a	press	1b5b313b3346
+5	0	end	cs	press	1b5b313b3646
+5	0	end	ca	press	1b5b313b3746
+5	0	end	sa	press	1b5b313b3446
+5	0	page_up		press	1b5b357e
+5	0	page_up	s	press	1b5b353b327e
+5	0	page_up	c	press	1b5b353b357e
+5	0	page_up	a	press	1b5b353b337e
+5	0	page_up	cs	press	1b5b353b367e
+5	0	page_up	ca	press	1b5b353b377e
+5	0	page_up	sa	press	1b5b353b347e
+5	0	page_down		press	1b5b367e
+5	0	page_down	s	press	1b5b363b327e
+5	0	page_down	c	press	1b5b363b357e
+5	0	page_down	a	press	1b5b363b337e
+5	0	page_down	cs	press	1b5b363b367e
+5	0	page_down	ca	press	1b5b363b377e
+5	0	page_down	sa	press	1b5b363b347e
+5	0	insert		press	1b5b327e
+5	0	insert	s	press	1b5b323b327e
+5	0	insert	c	press	1b5b323b357e
+5	0	insert	a	press	1b5b323b337e
+5	0	insert	cs	press	1b5b323b367e
+5	0	insert	ca	press	1b5b323b377e
+5	0	insert	sa	press	1b5b323b347e
+5	0	delete		press	1b5b337e
+5	0	delete	s	press	1b5b333b327e
+5	0	delete	c	press	1b5b333b357e
+5	0	delete	a	press	1b5b333b337e
+5	0	delete	cs	press	1b5b333b367e
+5	0	delete	ca	press	1b5b333b377e
+5	0	delete	sa	press	1b5b333b347e
+5	0	f1		press	1b5b50
+5	0	f1	s	press	1b5b313b3250
+5	0	f1	c	press	1b5b313b3550
+5	0	f1	a	press	1b5b313b3350
+5	0	f1	cs	press	1b5b313b3650
+5	0	f1	ca	press	1b5b313b3750
+5	0	f1	sa	press	1b5b313b3450
+5	0	f2		press	1b5b51
+5	0	f2	s	press	1b5b313b3251
+5	0	f2	c	press	1b5b313b3551
+5	0	f2	a	press	1b5b313b3351
+5	0	f2	cs	press	1b5b313b3651
+5	0	f2	ca	press	1b5b313b3751
+5	0	f2	sa	press	1b5b313b3451
+5	0	f3		press	1b5b31337e
+5	0	f3	s	press	1b5b31333b327e
+5	0	f3	c	press	1b5b31333b357e
+5	0	f3	a	press	1b5b31333b337e
+5	0	f3	cs	press	1b5b31333b367e
+5	0	f3	ca	press	1b5b31333b377e
+5	0	f3	sa	press	1b5b31333b347e
+5	0	f4		press	1b5b53
+5	0	f4	s	press	1b5b313b3253
+5	0	f4	c	press	1b5b313b3553
+5	0	f4	a	press	1b5b313b3353
+5	0	f4	cs	press	1b5b313b3653
+5	0	f4	ca	press	1b5b313b3753
+5	0	f4	sa	press	1b5b313b3453
+5	0	f5		press	1b5b31357e
+5	0	f5	s	press	1b5b31353b327e
+5	0	f5	c	press	1b5b31353b357e
+5	0	f5	a	press	1b5b31353b337e
+5	0	f5	cs	press	1b5b31353b367e
+5	0	f5	ca	press	1b5b31353b377e
+5	0	f5	sa	press	1b5b31353b347e
+5	0	f6		press	1b5b31377e
+5	0	f6	s	press	1b5b31373b327e
+5	0	f6	c	press	1b5b31373b357e
+5	0	f6	a	press	1b5b31373b337e
+5	0	f6	cs	press	1b5b31373b367e
+5	0	f6	ca	press	1b5b31373b377e
+5	0	f6	sa	press	1b5b31373b347e
+5	0	f7		press	1b5b31387e
+5	0	f7	s	press	1b5b31383b327e
+5	0	f7	c	press	1b5b31383b357e
+5	0	f7	a	press	1b5b31383b337e
+5	0	f7	cs	press	1b5b31383b367e
+5	0	f7	ca	press	1b5b31383b377e
+5	0	f7	sa	press	1b5b31383b347e
+5	0	f8		press	1b5b31397e
+5	0	f8	s	press	1b5b31393b327e
+5	0	f8	c	press	1b5b31393b357e
+5	0	f8	a	press	1b5b31393b337e
+5	0	f8	cs	press	1b5b31393b367e
+5	0	f8	ca	press	1b5b31393b377e
+5	0	f8	sa	press	1b5b31393b347e
+5	0	f9		press	1b5b32307e
+5	0	f9	s	press	1b5b32303b327e
+5	0	f9	c	press	1b5b32303b357e
+5	0	f9	a	press	1b5b32303b337e
+5	0	f9	cs	press	1b5b32303b367e
+5	0	f9	ca	press	1b5b32303b377e
+5	0	f9	sa	press	1b5b32303b347e
+5	0	f10		press	1b5b32317e
+5	0	f10	s	press	1b5b32313b327e
+5	0	f10	c	press	1b5b32313b357e
+5	0	f10	a	press	1b5b32313b337e
+5	0	f10	cs	press	1b5b32313b367e
+5	0	f10	ca	press	1b5b32313b377e
+5	0	f10	sa	press	1b5b32313b347e
+5	0	f11		press	1b5b32337e
+5	0	f11	s	press	1b5b32333b327e
+5	0	f11	c	press	1b5b32333b357e
+5	0	f11	a	press	1b5b32333b337e
+5	0	f11	cs	press	1b5b32333b367e
+5	0	f11	ca	press	1b5b32333b377e
+5	0	f11	sa	press	1b5b32333b347e
+5	0	f12		press	1b5b32347e
+5	0	f12	s	press	1b5b32343b327e
+5	0	f12	c	press	1b5b32343b357e
+5	0	f12	a	press	1b5b32343b337e
+5	0	f12	cs	press	1b5b32343b367e
+5	0	f12	ca	press	1b5b32343b377e
+5	0	f12	sa	press	1b5b32343b347e
+7	0	a		press	61
+7	0	a		repeat	61
+7	0	a		release	1b5b39373b313a3375
+7	0	a	s	press	41
+7	0	a	s	repeat	41
+7	0	a	s	release	1b5b39373a36353b323a3375
+7	0	a	c	press	1b5b39373b3575
+7	0	a	c	repeat	1b5b39373b353a3275
+7	0	a	c	release	1b5b39373b353a3375
+7	0	a	a	press	1b5b39373b3375
+7	0	a	a	repeat	1b5b39373b333a3275
+7	0	a	a	release	1b5b39373b333a3375
+7	0	a	cs	press	1b5b39373a36353b3675
+7	0	a	cs	repeat	1b5b39373a36353b363a3275
+7	0	a	cs	release	1b5b39373a36353b363a3375
+7	0	a	ca	press	1b5b39373b3775
+7	0	a	ca	repeat	1b5b39373b373a3275
+7	0	a	ca	release	1b5b39373b373a3375
+7	0	a	sa	press	1b5b39373a36353b3475
+7	0	a	sa	repeat	1b5b39373a36353b343a3275
+7	0	a	sa	release	1b5b39373a36353b343a3375
+7	0	space		press	20
+7	0	space		repeat	20
+7	0	space		release	1b5b33323b313a3375
+7	0	space	s	press	20
+7	0	space	s	repeat	20
+7	0	space	s	release	1b5b33323b323a3375
+7	0	space	c	press	1b5b33323b3575
+7	0	space	c	repeat	1b5b33323b353a3275
+7	0	space	c	release	1b5b33323b353a3375
+7	0	space	a	press	1b5b33323b3375
+7	0	space	a	repeat	1b5b33323b333a3275
+7	0	space	a	release	1b5b33323b333a3375
+7	0	space	cs	press	1b5b33323b3675
+7	0	space	cs	repeat	1b5b33323b363a3275
+7	0	space	cs	release	1b5b33323b363a3375
+7	0	space	ca	press	1b5b33323b3775
+7	0	space	ca	repeat	1b5b33323b373a3275
+7	0	space	ca	release	1b5b33323b373a3375
+7	0	space	sa	press	1b5b33323b3475
+7	0	space	sa	repeat	1b5b33323b343a3275
+7	0	space	sa	release	1b5b33323b343a3375
+7	0	enter		press	0d
+7	0	enter		repeat	0d
+7	0	enter		release	
+7	0	enter	s	press	1b5b31333b3275
+7	0	enter	s	repeat	1b5b31333b323a3275
+7	0	enter	s	release	1b5b31333b323a3375
+7	0	enter	c	press	1b5b31333b3575
+7	0	enter	c	repeat	1b5b31333b353a3275
+7	0	enter	c	release	1b5b31333b353a3375
+7	0	enter	a	press	1b5b31333b3375
+7	0	enter	a	repeat	1b5b31333b333a3275
+7	0	enter	a	release	1b5b31333b333a3375
+7	0	enter	cs	press	1b5b31333b3675
+7	0	enter	cs	repeat	1b5b31333b363a3275
+7	0	enter	cs	release	1b5b31333b363a3375
+7	0	enter	ca	press	1b5b31333b3775
+7	0	enter	ca	repeat	1b5b31333b373a3275
+7	0	enter	ca	release	1b5b31333b373a3375
+7	0	enter	sa	press	1b5b31333b3475
+7	0	enter	sa	repeat	1b5b31333b343a3275
+7	0	enter	sa	release	1b5b31333b343a3375
+7	0	tab		press	09
+7	0	tab		repeat	09
+7	0	tab		release	
+7	0	tab	s	press	1b5b393b3275
+7	0	tab	s	repeat	1b5b393b323a3275
+7	0	tab	s	release	1b5b393b323a3375
+7	0	tab	c	press	1b5b393b3575
+7	0	tab	c	repeat	1b5b393b353a3275
+7	0	tab	c	release	1b5b393b353a3375
+7	0	tab	a	press	1b5b393b3375
+7	0	tab	a	repeat	1b5b393b333a3275
+7	0	tab	a	release	1b5b393b333a3375
+7	0	tab	cs	press	1b5b393b3675
+7	0	tab	cs	repeat	1b5b393b363a3275
+7	0	tab	cs	release	1b5b393b363a3375
+7	0	tab	ca	press	1b5b393b3775
+7	0	tab	ca	repeat	1b5b393b373a3275
+7	0	tab	ca	release	1b5b393b373a3375
+7	0	tab	sa	press	1b5b393b3475
+7	0	tab	sa	repeat	1b5b393b343a3275
+7	0	tab	sa	release	1b5b393b343a3375
+7	0	backspace		press	7f
+7	0	backspace		repeat	7f
+7	0	backspace		release	
+7	0	backspace	s	press	1b5b3132373b3275
+7	0	backspace	s	repeat	1b5b3132373b323a3275
+7	0	backspace	s	release	1b5b3132373b323a3375
+7	0	backspace	c	press	1b5b3132373b3575
+7	0	backspace	c	repeat	1b5b3132373b353a3275
+7	0	backspace	c	release	1b5b3132373b353a3375
+7	0	backspace	a	press	1b5b3132373b3375
+7	0	backspace	a	repeat	1b5b3132373b333a3275
+7	0	backspace	a	release	1b5b3132373b333a3375
+7	0	backspace	cs	press	1b5b3132373b3675
+7	0	backspace	cs	repeat	1b5b3132373b363a3275
+7	0	backspace	cs	release	1b5b3132373b363a3375
+7	0	backspace	ca	press	1b5b3132373b3775
+7	0	backspace	ca	repeat	1b5b3132373b373a3275
+7	0	backspace	ca	release	1b5b3132373b373a3375
+7	0	backspace	sa	press	1b5b3132373b3475
+7	0	backspace	sa	repeat	1b5b3132373b343a3275
+7	0	backspace	sa	release	1b5b3132373b343a3375
+7	0	escape		press	1b5b323775
+7	0	escape		repeat	1b5b32373b313a3275
+7	0	escape		release	1b5b32373b313a3375
+7	0	escape	s	press	1b5b32373b3275
+7	0	escape	s	repeat	1b5b32373b323a3275
+7	0	escape	s	release	1b5b32373b323a3375
+7	0	escape	c	press	1b5b32373b3575
+7	0	escape	c	repeat	1b5b32373b353a3275
+7	0	escape	c	release	1b5b32373b353a3375
+7	0	escape	a	press	1b5b32373b3375
+7	0	escape	a	repeat	1b5b32373b333a3275
+7	0	escape	a	release	1b5b32373b333a3375
+7	0	escape	cs	press	1b5b32373b3675
+7	0	escape	cs	repeat	1b5b32373b363a3275
+7	0	escape	cs	release	1b5b32373b363a3375
+7	0	escape	ca	press	1b5b32373b3775
+7	0	escape	ca	repeat	1b5b32373b373a3275
+7	0	escape	ca	release	1b5b32373b373a3375
+7	0	escape	sa	press	1b5b32373b3475
+7	0	escape	sa	repeat	1b5b32373b343a3275
+7	0	escape	sa	release	1b5b32373b343a3375
+7	0	up		press	1b5b41
+7	0	up		repeat	1b5b313b313a3241
+7	0	up		release	1b5b313b313a3341
+7	0	up	s	press	1b5b313b3241
+7	0	up	s	repeat	1b5b313b323a3241
+7	0	up	s	release	1b5b313b323a3341
+7	0	up	c	press	1b5b313b3541
+7	0	up	c	repeat	1b5b313b353a3241
+7	0	up	c	release	1b5b313b353a3341
+7	0	up	a	press	1b5b313b3341
+7	0	up	a	repeat	1b5b313b333a3241
+7	0	up	a	release	1b5b313b333a3341
+7	0	up	cs	press	1b5b313b3641
+7	0	up	cs	repeat	1b5b313b363a3241
+7	0	up	cs	release	1b5b313b363a3341
+7	0	up	ca	press	1b5b313b3741
+7	0	up	ca	repeat	1b5b313b373a3241
+7	0	up	ca	release	1b5b313b373a3341
+7	0	up	sa	press	1b5b313b3441
+7	0	up	sa	repeat	1b5b313b343a3241
+7	0	up	sa	release	1b5b313b343a3341
+7	0	down		press	1b5b42
+7	0	down		repeat	1b5b313b313a3242
+7	0	down		release	1b5b313b313a3342
+7	0	down	s	press	1b5b313b3242
+7	0	down	s	repeat	1b5b313b323a3242
+7	0	down	s	release	1b5b313b323a3342
+7	0	down	c	press	1b5b313b3542
+7	0	down	c	repeat	1b5b313b353a3242
+7	0	down	c	release	1b5b313b353a3342
+7	0	down	a	press	1b5b313b3342
+7	0	down	a	repeat	1b5b313b333a3242
+7	0	down	a	release	1b5b313b333a3342
+7	0	down	cs	press	1b5b313b3642
+7	0	down	cs	repeat	1b5b313b363a3242
+7	0	down	cs	release	1b5b313b363a3342
+7	0	down	ca	press	1b5b313b3742
+7	0	down	ca	repeat	1b5b313b373a3242
+7	0	down	ca	release	1b5b313b373a3342
+7	0	down	sa	press	1b5b313b3442
+7	0	down	sa	repeat	1b5b313b343a3242
+7	0	down	sa	release	1b5b313b343a3342
+7	0	left		press	1b5b44
+7	0	left		repeat	1b5b313b313a3244
+7	0	left		release	1b5b313b313a3344
+7	0	left	s	press	1b5b313b3244
+7	0	left	s	repeat	1b5b313b323a3244
+7	0	left	s	release	1b5b313b323a3344
+7	0	left	c	press	1b5b313b3544
+7	0	left	c	repeat	1b5b313b353a3244
+7	0	left	c	release	1b5b313b353a3344
+7	0	left	a	press	1b5b313b3344
+7	0	left	a	repeat	1b5b313b333a3244
+7	0	left	a	release	1b5b313b333a3344
+7	0	left	cs	press	1b5b313b3644
+7	0	left	cs	repeat	1b5b313b363a3244
+7	0	left	cs	release	1b5b313b363a3344
+7	0	left	ca	press	1b5b313b3744
+7	0	left	ca	repeat	1b5b313b373a3244
+7	0	left	ca	release	1b5b313b373a3344
+7	0	left	sa	press	1b5b313b3444
+7	0	left	sa	repeat	1b5b313b343a3244
+7	0	left	sa	release	1b5b313b343a3344
+7	0	right		press	1b5b43
+7	0	right		repeat	1b5b313b313a3243
+7	0	right		release	1b5b313b313a3343
+7	0	right	s	press	1b5b313b3243
+7	0	right	s	repeat	1b5b313b323a3243
+7	0	right	s	release	1b5b313b323a3343
+7	0	right	c	press	1b5b313b3543
+7	0	right	c	repeat	1b5b313b353a3243
+7	0	right	c	release	1b5b313b353a3343
+7	0	right	a	press	1b5b313b3343
+7	0	right	a	repeat	1b5b313b333a3243
+7	0	right	a	release	1b5b313b333a3343
+7	0	right	cs	press	1b5b313b3643
+7	0	right	cs	repeat	1b5b313b363a3243
+7	0	right	cs	release	1b5b313b363a3343
+7	0	right	ca	press	1b5b313b3743
+7	0	right	ca	repeat	1b5b313b373a3243
+7	0	right	ca	release	1b5b313b373a3343
+7	0	right	sa	press	1b5b313b3443
+7	0	right	sa	repeat	1b5b313b343a3243
+7	0	right	sa	release	1b5b313b343a3343
+7	0	home		press	1b5b48
+7	0	home		repeat	1b5b313b313a3248
+7	0	home		release	1b5b313b313a3348
+7	0	home	s	press	1b5b313b3248
+7	0	home	s	repeat	1b5b313b323a3248
+7	0	home	s	release	1b5b313b323a3348
+7	0	home	c	press	1b5b313b3548
+7	0	home	c	repeat	1b5b313b353a3248
+7	0	home	c	release	1b5b313b353a3348
+7	0	home	a	press	1b5b313b3348
+7	0	home	a	repeat	1b5b313b333a3248
+7	0	home	a	release	1b5b313b333a3348
+7	0	home	cs	press	1b5b313b3648
+7	0	home	cs	repeat	1b5b313b363a3248
+7	0	home	cs	release	1b5b313b363a3348
+7	0	home	ca	press	1b5b313b3748
+7	0	home	ca	repeat	1b5b313b373a3248
+7	0	home	ca	release	1b5b313b373a3348
+7	0	home	sa	press	1b5b313b3448
+7	0	home	sa	repeat	1b5b313b343a3248
+7	0	home	sa	release	1b5b313b343a3348
+7	0	end		press	1b5b46
+7	0	end		repeat	1b5b313b313a3246
+7	0	end		release	1b5b313b313a3346
+7	0	end	s	press	1b5b313b3246
+7	0	end	s	repeat	1b5b313b323a3246
+7	0	end	s	release	1b5b313b323a3346
+7	0	end	c	press	1b5b313b3546
+7	0	end	c	repeat	1b5b313b353a3246
+7	0	end	c	release	1b5b313b353a3346
+7	0	end	a	press	1b5b313b3346
+7	0	end	a	repeat	1b5b313b333a3246
+7	0	end	a	release	1b5b313b333a3346
+7	0	end	cs	press	1b5b313b3646
+7	0	end	cs	repeat	1b5b313b363a3246
+7	0	end	cs	release	1b5b313b363a3346
+7	0	end	ca	press	1b5b313b3746
+7	0	end	ca	repeat	1b5b313b373a3246
+7	0	end	ca	release	1b5b313b373a3346
+7	0	end	sa	press	1b5b313b3446
+7	0	end	sa	repeat	1b5b313b343a3246
+7	0	end	sa	release	1b5b313b343a3346
+7	0	page_up		press	1b5b357e
+7	0	page_up		repeat	1b5b353b313a327e
+7	0	page_up		release	1b5b353b313a337e
+7	0	page_up	s	press	1b5b353b327e
+7	0	page_up	s	repeat	1b5b353b323a327e
+7	0	page_up	s	release	1b5b353b323a337e
+7	0	page_up	c	press	1b5b353b357e
+7	0	page_up	c	repeat	1b5b353b353a327e
+7	0	page_up	c	release	1b5b353b353a337e
+7	0	page_up	a	press	1b5b353b337e
+7	0	page_up	a	repeat	1b5b353b333a327e
+7	0	page_up	a	release	1b5b353b333a337e
+7	0	page_up	cs	press	1b5b353b367e
+7	0	page_up	cs	repeat	1b5b353b363a327e
+7	0	page_up	cs	release	1b5b353b363a337e
+7	0	page_up	ca	press	1b5b353b377e
+7	0	page_up	ca	repeat	1b5b353b373a327e
+7	0	page_up	ca	release	1b5b353b373a337e
+7	0	page_up	sa	press	1b5b353b347e
+7	0	page_up	sa	repeat	1b5b353b343a327e
+7	0	page_up	sa	release	1b5b353b343a337e
+7	0	page_down		press	1b5b367e
+7	0	page_down		repeat	1b5b363b313a327e
+7	0	page_down		release	1b5b363b313a337e
+7	0	page_down	s	press	1b5b363b327e
+7	0	page_down	s	repeat	1b5b363b323a327e
+7	0	page_down	s	release	1b5b363b323a337e
+7	0	page_down	c	press	1b5b363b357e
+7	0	page_down	c	repeat	1b5b363b353a327e
+7	0	page_down	c	release	1b5b363b353a337e
+7	0	page_down	a	press	1b5b363b337e
+7	0	page_down	a	repeat	1b5b363b333a327e
+7	0	page_down	a	release	1b5b363b333a337e
+7	0	page_down	cs	press	1b5b363b367e
+7	0	page_down	cs	repeat	1b5b363b363a327e
+7	0	page_down	cs	release	1b5b363b363a337e
+7	0	page_down	ca	press	1b5b363b377e
+7	0	page_down	ca	repeat	1b5b363b373a327e
+7	0	page_down	ca	release	1b5b363b373a337e
+7	0	page_down	sa	press	1b5b363b347e
+7	0	page_down	sa	repeat	1b5b363b343a327e
+7	0	page_down	sa	release	1b5b363b343a337e
+7	0	insert		press	1b5b327e
+7	0	insert		repeat	1b5b323b313a327e
+7	0	insert		release	1b5b323b313a337e
+7	0	insert	s	press	1b5b323b327e
+7	0	insert	s	repeat	1b5b323b323a327e
+7	0	insert	s	release	1b5b323b323a337e
+7	0	insert	c	press	1b5b323b357e
+7	0	insert	c	repeat	1b5b323b353a327e
+7	0	insert	c	release	1b5b323b353a337e
+7	0	insert	a	press	1b5b323b337e
+7	0	insert	a	repeat	1b5b323b333a327e
+7	0	insert	a	release	1b5b323b333a337e
+7	0	insert	cs	press	1b5b323b367e
+7	0	insert	cs	repeat	1b5b323b363a327e
+7	0	insert	cs	release	1b5b323b363a337e
+7	0	insert	ca	press	1b5b323b377e
+7	0	insert	ca	repeat	1b5b323b373a327e
+7	0	insert	ca	release	1b5b323b373a337e
+7	0	insert	sa	press	1b5b323b347e
+7	0	insert	sa	repeat	1b5b323b343a327e
+7	0	insert	sa	release	1b5b323b343a337e
+7	0	delete		press	1b5b337e
+7	0	delete		repeat	1b5b333b313a327e
+7	0	delete		release	1b5b333b313a337e
+7	0	delete	s	press	1b5b333b327e
+7	0	delete	s	repeat	1b5b333b323a327e
+7	0	delete	s	release	1b5b333b323a337e
+7	0	delete	c	press	1b5b333b357e
+7	0	delete	c	repeat	1b5b333b353a327e
+7	0	delete	c	release	1b5b333b353a337e
+7	0	delete	a	press	1b5b333b337e
+7	0	delete	a	repeat	1b5b333b333a327e
+7	0	delete	a	release	1b5b333b333a337e
+7	0	delete	cs	press	1b5b333b367e
+7	0	delete	cs	repeat	1b5b333b363a327e
+7	0	delete	cs	release	1b5b333b363a337e
+7	0	delete	ca	press	1b5b333b377e
+7	0	delete	ca	repeat	1b5b333b373a327e
+7	0	delete	ca	release	1b5b333b373a337e
+7	0	delete	sa	press	1b5b333b347e
+7	0	delete	sa	repeat	1b5b333b343a327e
+7	0	delete	sa	release	1b5b333b343a337e
+7	0	f1		press	1b5b50
+7	0	f1		repeat	1b5b313b313a3250
+7	0	f1		release	1b5b313b313a3350
+7	0	f1	s	press	1b5b313b3250
+7	0	f1	s	repeat	1b5b313b323a3250
+7	0	f1	s	release	1b5b313b323a3350
+7	0	f1	c	press	1b5b313b3550
+7	0	f1	c	repeat	1b5b313b353a3250
+7	0	f1	c	release	1b5b313b353a3350
+7	0	f1	a	press	1b5b313b3350
+7	0	f1	a	repeat	1b5b313b333a3250
+7	0	f1	a	release	1b5b313b333a3350
+7	0	f1	cs	press	1b5b313b3650
+7	0	f1	cs	repeat	1b5b313b363a3250
+7	0	f1	cs	release	1b5b313b363a3350
+7	0	f1	ca	press	1b5b313b3750
+7	0	f1	ca	repeat	1b5b313b373a3250
+7	0	f1	ca	release	1b5b313b373a3350
+7	0	f1	sa	press	1b5b313b3450
+7	0	f1	sa	repeat	1b5b313b343a3250
+7	0	f1	sa	release	1b5b313b343a3350
+7	0	f2		press	1b5b51
+7	0	f2		repeat	1b5b313b313a3251
+7	0	f2		release	1b5b313b313a3351
+7	0	f2	s	press	1b5b313b3251
+7	0	f2	s	repeat	1b5b313b323a3251
+7	0	f2	s	release	1b5b313b323a3351
+7	0	f2	c	press	1b5b313b3551
+7	0	f2	c	repeat	1b5b313b353a3251
+7	0	f2	c	release	1b5b313b353a3351
+7	0	f2	a	press	1b5b313b3351
+7	0	f2	a	repeat	1b5b313b333a3251
+7	0	f2	a	release	1b5b313b333a3351
+7	0	f2	cs	press	1b5b313b3651
+7	0	f2	cs	repeat	1b5b313b363a3251
+7	0	f2	cs	release	1b5b313b363a3351
+7	0	f2	ca	press	1b5b313b3751
+7	0	f2	ca	repeat	1b5b313b373a3251
+7	0	f2	ca	release	1b5b313b373a3351
+7	0	f2	sa	press	1b5b313b3451
+7	0	f2	sa	repeat	1b5b313b343a3251
+7	0	f2	sa	release	1b5b313b343a3351
+7	0	f3		press	1b5b31337e
+7	0	f3		repeat	1b5b31333b313a327e
+7	0	f3		release	1b5b31333b313a337e
+7	0	f3	s	press	1b5b31333b327e
+7	0	f3	s	repeat	1b5b31333b323a327e
+7	0	f3	s	release	1b5b31333b323a337e
+7	0	f3	c	press	1b5b31333b357e
+7	0	f3	c	repeat	1b5b31333b353a327e
+7	0	f3	c	release	1b5b31333b353a337e
+7	0	f3	a	press	1b5b31333b337e
+7	0	f3	a	repeat	1b5b31333b333a327e
+7	0	f3	a	release	1b5b31333b333a337e
+7	0	f3	cs	press	1b5b31333b367e
+7	0	f3	cs	repeat	1b5b31333b363a327e
+7	0	f3	cs	release	1b5b31333b363a337e
+7	0	f3	ca	press	1b5b31333b377e
+7	0	f3	ca	repeat	1b5b31333b373a327e
+7	0	f3	ca	release	1b5b31333b373a337e
+7	0	f3	sa	press	1b5b31333b347e
+7	0	f3	sa	repeat	1b5b31333b343a327e
+7	0	f3	sa	release	1b5b31333b343a337e
+7	0	f4		press	1b5b53
+7	0	f4		repeat	1b5b313b313a3253
+7	0	f4		release	1b5b313b313a3353
+7	0	f4	s	press	1b5b313b3253
+7	0	f4	s	repeat	1b5b313b323a3253
+7	0	f4	s	release	1b5b313b323a3353
+7	0	f4	c	press	1b5b313b3553
+7	0	f4	c	repeat	1b5b313b353a3253
+7	0	f4	c	release	1b5b313b353a3353
+7	0	f4	a	press	1b5b313b3353
+7	0	f4	a	repeat	1b5b313b333a3253
+7	0	f4	a	release	1b5b313b333a3353
+7	0	f4	cs	press	1b5b313b3653
+7	0	f4	cs	repeat	1b5b313b363a3253
+7	0	f4	cs	release	1b5b313b363a3353
+7	0	f4	ca	press	1b5b313b3753
+7	0	f4	ca	repeat	1b5b313b373a3253
+7	0	f4	ca	release	1b5b313b373a3353
+7	0	f4	sa	press	1b5b313b3453
+7	0	f4	sa	repeat	1b5b313b343a3253
+7	0	f4	sa	release	1b5b313b343a3353
+7	0	f5		press	1b5b31357e
+7	0	f5		repeat	1b5b31353b313a327e
+7	0	f5		release	1b5b31353b313a337e
+7	0	f5	s	press	1b5b31353b327e
+7	0	f5	s	repeat	1b5b31353b323a327e
+7	0	f5	s	release	1b5b31353b323a337e
+7	0	f5	c	press	1b5b31353b357e
+7	0	f5	c	repeat	1b5b31353b353a327e
+7	0	f5	c	release	1b5b31353b353a337e
+7	0	f5	a	press	1b5b31353b337e
+7	0	f5	a	repeat	1b5b31353b333a327e
+7	0	f5	a	release	1b5b31353b333a337e
+7	0	f5	cs	press	1b5b31353b367e
+7	0	f5	cs	repeat	1b5b31353b363a327e
+7	0	f5	cs	release	1b5b31353b363a337e
+7	0	f5	ca	press	1b5b31353b377e
+7	0	f5	ca	repeat	1b5b31353b373a327e
+7	0	f5	ca	release	1b5b31353b373a337e
+7	0	f5	sa	press	1b5b31353b347e
+7	0	f5	sa	repeat	1b5b31353b343a327e
+7	0	f5	sa	release	1b5b31353b343a337e
+7	0	f6		press	1b5b31377e
+7	0	f6		repeat	1b5b31373b313a327e
+7	0	f6		release	1b5b31373b313a337e
+7	0	f6	s	press	1b5b31373b327e
+7	0	f6	s	repeat	1b5b31373b323a327e
+7	0	f6	s	release	1b5b31373b323a337e
+7	0	f6	c	press	1b5b31373b357e
+7	0	f6	c	repeat	1b5b31373b353a327e
+7	0	f6	c	release	1b5b31373b353a337e
+7	0	f6	a	press	1b5b31373b337e
+7	0	f6	a	repeat	1b5b31373b333a327e
+7	0	f6	a	release	1b5b31373b333a337e
+7	0	f6	cs	press	1b5b31373b367e
+7	0	f6	cs	repeat	1b5b31373b363a327e
+7	0	f6	cs	release	1b5b31373b363a337e
+7	0	f6	ca	press	1b5b31373b377e
+7	0	f6	ca	repeat	1b5b31373b373a327e
+7	0	f6	ca	release	1b5b31373b373a337e
+7	0	f6	sa	press	1b5b31373b347e
+7	0	f6	sa	repeat	1b5b31373b343a327e
+7	0	f6	sa	release	1b5b31373b343a337e
+7	0	f7		press	1b5b31387e
+7	0	f7		repeat	1b5b31383b313a327e
+7	0	f7		release	1b5b31383b313a337e
+7	0	f7	s	press	1b5b31383b327e
+7	0	f7	s	repeat	1b5b31383b323a327e
+7	0	f7	s	release	1b5b31383b323a337e
+7	0	f7	c	press	1b5b31383b357e
+7	0	f7	c	repeat	1b5b31383b353a327e
+7	0	f7	c	release	1b5b31383b353a337e
+7	0	f7	a	press	1b5b31383b337e
+7	0	f7	a	repeat	1b5b31383b333a327e
+7	0	f7	a	release	1b5b31383b333a337e
+7	0	f7	cs	press	1b5b31383b367e
+7	0	f7	cs	repeat	1b5b31383b363a327e
+7	0	f7	cs	release	1b5b31383b363a337e
+7	0	f7	ca	press	1b5b31383b377e
+7	0	f7	ca	repeat	1b5b31383b373a327e
+7	0	f7	ca	release	1b5b31383b373a337e
+7	0	f7	sa	press	1b5b31383b347e
+7	0	f7	sa	repeat	1b5b31383b343a327e
+7	0	f7	sa	release	1b5b31383b343a337e
+7	0	f8		press	1b5b31397e
+7	0	f8		repeat	1b5b31393b313a327e
+7	0	f8		release	1b5b31393b313a337e
+7	0	f8	s	press	1b5b31393b327e
+7	0	f8	s	repeat	1b5b31393b323a327e
+7	0	f8	s	release	1b5b31393b323a337e
+7	0	f8	c	press	1b5b31393b357e
+7	0	f8	c	repeat	1b5b31393b353a327e
+7	0	f8	c	release	1b5b31393b353a337e
+7	0	f8	a	press	1b5b31393b337e
+7	0	f8	a	repeat	1b5b31393b333a327e
+7	0	f8	a	release	1b5b31393b333a337e
+7	0	f8	cs	press	1b5b31393b367e
+7	0	f8	cs	repeat	1b5b31393b363a327e
+7	0	f8	cs	release	1b5b31393b363a337e
+7	0	f8	ca	press	1b5b31393b377e
+7	0	f8	ca	repeat	1b5b31393b373a327e
+7	0	f8	ca	release	1b5b31393b373a337e
+7	0	f8	sa	press	1b5b31393b347e
+7	0	f8	sa	repeat	1b5b31393b343a327e
+7	0	f8	sa	release	1b5b31393b343a337e
+7	0	f9		press	1b5b32307e
+7	0	f9		repeat	1b5b32303b313a327e
+7	0	f9		release	1b5b32303b313a337e
+7	0	f9	s	press	1b5b32303b327e
+7	0	f9	s	repeat	1b5b32303b323a327e
+7	0	f9	s	release	1b5b32303b323a337e
+7	0	f9	c	press	1b5b32303b357e
+7	0	f9	c	repeat	1b5b32303b353a327e
+7	0	f9	c	release	1b5b32303b353a337e
+7	0	f9	a	press	1b5b32303b337e
+7	0	f9	a	repeat	1b5b32303b333a327e
+7	0	f9	a	release	1b5b32303b333a337e
+7	0	f9	cs	press	1b5b32303b367e
+7	0	f9	cs	repeat	1b5b32303b363a327e
+7	0	f9	cs	release	1b5b32303b363a337e
+7	0	f9	ca	press	1b5b32303b377e
+7	0	f9	ca	repeat	1b5b32303b373a327e
+7	0	f9	ca	release	1b5b32303b373a337e
+7	0	f9	sa	press	1b5b32303b347e
+7	0	f9	sa	repeat	1b5b32303b343a327e
+7	0	f9	sa	release	1b5b32303b343a337e
+7	0	f10		press	1b5b32317e
+7	0	f10		repeat	1b5b32313b313a327e
+7	0	f10		release	1b5b32313b313a337e
+7	0	f10	s	press	1b5b32313b327e
+7	0	f10	s	repeat	1b5b32313b323a327e
+7	0	f10	s	release	1b5b32313b323a337e
+7	0	f10	c	press	1b5b32313b357e
+7	0	f10	c	repeat	1b5b32313b353a327e
+7	0	f10	c	release	1b5b32313b353a337e
+7	0	f10	a	press	1b5b32313b337e
+7	0	f10	a	repeat	1b5b32313b333a327e
+7	0	f10	a	release	1b5b32313b333a337e
+7	0	f10	cs	press	1b5b32313b367e
+7	0	f10	cs	repeat	1b5b32313b363a327e
+7	0	f10	cs	release	1b5b32313b363a337e
+7	0	f10	ca	press	1b5b32313b377e
+7	0	f10	ca	repeat	1b5b32313b373a327e
+7	0	f10	ca	release	1b5b32313b373a337e
+7	0	f10	sa	press	1b5b32313b347e
+7	0	f10	sa	repeat	1b5b32313b343a327e
+7	0	f10	sa	release	1b5b32313b343a337e
+7	0	f11		press	1b5b32337e
+7	0	f11		repeat	1b5b32333b313a327e
+7	0	f11		release	1b5b32333b313a337e
+7	0	f11	s	press	1b5b32333b327e
+7	0	f11	s	repeat	1b5b32333b323a327e
+7	0	f11	s	release	1b5b32333b323a337e
+7	0	f11	c	press	1b5b32333b357e
+7	0	f11	c	repeat	1b5b32333b353a327e
+7	0	f11	c	release	1b5b32333b353a337e
+7	0	f11	a	press	1b5b32333b337e
+7	0	f11	a	repeat	1b5b32333b333a327e
+7	0	f11	a	release	1b5b32333b333a337e
+7	0	f11	cs	press	1b5b32333b367e
+7	0	f11	cs	repeat	1b5b32333b363a327e
+7	0	f11	cs	release	1b5b32333b363a337e
+7	0	f11	ca	press	1b5b32333b377e
+7	0	f11	ca	repeat	1b5b32333b373a327e
+7	0	f11	ca	release	1b5b32333b373a337e
+7	0	f11	sa	press	1b5b32333b347e
+7	0	f11	sa	repeat	1b5b32333b343a327e
+7	0	f11	sa	release	1b5b32333b343a337e
+7	0	f12		press	1b5b32347e
+7	0	f12		repeat	1b5b32343b313a327e
+7	0	f12		release	1b5b32343b313a337e
+7	0	f12	s	press	1b5b32343b327e
+7	0	f12	s	repeat	1b5b32343b323a327e
+7	0	f12	s	release	1b5b32343b323a337e
+7	0	f12	c	press	1b5b32343b357e
+7	0	f12	c	repeat	1b5b32343b353a327e
+7	0	f12	c	release	1b5b32343b353a337e
+7	0	f12	a	press	1b5b32343b337e
+7	0	f12	a	repeat	1b5b32343b333a327e
+7	0	f12	a	release	1b5b32343b333a337e
+7	0	f12	cs	press	1b5b32343b367e
+7	0	f12	cs	repeat	1b5b32343b363a327e
+7	0	f12	cs	release	1b5b32343b363a337e
+7	0	f12	ca	press	1b5b32343b377e
+7	0	f12	ca	repeat	1b5b32343b373a327e
+7	0	f12	ca	release	1b5b32343b373a337e
+7	0	f12	sa	press	1b5b32343b347e
+7	0	f12	sa	repeat	1b5b32343b343a327e
+7	0	f12	sa	release	1b5b32343b343a337e
+9	0	a		press	1b5b393775
+9	0	a	s	press	1b5b39373b3275
+9	0	a	c	press	1b5b39373b3575
+9	0	a	a	press	1b5b39373b3375
+9	0	a	cs	press	1b5b39373b3675
+9	0	a	ca	press	1b5b39373b3775
+9	0	a	sa	press	1b5b39373b3475
+9	0	space		press	1b5b333275
+9	0	space	s	press	1b5b33323b3275
+9	0	space	c	press	1b5b33323b3575
+9	0	space	a	press	1b5b33323b3375
+9	0	space	cs	press	1b5b33323b3675
+9	0	space	ca	press	1b5b33323b3775
+9	0	space	sa	press	1b5b33323b3475
+9	0	enter		press	1b5b313375
+9	0	enter	s	press	1b5b31333b3275
+9	0	enter	c	press	1b5b31333b3575
+9	0	enter	a	press	1b5b31333b3375
+9	0	enter	cs	press	1b5b31333b3675
+9	0	enter	ca	press	1b5b31333b3775
+9	0	enter	sa	press	1b5b31333b3475
+9	0	tab		press	1b5b3975
+9	0	tab	s	press	1b5b393b3275
+9	0	tab	c	press	1b5b393b3575
+9	0	tab	a	press	1b5b393b3375
+9	0	tab	cs	press	1b5b393b3675
+9	0	tab	ca	press	1b5b393b3775
+9	0	tab	sa	press	1b5b393b3475
+9	0	backspace		press	1b5b31323775
+9	0	backspace	s	press	1b5b3132373b3275
+9	0	backspace	c	press	1b5b3132373b3575
+9	0	backspace	a	press	1b5b3132373b3375
+9	0	backspace	cs	press	1b5b3132373b3675
+9	0	backspace	ca	press	1b5b3132373b3775
+9	0	backspace	sa	press	1b5b3132373b3475
+9	0	escape		press	1b5b323775
+9	0	escape	s	press	1b5b32373b3275
+9	0	escape	c	press	1b5b32373b3575
+9	0	escape	a	press	1b5b32373b3375
+9	0	escape	cs	press	1b5b32373b3675
+9	0	escape	ca	press	1b5b32373b3775
+9	0	escape	sa	press	1b5b32373b3475
+9	0	up		press	1b5b41
+9	0	up	s	press	1b5b313b3241
+9	0	up	c	press	1b5b313b3541
+9	0	up	a	press	1b5b313b3341
+9	0	up	cs	press	1b5b313b3641
+9	0	up	ca	press	1b5b313b3741
+9	0	up	sa	press	1b5b313b3441
+9	0	down		press	1b5b42
+9	0	down	s	press	1b5b313b3242
+9	0	down	c	press	1b5b313b3542
+9	0	down	a	press	1b5b313b3342
+9	0	down	cs	press	1b5b313b3642
+9	0	down	ca	press	1b5b313b3742
+9	0	down	sa	press	1b5b313b3442
+9	0	left		press	1b5b44
+9	0	left	s	press	1b5b313b3244
+9	0	left	c	press	1b5b313b3544
+9	0	left	a	press	1b5b313b3344
+9	0	left	cs	press	1b5b313b3644
+9	0	left	ca	press	1b5b313b3744
+9	0	left	sa	press	1b5b313b3444
+9	0	right		press	1b5b43
+9	0	right	s	press	1b5b313b3243
+9	0	right	c	press	1b5b313b3543
+9	0	right	a	press	1b5b313b3343
+9	0	right	cs	press	1b5b313b3643
+9	0	right	ca	press	1b5b313b3743
+9	0	right	sa	press	1b5b313b3443
+9	0	home		press	1b5b48
+9	0	home	s	press	1b5b313b3248
+9	0	home	c	press	1b5b313b3548
+9	0	home	a	press	1b5b313b3348
+9	0	home	cs	press	1b5b313b3648
+9	0	home	ca	press	1b5b313b3748
+9	0	home	sa	press	1b5b313b3448
+9	0	end		press	1b5b46
+9	0	end	s	press	1b5b313b3246
+9	0	end	c	press	1b5b313b3546
+9	0	end	a	press	1b5b313b3346
+9	0	end	cs	press	1b5b313b3646
+9	0	end	ca	press	1b5b313b3746
+9	0	end	sa	press	1b5b313b3446
+9	0	page_up		press	1b5b357e
+9	0	page_up	s	press	1b5b353b327e
+9	0	page_up	c	press	1b5b353b357e
+9	0	page_up	a	press	1b5b353b337e
+9	0	page_up	cs	press	1b5b353b367e
+9	0	page_up	ca	press	1b5b353b377e
+9	0	page_up	sa	press	1b5b353b347e
+9	0	page_down		press	1b5b367e
+9	0	page_down	s	press	1b5b363b327e
+9	0	page_down	c	press	1b5b363b357e
+9	0	page_down	a	press	1b5b363b337e
+9	0	page_down	cs	press	1b5b363b367e
+9	0	page_down	ca	press	1b5b363b377e
+9	0	page_down	sa	press	1b5b363b347e
+9	0	insert		press	1b5b327e
+9	0	insert	s	press	1b5b323b327e
+9	0	insert	c	press	1b5b323b357e
+9	0	insert	a	press	1b5b323b337e
+9	0	insert	cs	press	1b5b323b367e
+9	0	insert	ca	press	1b5b323b377e
+9	0	insert	sa	press	1b5b323b347e
+9	0	delete		press	1b5b337e
+9	0	delete	s	press	1b5b333b327e
+9	0	delete	c	press	1b5b333b357e
+9	0	delete	a	press	1b5b333b337e
+9	0	delete	cs	press	1b5b333b367e
+9	0	delete	ca	press	1b5b333b377e
+9	0	delete	sa	press	1b5b333b347e
+9	0	f1		press	1b5b50
+9	0	f1	s	press	1b5b313b3250
+9	0	f1	c	press	1b5b313b3550
+9	0	f1	a	press	1b5b313b3350
+9	0	f1	cs	press	1b5b313b3650
+9	0	f1	ca	press	1b5b313b3750
+9	0	f1	sa	press	1b5b313b3450
+9	0	f2		press	1b5b51
+9	0	f2	s	press	1b5b313b3251
+9	0	f2	c	press	1b5b313b3551
+9	0	f2	a	press	1b5b313b3351
+9	0	f2	cs	press	1b5b313b3651
+9	0	f2	ca	press	1b5b313b3751
+9	0	f2	sa	press	1b5b313b3451
+9	0	f3		press	1b5b31337e
+9	0	f3	s	press	1b5b31333b327e
+9	0	f3	c	press	1b5b31333b357e
+9	0	f3	a	press	1b5b31333b337e
+9	0	f3	cs	press	1b5b31333b367e
+9	0	f3	ca	press	1b5b31333b377e
+9	0	f3	sa	press	1b5b31333b347e
+9	0	f4		press	1b5b53
+9	0	f4	s	press	1b5b313b3253
+9	0	f4	c	press	1b5b313b3553
+9	0	f4	a	press	1b5b313b3353
+9	0	f4	cs	press	1b5b313b3653
+9	0	f4	ca	press	1b5b313b3753
+9	0	f4	sa	press	1b5b313b3453
+9	0	f5		press	1b5b31357e
+9	0	f5	s	press	1b5b31353b327e
+9	0	f5	c	press	1b5b31353b357e
+9	0	f5	a	press	1b5b31353b337e
+9	0	f5	cs	press	1b5b31353b367e
+9	0	f5	ca	press	1b5b31353b377e
+9	0	f5	sa	press	1b5b31353b347e
+9	0	f6		press	1b5b31377e
+9	0	f6	s	press	1b5b31373b327e
+9	0	f6	c	press	1b5b31373b357e
+9	0	f6	a	press	1b5b31373b337e
+9	0	f6	cs	press	1b5b31373b367e
+9	0	f6	ca	press	1b5b31373b377e
+9	0	f6	sa	press	1b5b31373b347e
+9	0	f7		press	1b5b31387e
+9	0	f7	s	press	1b5b31383b327e
+9	0	f7	c	press	1b5b31383b357e
+9	0	f7	a	press	1b5b31383b337e
+9	0	f7	cs	press	1b5b31383b367e
+9	0	f7	ca	press	1b5b31383b377e
+9	0	f7	sa	press	1b5b31383b347e
+9	0	f8		press	1b5b31397e
+9	0	f8	s	press	1b5b31393b327e
+9	0	f8	c	press	1b5b31393b357e
+9	0	f8	a	press	1b5b31393b337e
+9	0	f8	cs	press	1b5b31393b367e
+9	0	f8	ca	press	1b5b31393b377e
+9	0	f8	sa	press	1b5b31393b347e
+9	0	f9		press	1b5b32307e
+9	0	f9	s	press	1b5b32303b327e
+9	0	f9	c	press	1b5b32303b357e
+9	0	f9	a	press	1b5b32303b337e
+9	0	f9	cs	press	1b5b32303b367e
+9	0	f9	ca	press	1b5b32303b377e
+9	0	f9	sa	press	1b5b32303b347e
+9	0	f10		press	1b5b32317e
+9	0	f10	s	press	1b5b32313b327e
+9	0	f10	c	press	1b5b32313b357e
+9	0	f10	a	press	1b5b32313b337e
+9	0	f10	cs	press	1b5b32313b367e
+9	0	f10	ca	press	1b5b32313b377e
+9	0	f10	sa	press	1b5b32313b347e
+9	0	f11		press	1b5b32337e
+9	0	f11	s	press	1b5b32333b327e
+9	0	f11	c	press	1b5b32333b357e
+9	0	f11	a	press	1b5b32333b337e
+9	0	f11	cs	press	1b5b32333b367e
+9	0	f11	ca	press	1b5b32333b377e
+9	0	f11	sa	press	1b5b32333b347e
+9	0	f12		press	1b5b32347e
+9	0	f12	s	press	1b5b32343b327e
+9	0	f12	c	press	1b5b32343b357e
+9	0	f12	a	press	1b5b32343b337e
+9	0	f12	cs	press	1b5b32343b367e
+9	0	f12	ca	press	1b5b32343b377e
+9	0	f12	sa	press	1b5b32343b347e
+15	0	a		press	1b5b393775
+15	0	a		repeat	1b5b39373b313a3275
+15	0	a		release	1b5b39373b313a3375
+15	0	a	s	press	1b5b39373a36353b3275
+15	0	a	s	repeat	1b5b39373a36353b323a3275
+15	0	a	s	release	1b5b39373a36353b323a3375
+15	0	a	c	press	1b5b39373b3575
+15	0	a	c	repeat	1b5b39373b353a3275
+15	0	a	c	release	1b5b39373b353a3375
+15	0	a	a	press	1b5b39373b3375
+15	0	a	a	repeat	1b5b39373b333a3275
+15	0	a	a	release	1b5b39373b333a3375
+15	0	a	cs	press	1b5b39373a36353b3675
+15	0	a	cs	repeat	1b5b39373a36353b363a3275
+15	0	a	cs	release	1b5b39373a36353b363a3375
+15	0	a	ca	press	1b5b39373b3775
+15	0	a	ca	repeat	1b5b39373b373a3275
+15	0	a	ca	release	1b5b39373b373a3375
+15	0	a	sa	press	1b5b39373a36353b3475
+15	0	a	sa	repeat	1b5b39373a36353b343a3275
+15	0	a	sa	release	1b5b39373a36353b343a3375
+15	0	space		press	1b5b333275
+15	0	space		repeat	1b5b33323b313a3275
+15	0	space		release	1b5b33323b313a3375
+15	0	space	s	press	1b5b33323b3275
+15	0	space	s	repeat	1b5b33323b323a3275
+15	0	space	s	release	1b5b33323b323a3375
+15	0	space	c	press	1b5b33323b3575
+15	0	space	c	repeat	1b5b33323b353a3275
+15	0	space	c	release	1b5b33323b353a3375
+15	0	space	a	press	1b5b33323b3375
+15	0	space	a	repeat	1b5b33323b333a3275
+15	0	space	a	release	1b5b33323b333a3375
+15	0	space	cs	press	1b5b33323b3675
+15	0	space	cs	repeat	1b5b33323b363a3275
+15	0	space	cs	release	1b5b33323b363a3375
+15	0	space	ca	press	1b5b33323b3775
+15	0	space	ca	repeat	1b5b33323b373a3275
+15	0	space	ca	release	1b5b33323b373a3375
+15	0	space	sa	press	1b5b33323b3475
+15	0	space	sa	repeat	1b5b33323b343a3275
+15	0	space	sa	release	1b5b33323b343a3375
+15	0	enter		press	1b5b313375
+15	0	enter		repeat	1b5b31333b313a3275
+15	0	enter		release	1b5b31333b313a3375
+15	0	enter	s	press	1b5b31333b3275
+15	0	enter	s	repeat	1b5b31333b323a3275
+15	0	enter	s	release	1b5b31333b323a3375
+15	0	enter	c	press	1b5b31333b3575
+15	0	enter	c	repeat	1b5b31333b353a3275
+15	0	enter	c	release	1b5b31333b353a3375
+15	0	enter	a	press	1b5b31333b3375
+15	0	enter	a	repeat	1b5b31333b333a3275
+15	0	enter	a	release	1b5b31333b333a3375
+15	0	enter	cs	press	1b5b31333b3675
+15	0	enter	cs	repeat	1b5b31333b363a3275
+15	0	enter	cs	release	1b5b31333b363a3375
+15	0	enter	ca	press	1b5b31333b3775
+15	0	enter	ca	repeat	1b5b31333b373a3275
+15	0	enter	ca	release	1b5b31333b373a3375
+15	0	enter	sa	press	1b5b31333b3475
+15	0	enter	sa	repeat	1b5b31333b343a3275
+15	0	enter	sa	release	1b5b31333b343a3375
+15	0	tab		press	1b5b3975
+15	0	tab		repeat	1b5b393b313a3275
+15	0	tab		release	1b5b393b313a3375
+15	0	tab	s	press	1b5b393b3275
+15	0	tab	s	repeat	1b5b393b323a3275
+15	0	tab	s	release	1b5b393b323a3375
+15	0	tab	c	press	1b5b393b3575
+15	0	tab	c	repeat	1b5b393b353a3275
+15	0	tab	c	release	1b5b393b353a3375
+15	0	tab	a	press	1b5b393b3375
+15	0	tab	a	repeat	1b5b393b333a3275
+15	0	tab	a	release	1b5b393b333a3375
+15	0	tab	cs	press	1b5b393b3675
+15	0	tab	cs	repeat	1b5b393b363a3275
+15	0	tab	cs	release	1b5b393b363a3375
+15	0	tab	ca	press	1b5b393b3775
+15	0	tab	ca	repeat	1b5b393b373a3275
+15	0	tab	ca	release	1b5b393b373a3375
+15	0	tab	sa	press	1b5b393b3475
+15	0	tab	sa	repeat	1b5b393b343a3275
+15	0	tab	sa	release	1b5b393b343a3375
+15	0	backspace		press	1b5b31323775
+15	0	backspace		repeat	1b5b3132373b313a3275
+15	0	backspace		release	1b5b3132373b313a3375
+15	0	backspace	s	press	1b5b3132373b3275
+15	0	backspace	s	repeat	1b5b3132373b323a3275
+15	0	backspace	s	release	1b5b3132373b323a3375
+15	0	backspace	c	press	1b5b3132373b3575
+15	0	backspace	c	repeat	1b5b3132373b353a3275
+15	0	backspace	c	release	1b5b3132373b353a3375
+15	0	backspace	a	press	1b5b3132373b3375
+15	0	backspace	a	repeat	1b5b3132373b333a3275
+15	0	backspace	a	release	1b5b3132373b333a3375
+15	0	backspace	cs	press	1b5b3132373b3675
+15	0	backspace	cs	repeat	1b5b3132373b363a3275
+15	0	backspace	cs	release	1b5b3132373b363a3375
+15	0	backspace	ca	press	1b5b3132373b3775
+15	0	backspace	ca	repeat	1b5b3132373b373a3275
+15	0	backspace	ca	release	1b5b3132373b373a3375
+15	0	backspace	sa	press	1b5b3132373b3475
+15	0	backspace	sa	repeat	1b5b3132373b343a3275
+15	0	backspace	sa	release	1b5b3132373b343a3375
+15	0	escape		press	1b5b323775
+15	0	escape		repeat	1b5b32373b313a3275
+15	0	escape		release	1b5b32373b313a3375
+15	0	escape	s	press	1b5b32373b3275
+15	0	escape	s	repeat	1b5b32373b323a3275
+15	0	escape	s	release	1b5b32373b323a3375
+15	0	escape	c	press	1b5b32373b3575
+15	0	escape	c	repeat	1b5b32373b353a3275
+15	0	escape	c	release	1b5b32373b353a3375
+15	0	escape	a	press	1b5b32373b3375
+15	0	escape	a	repeat	1b5b32373b333a3275
+15	0	escape	a	release	1b5b32373b333a3375
+15	0	escape	cs	press	1b5b32373b3675
+15	0	escape	cs	repeat	1b5b32373b363a3275
+15	0	escape	cs	release	1b5b32373b363a3375
+15	0	escape	ca	press	1b5b32373b3775
+15	0	escape	ca	repeat	1b5b32373b373a3275
+15	0	escape	ca	release	1b5b32373b373a3375
+15	0	escape	sa	press	1b5b32373b3475
+15	0	escape	sa	repeat	1b5b32373b343a3275
+15	0	escape	sa	release	1b5b32373b343a3375
+15	0	up		press	1b5b41
+15	0	up		repeat	1b5b313b313a3241
+15	0	up		release	1b5b313b313a3341
+15	0	up	s	press	1b5b313b3241
+15	0	up	s	repeat	1b5b313b323a3241
+15	0	up	s	release	1b5b313b323a3341
+15	0	up	c	press	1b5b313b3541
+15	0	up	c	repeat	1b5b313b353a3241
+15	0	up	c	release	1b5b313b353a3341
+15	0	up	a	press	1b5b313b3341
+15	0	up	a	repeat	1b5b313b333a3241
+15	0	up	a	release	1b5b313b333a3341
+15	0	up	cs	press	1b5b313b3641
+15	0	up	cs	repeat	1b5b313b363a3241
+15	0	up	cs	release	1b5b313b363a3341
+15	0	up	ca	press	1b5b313b3741
+15	0	up	ca	repeat	1b5b313b373a3241
+15	0	up	ca	release	1b5b313b373a3341
+15	0	up	sa	press	1b5b313b3441
+15	0	up	sa	repeat	1b5b313b343a3241
+15	0	up	sa	release	1b5b313b343a3341
+15	0	down		press	1b5b42
+15	0	down		repeat	1b5b313b313a3242
+15	0	down		release	1b5b313b313a3342
+15	0	down	s	press	1b5b313b3242
+15	0	down	s	repeat	1b5b313b323a3242
+15	0	down	s	release	1b5b313b323a3342
+15	0	down	c	press	1b5b313b3542
+15	0	down	c	repeat	1b5b313b353a3242
+15	0	down	c	release	1b5b313b353a3342
+15	0	down	a	press	1b5b313b3342
+15	0	down	a	repeat	1b5b313b333a3242
+15	0	down	a	release	1b5b313b333a3342
+15	0	down	cs	press	1b5b313b3642
+15	0	down	cs	repeat	1b5b313b363a3242
+15	0	down	cs	release	1b5b313b363a3342
+15	0	down	ca	press	1b5b313b3742
+15	0	down	ca	repeat	1b5b313b373a3242
+15	0	down	ca	release	1b5b313b373a3342
+15	0	down	sa	press	1b5b313b3442
+15	0	down	sa	repeat	1b5b313b343a3242
+15	0	down	sa	release	1b5b313b343a3342
+15	0	left		press	1b5b44
+15	0	left		repeat	1b5b313b313a3244
+15	0	left		release	1b5b313b313a3344
+15	0	left	s	press	1b5b313b3244
+15	0	left	s	repeat	1b5b313b323a3244
+15	0	left	s	release	1b5b313b323a3344
+15	0	left	c	press	1b5b313b3544
+15	0	left	c	repeat	1b5b313b353a3244
+15	0	left	c	release	1b5b313b353a3344
+15	0	left	a	press	1b5b313b3344
+15	0	left	a	repeat	1b5b313b333a3244
+15	0	left	a	release	1b5b313b333a3344
+15	0	left	cs	press	1b5b313b3644
+15	0	left	cs	repeat	1b5b313b363a3244
+15	0	left	cs	release	1b5b313b363a3344
+15	0	left	ca	press	1b5b313b3744
+15	0	left	ca	repeat	1b5b313b373a3244
+15	0	left	ca	release	1b5b313b373a3344
+15	0	left	sa	press	1b5b313b3444
+15	0	left	sa	repeat	1b5b313b343a3244
+15	0	left	sa	release	1b5b313b343a3344
+15	0	right		press	1b5b43
+15	0	right		repeat	1b5b313b313a3243
+15	0	right		release	1b5b313b313a3343
+15	0	right	s	press	1b5b313b3243
+15	0	right	s	repeat	1b5b313b323a3243
+15	0	right	s	release	1b5b313b323a3343
+15	0	right	c	press	1b5b313b3543
+15	0	right	c	repeat	1b5b313b353a3243
+15	0	right	c	release	1b5b313b353a3343
+15	0	right	a	press	1b5b313b3343
+15	0	right	a	repeat	1b5b313b333a3243
+15	0	right	a	release	1b5b313b333a3343
+15	0	right	cs	press	1b5b313b3643
+15	0	right	cs	repeat	1b5b313b363a3243
+15	0	right	cs	release	1b5b313b363a3343
+15	0	right	ca	press	1b5b313b3743
+15	0	right	ca	repeat	1b5b313b373a3243
+15	0	right	ca	release	1b5b313b373a3343
+15	0	right	sa	press	1b5b313b3443
+15	0	right	sa	repeat	1b5b313b343a3243
+15	0	right	sa	release	1b5b313b343a3343
+15	0	home		press	1b5b48
+15	0	home		repeat	1b5b313b313a3248
+15	0	home		release	1b5b313b313a3348
+15	0	home	s	press	1b5b313b3248
+15	0	home	s	repeat	1b5b313b323a3248
+15	0	home	s	release	1b5b313b323a3348
+15	0	home	c	press	1b5b313b3548
+15	0	home	c	repeat	1b5b313b353a3248
+15	0	home	c	release	1b5b313b353a3348
+15	0	home	a	press	1b5b313b3348
+15	0	home	a	repeat	1b5b313b333a3248
+15	0	home	a	release	1b5b313b333a3348
+15	0	home	cs	press	1b5b313b3648
+15	0	home	cs	repeat	1b5b313b363a3248
+15	0	home	cs	release	1b5b313b363a3348
+15	0	home	ca	press	1b5b313b3748
+15	0	home	ca	repeat	1b5b313b373a3248
+15	0	home	ca	release	1b5b313b373a3348
+15	0	home	sa	press	1b5b313b3448
+15	0	home	sa	repeat	1b5b313b343a3248
+15	0	home	sa	release	1b5b313b343a3348
+15	0	end		press	1b5b46
+15	0	end		repeat	1b5b313b313a3246
+15	0	end		release	1b5b313b313a3346
+15	0	end	s	press	1b5b313b3246
+15	0	end	s	repeat	1b5b313b323a3246
+15	0	end	s	release	1b5b313b323a3346
+15	0	end	c	press	1b5b313b3546
+15	0	end	c	repeat	1b5b313b353a3246
+15	0	end	c	release	1b5b313b353a3346
+15	0	end	a	press	1b5b313b3346
+15	0	end	a	repeat	1b5b313b333a3246
+15	0	end	a	release	1b5b313b333a3346
+15	0	end	cs	press	1b5b313b3646
+15	0	end	cs	repeat	1b5b313b363a3246
+15	0	end	cs	release	1b5b313b363a3346
+15	0	end	ca	press	1b5b313b3746
+15	0	end	ca	repeat	1b5b313b373a3246
+15	0	end	ca	release	1b5b313b373a3346
+15	0	end	sa	press	1b5b313b3446
+15	0	end	sa	repeat	1b5b313b343a3246
+15	0	end	sa	release	1b5b313b343a3346
+15	0	page_up		press	1b5b357e
+15	0	page_up		repeat	1b5b353b313a327e
+15	0	page_up		release	1b5b353b313a337e
+15	0	page_up	s	press	1b5b353b327e
+15	0	page_up	s	repeat	1b5b353b323a327e
+15	0	page_up	s	release	1b5b353b323a337e
+15	0	page_up	c	press	1b5b353b357e
+15	0	page_up	c	repeat	1b5b353b353a327e
+15	0	page_up	c	release	1b5b353b353a337e
+15	0	page_up	a	press	1b5b353b337e
+15	0	page_up	a	repeat	1b5b353b333a327e
+15	0	page_up	a	release	1b5b353b333a337e
+15	0	page_up	cs	press	1b5b353b367e
+15	0	page_up	cs	repeat	1b5b353b363a327e
+15	0	page_up	cs	release	1b5b353b363a337e
+15	0	page_up	ca	press	1b5b353b377e
+15	0	page_up	ca	repeat	1b5b353b373a327e
+15	0	page_up	ca	release	1b5b353b373a337e
+15	0	page_up	sa	press	1b5b353b347e
+15	0	page_up	sa	repeat	1b5b353b343a327e
+15	0	page_up	sa	release	1b5b353b343a337e
+15	0	page_down		press	1b5b367e
+15	0	page_down		repeat	1b5b363b313a327e
+15	0	page_down		release	1b5b363b313a337e
+15	0	page_down	s	press	1b5b363b327e
+15	0	page_down	s	repeat	1b5b363b323a327e
+15	0	page_down	s	release	1b5b363b323a337e
+15	0	page_down	c	press	1b5b363b357e
+15	0	page_down	c	repeat	1b5b363b353a327e
+15	0	page_down	c	release	1b5b363b353a337e
+15	0	page_down	a	press	1b5b363b337e
+15	0	page_down	a	repeat	1b5b363b333a327e
+15	0	page_down	a	release	1b5b363b333a337e
+15	0	page_down	cs	press	1b5b363b367e
+15	0	page_down	cs	repeat	1b5b363b363a327e
+15	0	page_down	cs	release	1b5b363b363a337e
+15	0	page_down	ca	press	1b5b363b377e
+15	0	page_down	ca	repeat	1b5b363b373a327e
+15	0	page_down	ca	release	1b5b363b373a337e
+15	0	page_down	sa	press	1b5b363b347e
+15	0	page_down	sa	repeat	1b5b363b343a327e
+15	0	page_down	sa	release	1b5b363b343a337e
+15	0	insert		press	1b5b327e
+15	0	insert		repeat	1b5b323b313a327e
+15	0	insert		release	1b5b323b313a337e
+15	0	insert	s	press	1b5b323b327e
+15	0	insert	s	repeat	1b5b323b323a327e
+15	0	insert	s	release	1b5b323b323a337e
+15	0	insert	c	press	1b5b323b357e
+15	0	insert	c	repeat	1b5b323b353a327e
+15	0	insert	c	release	1b5b323b353a337e
+15	0	insert	a	press	1b5b323b337e
+15	0	insert	a	repeat	1b5b323b333a327e
+15	0	insert	a	release	1b5b323b333a337e
+15	0	insert	cs	press	1b5b323b367e
+15	0	insert	cs	repeat	1b5b323b363a327e
+15	0	insert	cs	release	1b5b323b363a337e
+15	0	insert	ca	press	1b5b323b377e
+15	0	insert	ca	repeat	1b5b323b373a327e
+15	0	insert	ca	release	1b5b323b373a337e
+15	0	insert	sa	press	1b5b323b347e
+15	0	insert	sa	repeat	1b5b323b343a327e
+15	0	insert	sa	release	1b5b323b343a337e
+15	0	delete		press	1b5b337e
+15	0	delete		repeat	1b5b333b313a327e
+15	0	delete		release	1b5b333b313a337e
+15	0	delete	s	press	1b5b333b327e
+15	0	delete	s	repeat	1b5b333b323a327e
+15	0	delete	s	release	1b5b333b323a337e
+15	0	delete	c	press	1b5b333b357e
+15	0	delete	c	repeat	1b5b333b353a327e
+15	0	delete	c	release	1b5b333b353a337e
+15	0	delete	a	press	1b5b333b337e
+15	0	delete	a	repeat	1b5b333b333a327e
+15	0	delete	a	release	1b5b333b333a337e
+15	0	delete	cs	press	1b5b333b367e
+15	0	delete	cs	repeat	1b5b333b363a327e
+15	0	delete	cs	release	1b5b333b363a337e
+15	0	delete	ca	press	1b5b333b377e
+15	0	delete	ca	repeat	1b5b333b373a327e
+15	0	delete	ca	release	1b5b333b373a337e
+15	0	delete	sa	press	1b5b333b347e
+15	0	delete	sa	repeat	1b5b333b343a327e
+15	0	delete	sa	release	1b5b333b343a337e
+15	0	f1		press	1b5b50
+15	0	f1		repeat	1b5b313b313a3250
+15	0	f1		release	1b5b313b313a3350
+15	0	f1	s	press	1b5b313b3250
+15	0	f1	s	repeat	1b5b313b323a3250
+15	0	f1	s	release	1b5b313b323a3350
+15	0	f1	c	press	1b5b313b3550
+15	0	f1	c	repeat	1b5b313b353a3250
+15	0	f1	c	release	1b5b313b353a3350
+15	0	f1	a	press	1b5b313b3350
+15	0	f1	a	repeat	1b5b313b333a3250
+15	0	f1	a	release	1b5b313b333a3350
+15	0	f1	cs	press	1b5b313b3650
+15	0	f1	cs	repeat	1b5b313b363a3250
+15	0	f1	cs	release	1b5b313b363a3350
+15	0	f1	ca	press	1b5b313b3750
+15	0	f1	ca	repeat	1b5b313b373a3250
+15	0	f1	ca	release	1b5b313b373a3350
+15	0	f1	sa	press	1b5b313b3450
+15	0	f1	sa	repeat	1b5b313b343a3250
+15	0	f1	sa	release	1b5b313b343a3350
+15	0	f2		press	1b5b51
+15	0	f2		repeat	1b5b313b313a3251
+15	0	f2		release	1b5b313b313a3351
+15	0	f2	s	press	1b5b313b3251
+15	0	f2	s	repeat	1b5b313b323a3251
+15	0	f2	s	release	1b5b313b323a3351
+15	0	f2	c	press	1b5b313b3551
+15	0	f2	c	repeat	1b5b313b353a3251
+15	0	f2	c	release	1b5b313b353a3351
+15	0	f2	a	press	1b5b313b3351
+15	0	f2	a	repeat	1b5b313b333a3251
+15	0	f2	a	release	1b5b313b333a3351
+15	0	f2	cs	press	1b5b313b3651
+15	0	f2	cs	repeat	1b5b313b363a3251
+15	0	f2	cs	release	1b5b313b363a3351
+15	0	f2	ca	press	1b5b313b3751
+15	0	f2	ca	repeat	1b5b313b373a3251
+15	0	f2	ca	release	1b5b313b373a3351
+15	0	f2	sa	press	1b5b313b3451
+15	0	f2	sa	repeat	1b5b313b343a3251
+15	0	f2	sa	release	1b5b313b343a3351
+15	0	f3		press	1b5b31337e
+15	0	f3		repeat	1b5b31333b313a327e
+15	0	f3		release	1b5b31333b313a337e
+15	0	f3	s	press	1b5b31333b327e
+15	0	f3	s	repeat	1b5b31333b323a327e
+15	0	f3	s	release	1b5b31333b323a337e
+15	0	f3	c	press	1b5b31333b357e
+15	0	f3	c	repeat	1b5b31333b353a327e
+15	0	f3	c	release	1b5b31333b353a337e
+15	0	f3	a	press	1b5b31333b337e
+15	0	f3	a	repeat	1b5b31333b333a327e
+15	0	f3	a	release	1b5b31333b333a337e
+15	0	f3	cs	press	1b5b31333b367e
+15	0	f3	cs	repeat	1b5b31333b363a327e
+15	0	f3	cs	release	1b5b31333b363a337e
+15	0	f3	ca	press	1b5b31333b377e
+15	0	f3	ca	repeat	1b5b31333b373a327e
+15	0	f3	ca	release	1b5b31333b373a337e
+15	0	f3	sa	press	1b5b31333b347e
+15	0	f3	sa	repeat	1b5b31333b343a327e
+15	0	f3	sa	release	1b5b31333b343a337e
+15	0	f4		press	1b5b53
+15	0	f4		repeat	1b5b313b313a3253
+15	0	f4		release	1b5b313b313a3353
+15	0	f4	s	press	1b5b313b3253
+15	0	f4	s	repeat	1b5b313b323a3253
+15	0	f4	s	release	1b5b313b323a3353
+15	0	f4	c	press	1b5b313b3553
+15	0	f4	c	repeat	1b5b313b353a3253
+15	0	f4	c	release	1b5b313b353a3353
+15	0	f4	a	press	1b5b313b3353
+15	0	f4	a	repeat	1b5b313b333a3253
+15	0	f4	a	release	1b5b313b333a3353
+15	0	f4	cs	press	1b5b313b3653
+15	0	f4	cs	repeat	1b5b313b363a3253
+15	0	f4	cs	release	1b5b313b363a3353
+15	0	f4	ca	press	1b5b313b3753
+15	0	f4	ca	repeat	1b5b313b373a3253
+15	0	f4	ca	release	1b5b313b373a3353
+15	0	f4	sa	press	1b5b313b3453
+15	0	f4	sa	repeat	1b5b313b343a3253
+15	0	f4	sa	release	1b5b313b343a3353
+15	0	f5		press	1b5b31357e
+15	0	f5		repeat	1b5b31353b313a327e
+15	0	f5		release	1b5b31353b313a337e
+15	0	f5	s	press	1b5b31353b327e
+15	0	f5	s	repeat	1b5b31353b323a327e
+15	0	f5	s	release	1b5b31353b323a337e
+15	0	f5	c	press	1b5b31353b357e
+15	0	f5	c	repeat	1b5b31353b353a327e
+15	0	f5	c	release	1b5b31353b353a337e
+15	0	f5	a	press	1b5b31353b337e
+15	0	f5	a	repeat	1b5b31353b333a327e
+15	0	f5	a	release	1b5b31353b333a337e
+15	0	f5	cs	press	1b5b31353b367e
+15	0	f5	cs	repeat	1b5b31353b363a327e
+15	0	f5	cs	release	1b5b31353b363a337e
+15	0	f5	ca	press	1b5b31353b377e
+15	0	f5	ca	repeat	1b5b31353b373a327e
+15	0	f5	ca	release	1b5b31353b373a337e
+15	0	f5	sa	press	1b5b31353b347e
+15	0	f5	sa	repeat	1b5b31353b343a327e
+15	0	f5	sa	release	1b5b31353b343a337e
+15	0	f6		press	1b5b31377e
+15	0	f6		repeat	1b5b31373b313a327e
+15	0	f6		release	1b5b31373b313a337e
+15	0	f6	s	press	1b5b31373b327e
+15	0	f6	s	repeat	1b5b31373b323a327e
+15	0	f6	s	release	1b5b31373b323a337e
+15	0	f6	c	press	1b5b31373b357e
+15	0	f6	c	repeat	1b5b31373b353a327e
+15	0	f6	c	release	1b5b31373b353a337e
+15	0	f6	a	press	1b5b31373b337e
+15	0	f6	a	repeat	1b5b31373b333a327e
+15	0	f6	a	release	1b5b31373b333a337e
+15	0	f6	cs	press	1b5b31373b367e
+15	0	f6	cs	repeat	1b5b31373b363a327e
+15	0	f6	cs	release	1b5b31373b363a337e
+15	0	f6	ca	press	1b5b31373b377e
+15	0	f6	ca	repeat	1b5b31373b373a327e
+15	0	f6	ca	release	1b5b31373b373a337e
+15	0	f6	sa	press	1b5b31373b347e
+15	0	f6	sa	repeat	1b5b31373b343a327e
+15	0	f6	sa	release	1b5b31373b343a337e
+15	0	f7		press	1b5b31387e
+15	0	f7		repeat	1b5b31383b313a327e
+15	0	f7		release	1b5b31383b313a337e
+15	0	f7	s	press	1b5b31383b327e
+15	0	f7	s	repeat	1b5b31383b323a327e
+15	0	f7	s	release	1b5b31383b323a337e
+15	0	f7	c	press	1b5b31383b357e
+15	0	f7	c	repeat	1b5b31383b353a327e
+15	0	f7	c	release	1b5b31383b353a337e
+15	0	f7	a	press	1b5b31383b337e
+15	0	f7	a	repeat	1b5b31383b333a327e
+15	0	f7	a	release	1b5b31383b333a337e
+15	0	f7	cs	press	1b5b31383b367e
+15	0	f7	cs	repeat	1b5b31383b363a327e
+15	0	f7	cs	release	1b5b31383b363a337e
+15	0	f7	ca	press	1b5b31383b377e
+15	0	f7	ca	repeat	1b5b31383b373a327e
+15	0	f7	ca	release	1b5b31383b373a337e
+15	0	f7	sa	press	1b5b31383b347e
+15	0	f7	sa	repeat	1b5b31383b343a327e
+15	0	f7	sa	release	1b5b31383b343a337e
+15	0	f8		press	1b5b31397e
+15	0	f8		repeat	1b5b31393b313a327e
+15	0	f8		release	1b5b31393b313a337e
+15	0	f8	s	press	1b5b31393b327e
+15	0	f8	s	repeat	1b5b31393b323a327e
+15	0	f8	s	release	1b5b31393b323a337e
+15	0	f8	c	press	1b5b31393b357e
+15	0	f8	c	repeat	1b5b31393b353a327e
+15	0	f8	c	release	1b5b31393b353a337e
+15	0	f8	a	press	1b5b31393b337e
+15	0	f8	a	repeat	1b5b31393b333a327e
+15	0	f8	a	release	1b5b31393b333a337e
+15	0	f8	cs	press	1b5b31393b367e
+15	0	f8	cs	repeat	1b5b31393b363a327e
+15	0	f8	cs	release	1b5b31393b363a337e
+15	0	f8	ca	press	1b5b31393b377e
+15	0	f8	ca	repeat	1b5b31393b373a327e
+15	0	f8	ca	release	1b5b31393b373a337e
+15	0	f8	sa	press	1b5b31393b347e
+15	0	f8	sa	repeat	1b5b31393b343a327e
+15	0	f8	sa	release	1b5b31393b343a337e
+15	0	f9		press	1b5b32307e
+15	0	f9		repeat	1b5b32303b313a327e
+15	0	f9		release	1b5b32303b313a337e
+15	0	f9	s	press	1b5b32303b327e
+15	0	f9	s	repeat	1b5b32303b323a327e
+15	0	f9	s	release	1b5b32303b323a337e
+15	0	f9	c	press	1b5b32303b357e
+15	0	f9	c	repeat	1b5b32303b353a327e
+15	0	f9	c	release	1b5b32303b353a337e
+15	0	f9	a	press	1b5b32303b337e
+15	0	f9	a	repeat	1b5b32303b333a327e
+15	0	f9	a	release	1b5b32303b333a337e
+15	0	f9	cs	press	1b5b32303b367e
+15	0	f9	cs	repeat	1b5b32303b363a327e
+15	0	f9	cs	release	1b5b32303b363a337e
+15	0	f9	ca	press	1b5b32303b377e
+15	0	f9	ca	repeat	1b5b32303b373a327e
+15	0	f9	ca	release	1b5b32303b373a337e
+15	0	f9	sa	press	1b5b32303b347e
+15	0	f9	sa	repeat	1b5b32303b343a327e
+15	0	f9	sa	release	1b5b32303b343a337e
+15	0	f10		press	1b5b32317e
+15	0	f10		repeat	1b5b32313b313a327e
+15	0	f10		release	1b5b32313b313a337e
+15	0	f10	s	press	1b5b32313b327e
+15	0	f10	s	repeat	1b5b32313b323a327e
+15	0	f10	s	release	1b5b32313b323a337e
+15	0	f10	c	press	1b5b32313b357e
+15	0	f10	c	repeat	1b5b32313b353a327e
+15	0	f10	c	release	1b5b32313b353a337e
+15	0	f10	a	press	1b5b32313b337e
+15	0	f10	a	repeat	1b5b32313b333a327e
+15	0	f10	a	release	1b5b32313b333a337e
+15	0	f10	cs	press	1b5b32313b367e
+15	0	f10	cs	repeat	1b5b32313b363a327e
+15	0	f10	cs	release	1b5b32313b363a337e
+15	0	f10	ca	press	1b5b32313b377e
+15	0	f10	ca	repeat	1b5b32313b373a327e
+15	0	f10	ca	release	1b5b32313b373a337e
+15	0	f10	sa	press	1b5b32313b347e
+15	0	f10	sa	repeat	1b5b32313b343a327e
+15	0	f10	sa	release	1b5b32313b343a337e
+15	0	f11		press	1b5b32337e
+15	0	f11		repeat	1b5b32333b313a327e
+15	0	f11		release	1b5b32333b313a337e
+15	0	f11	s	press	1b5b32333b327e
+15	0	f11	s	repeat	1b5b32333b323a327e
+15	0	f11	s	release	1b5b32333b323a337e
+15	0	f11	c	press	1b5b32333b357e
+15	0	f11	c	repeat	1b5b32333b353a327e
+15	0	f11	c	release	1b5b32333b353a337e
+15	0	f11	a	press	1b5b32333b337e
+15	0	f11	a	repeat	1b5b32333b333a327e
+15	0	f11	a	release	1b5b32333b333a337e
+15	0	f11	cs	press	1b5b32333b367e
+15	0	f11	cs	repeat	1b5b32333b363a327e
+15	0	f11	cs	release	1b5b32333b363a337e
+15	0	f11	ca	press	1b5b32333b377e
+15	0	f11	ca	repeat	1b5b32333b373a327e
+15	0	f11	ca	release	1b5b32333b373a337e
+15	0	f11	sa	press	1b5b32333b347e
+15	0	f11	sa	repeat	1b5b32333b343a327e
+15	0	f11	sa	release	1b5b32333b343a337e
+15	0	f12		press	1b5b32347e
+15	0	f12		repeat	1b5b32343b313a327e
+15	0	f12		release	1b5b32343b313a337e
+15	0	f12	s	press	1b5b32343b327e
+15	0	f12	s	repeat	1b5b32343b323a327e
+15	0	f12	s	release	1b5b32343b323a337e
+15	0	f12	c	press	1b5b32343b357e
+15	0	f12	c	repeat	1b5b32343b353a327e
+15	0	f12	c	release	1b5b32343b353a337e
+15	0	f12	a	press	1b5b32343b337e
+15	0	f12	a	repeat	1b5b32343b333a327e
+15	0	f12	a	release	1b5b32343b333a337e
+15	0	f12	cs	press	1b5b32343b367e
+15	0	f12	cs	repeat	1b5b32343b363a327e
+15	0	f12	cs	release	1b5b32343b363a337e
+15	0	f12	ca	press	1b5b32343b377e
+15	0	f12	ca	repeat	1b5b32343b373a327e
+15	0	f12	ca	release	1b5b32343b373a337e
+15	0	f12	sa	press	1b5b32343b347e
+15	0	f12	sa	repeat	1b5b32343b343a327e
+15	0	f12	sa	release	1b5b32343b343a337e
