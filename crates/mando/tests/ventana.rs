@@ -59,7 +59,7 @@ done
 /// Un «agente» como Codex desde la 0.175: su proceso no deja dicho qué sesión
 /// corre, y su conversación solo existe en disco desde el primer mensaje.
 const SILENT_AGENT: &str = r#"#!/bin/sh
-id="019e6b26-ec34-7d70-915b-$(printf %012d $$)"
+id="01900000-0000-7000-8000-$(printf %012d $$)"
 dir="$CODEX_HOME/sessions/2026/12/10"
 file="$dir/rollout-2026-12-10T08-00-00-$id.jsonl"
 echo 'codex falso listo'
