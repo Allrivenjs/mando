@@ -1,4 +1,4 @@
-# mando
+# mando — tablero y gestor de sesiones para agentes de IA en la terminal
 
 [![CI](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml/badge.svg)](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml)
 [![Última versión](https://img.shields.io/github/v/release/Allrivenjs/mando?label=versi%C3%B3n)](https://github.com/Allrivenjs/mando/releases/latest)
@@ -6,10 +6,19 @@
 
 **Español** · [English](README.en.md)
 
+> **mando** is a terminal dashboard (TUI) and session manager for AI coding
+> agents: Claude Code, Codex CLI, opencode, Gemini CLI and Cursor Agent. List,
+> search and resume every session, restore what was open before a reboot, run
+> several agents side by side in one window, and track token usage, cost and
+> rate limits. Linux and Windows, written in Rust.
+> **[Read this in English →](README.en.md)**
+
 Un tablero para tus terminales con agentes de IA (Claude Code, Codex,
 opencode, Gemini CLI y Cursor): qué sesiones tienes, en qué proyecto y grupo
 de trabajo, cuáles están abiertas, cuánto han gastado, y un comando para
-reabrir lo que tenías abierto antes de apagar.
+reabrir lo que tenías abierto antes de apagar. Es un gestor de sesiones hecho
+para agentes: una interfaz de terminal (TUI) y una línea de comandos, en Rust,
+para Linux y Windows.
 
 ![La ventana de mando: la lista de sesiones y dos de ellas a la vista](docs/vista/ventana-4-dos-sesiones.png)
 
@@ -76,7 +85,9 @@ mando setup             # lo aplica
 mando doctor            # revisa que todo quedó bien
 ```
 
-O compilado en tu máquina: `cargo install --git https://github.com/Allrivenjs/mando mando`
+El binario pide glibc 2.34 o posterior (Ubuntu 22.04, Debian 12, Fedora 35 y
+los que vinieron después). En un sistema más viejo, o en otra arquitectura,
+compílalo: `cargo install --git https://github.com/Allrivenjs/mando mando`
 (desde una copia del repositorio, `cargo install --path crates/mando`).
 
 `mando setup` hace tres cosas fuera del proyecto, y `mando setup --remove` las

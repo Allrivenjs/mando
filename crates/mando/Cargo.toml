@@ -4,7 +4,10 @@ version.workspace = true
 edition.workspace = true
 repository.workspace = true
 license.workspace = true
-description = "Un tablero para tus terminales con agentes de IA"
+description = "Terminal dashboard and session manager for AI coding agents: Claude Code, Codex, opencode, Gemini CLI and Cursor"
+readme = "../../README.md"
+keywords = ["claude-code", "codex", "ai-agents", "tui", "session-manager"]
+categories = ["command-line-utilities", "development-tools"]
 
 [dependencies]
 mando-core.workspace = true

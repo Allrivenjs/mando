@@ -1,4 +1,4 @@
-# mando
+# mando — terminal dashboard and session manager for AI coding agents
 
 [![CI](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml/badge.svg)](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Allrivenjs/mando?label=release)](https://github.com/Allrivenjs/mando/releases/latest)
@@ -6,10 +6,12 @@
 
 [Español](README.md) · **English**
 
-A dashboard for your terminals running AI coding agents (Claude Code, Codex,
-opencode, Gemini CLI and Cursor): which sessions you have, in which project
-and work group, which ones are open, what they have cost, and one command to
-reopen what was open before you shut down.
+**mando** is a terminal dashboard (TUI) and command-line session manager for
+AI coding agents: **Claude Code**, **Codex CLI**, **opencode**, **Gemini CLI**
+and **Cursor Agent**. It shows every session you have, by project and work
+group, which ones are open and what they have cost; it resumes any of them,
+runs several agents side by side in a single window, and reopens what was
+open before you shut down. Linux and Windows, written in Rust.
 
 ![The mando window: the session list with two sessions on screen](docs/vista/ventana-4-dos-sesiones.png)
 
@@ -71,7 +73,9 @@ mando setup             # applies it
 mando doctor            # checks everything is in place
 ```
 
-Or build it: `cargo install --git https://github.com/Allrivenjs/mando mando`.
+The binary needs glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 and
+later). On an older system or another architecture, build it:
+`cargo install --git https://github.com/Allrivenjs/mando mando`.
 
 `mando setup` writes a starter config, enables kitty remote control (if you
 use kitty) and installs a systemd user service running `mando watch`.
@@ -131,6 +135,37 @@ resumes it, `n` starts a new one, `r` restores, `/` searches and `q` quits
 
 Everything is opened read-only. How well each one has been verified is in the
 [Spanish README](README.md#agentes).
+
+## Common questions
+
+**How do I manage many Claude Code (or Codex, Gemini CLI…) sessions at once?**
+Run `mando ventana`: one window with the session list on the left and the
+agents embedded next to it, two on screen if you want. Switch with `alt+↑/↓`
+or `alt+1…9`. On Linux with kitty, each session can live in its own kitty
+window or tab instead.
+
+**Can I resume a session I closed, or get everything back after a reboot?**
+Yes. Pick it in the list and press `enter` (or `mando open <id>`): mando
+resumes it with the agent's own resume command, in the right folder.
+`mando restore` reopens everything that was open at the last shutdown.
+
+**How much have my sessions cost, and how much of my limit is left?**
+`mando usage` sums tokens and cost per session, project, group and day from
+what the agents store on disk. `mando limits` shows what is left of the
+5-hour and weekly limits, and `mando mem` the memory each agent holds.
+
+**Do sessions die when I close the window?** No. Each embedded session runs
+under its own keeper process; closing the mando window leaves it running, and
+it shows up again when you reopen the window.
+
+**Does it work on Windows?** Yes, as an experimental port: the single window
+runs on ConPTY with PowerShell or `cmd`, and every change is tested on a real
+Windows machine in CI. See [docs/windows.md](docs/windows.md) (Spanish) for
+what is and is not verified.
+
+**Does it send my data anywhere?** No. mando reads the files your agents
+already keep on disk, read-only, and never uses the network or touches
+credentials. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
