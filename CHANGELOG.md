@@ -5,6 +5,8 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+## 0.1.2 — 2026-12-11
+
 ### Agregado
 
 - `mando clean` (o `mando limpiar`): dice cuánto disco ocupan las sesiones
