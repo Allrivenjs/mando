@@ -5,8 +5,20 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+### Agregado
+
+- `mando clean` (o `mando limpiar`): dice cuánto disco ocupan las sesiones
+  guardadas y borra las viejas (`--older-than 90d`), las de un proyecto
+  (`--dir`) o una por su id. Muestra antes qué se iría y pide confirmar;
+  `--dry-run` solo muestra y `--yes` no pregunta. No toca lo abierto, lo
+  fijado, lo pendiente de restaurar ni lo recién usado. Borra en Claude
+  Code, Codex y Gemini CLI; en opencode y Cursor no.
+
 ### Cambiado
 
+- El consumo de una sesión se sigue contando en `mando usage` y en el tablero
+  aunque la sesión ya no esté en disco, la haya borrado `mando clean` o el
+  propio agente. Antes desaparecía con ella.
 - En la ventana única, la sesión nueva (`n`) ya no se abre sin más en la
   carpeta de la sesión que se muestra: pregunta en cuál. Ofrece primero esa
   carpeta, luego las ya usadas como un árbol sencillo con la más usada por

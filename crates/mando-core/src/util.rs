@@ -73,6 +73,24 @@ pub fn fmt_mem(bytes: u64) -> String {
     if mb < 999.5 { format!("{mb:.0}M") } else { format!("{:.1}G", mb / 1024.0) }
 }
 
+/// Espacio en disco, para leerlo: `812 B`, `40 KB`, `391 MB`, `1.3 GB`.
+pub fn fmt_size(bytes: u64) -> String {
+    const UNITS: [&str; 4] = ["KB", "MB", "GB", "TB"];
+    if bytes < 1024 {
+        return format!("{bytes} B");
+    }
+    let mut value = bytes as f64 / 1024.0;
+    let mut unit = 0;
+    while value >= 999.5 && unit + 1 < UNITS.len() {
+        value /= 1024.0;
+        unit += 1;
+    }
+    match unit {
+        0 | 1 => format!("{value:.0} {}", UNITS[unit]),
+        _ => format!("{value:.1} {}", UNITS[unit]),
+    }
+}
+
 pub fn fmt_cost(cost: Option<f64>) -> String {
     match cost {
         Some(c) if c >= 100.0 => format!("${c:.0}"),
@@ -402,6 +420,16 @@ pub fn replaced_exe(exe: &std::path::Path) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn disk_sizes_read_in_the_unit_that_fits() {
+        assert_eq!(fmt_size(0), "0 B");
+        assert_eq!(fmt_size(812), "812 B");
+        assert_eq!(fmt_size(40 * 1024), "40 KB");
+        assert_eq!(fmt_size(391 * 1024 * 1024), "391 MB");
+        assert_eq!(fmt_size(1_400_000_000), "1.3 GB");
+        assert_eq!(fmt_size(1023 * 1024 * 1024), "1.0 GB");
+    }
 
     #[test]
     fn a_resolved_windows_path_reads_like_a_typed_one() {

@@ -909,6 +909,12 @@ impl AgentAdapter for CodexAdapter {
         "codex"
     }
 
+    /// Solo el rollout. El índice de Codex (`state_5.sqlite`) no se toca: al
+    /// listar, Codex salta las filas cuyo archivo ya no está.
+    fn owned_paths(&self, src: &SourceRef) -> Option<Vec<PathBuf>> {
+        Some(vec![src.path.clone()])
+    }
+
     fn list_sources(&self) -> Result<Vec<SourceRef>> {
         let mut out = Vec::new();
         collect_rollouts(&self.root.join("sessions"), 0, &mut out);
@@ -1187,6 +1193,13 @@ mod tests {
             line("2026-05-27T20:36:14.000Z", "event_msg", json!({"type": "task_started"})),
         ]);
         assert!(parse_only(&adapter).is_none());
+    }
+
+    #[test]
+    fn a_session_owns_only_its_rollout() {
+        let (_dir, adapter) = adapter_with(&[meta(json!("cli"))]);
+        let sources = adapter.list_sources().unwrap();
+        assert_eq!(adapter.owned_paths(&sources[0]), Some(vec![sources[0].path.clone()]));
     }
 
     #[test]

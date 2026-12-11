@@ -386,6 +386,12 @@ impl AgentAdapter for GeminiAdapter {
         &["gemini-cli"]
     }
 
+    /// Todos los archivos del grupo: la conversación y sus subagentes.
+    fn owned_paths(&self, src: &SourceRef) -> Option<Vec<PathBuf>> {
+        let (_, short) = src.id.rsplit_once('/')?;
+        session_groups(src.path.parent()?).remove(short)
+    }
+
     /// Una fuente por sesión: su `id` es `<carpeta>/<id8>`, el archivo es el
     /// primero del grupo y la huella cubre todos (los de subagentes incluidos).
     fn list_sources(&self) -> Result<Vec<SourceRef>> {
@@ -615,6 +621,24 @@ mod tests {
         assert_eq!(s.messages, 1);
         assert_eq!(s.usage, Usage { input: 100, output: 10, cache_read: 0, cache_write: 0 });
         assert_eq!(s.last_active, parse_ts("2026-12-01T10:09:00Z").unwrap());
+    }
+
+    #[test]
+    fn a_session_owns_every_file_of_its_group_and_no_other() {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = chats(tmp.path());
+        fs::create_dir_all(&dir).unwrap();
+        let main = dir.join("session-2026-12-01T10-00-11111111.json");
+        let sub = dir.join("session-2026-12-01T10-01-11111111.json");
+        let other = dir.join("session-2026-12-01T10-02-22222222.json");
+        for file in [&main, &sub, &other] {
+            fs::write(file, "{}").unwrap();
+        }
+        fs::write(dir.join("notas.txt"), "x").unwrap();
+        let adapter = GeminiAdapter::with_root(tmp.path());
+        let sources = adapter.list_sources().unwrap();
+        let src = sources.iter().find(|s| s.id.ends_with("/11111111")).unwrap();
+        assert_eq!(adapter.owned_paths(src), Some(vec![main, sub]));
     }
 
     #[test]

@@ -47,6 +47,9 @@ Lo que hace:
   semanal.
 - **«Continúa» programado**: que mando escriba «continua» en una sesión a una
   hora, o cuando el cupo vuelva a estar disponible.
+- **Limpiar lo viejo**: `mando clean` dice cuánto disco ocupan las sesiones
+  guardadas y borra las que llevan meses sin usarse, mostrando antes qué se
+  iría.
 - **Extensible**: complementos (`mando-<nombre>` en `PATH`), atajos propios y
   salidas en JSON para tus guiones.
 
@@ -196,6 +199,8 @@ mando restore                 # reabre lo que estaba abierto al apagar
 mando restore giunti --dry-run
 mando app                     # la ventana de mando, con todo dentro
 mando usage --by model --since 30d
+mando clean                   # cuánto disco ocupan las sesiones guardadas
+mando clean --older-than 90d  # borra las de más de 90 días (muestra y pregunta antes)
 mando mem                     # memoria de cada agente abierto
 mando limits                  # cuánto queda de los cupos de 5 horas y semanal
 mando peek bec8a5ea           # pantalla de una sesión abierta
@@ -440,6 +445,47 @@ si es la misma ventana, la cifra más alta: lo gastado solo crece, así que una
 cifra menor es una lectura vieja, aunque se haya guardado después.
 `limits-keeper` no usa la red ni lee credenciales: lo que Claude Code no le
 entrega, no hay de dónde sacarlo.
+
+## Limpiar sesiones viejas
+
+Los agentes guardan cada conversación en disco y casi nunca borran nada: con
+los meses son gigas. `mando clean` las saca de ahí.
+
+```sh
+mando clean                                # cuánto hay guardado y cuánto es viejo; no borra
+mando clean --older-than 90d               # las que llevan más de 90 días sin actividad
+mando clean --older-than 6m --agent codex  # solo las de un agente
+mando clean --dir ~/projects/andes         # las de un proyecto, de cualquier edad
+mando clean bec8a5ea                       # una sola, por su id
+mando clean --older-than 90d --unlisted    # también lo que mando no lista
+mando clean --older-than 90d --dry-run     # solo mostrar qué se iría
+```
+
+Antes de borrar muestra qué se iría, por carpeta y con lo que ocupa, y pide
+escribir `borrar`. Con `--yes` no pregunta (para guiones); sin `--yes` y sin
+nadie delante, no borra. El tiempo va en días (`30d`), semanas (`8w`), meses
+(`6m`) o años (`1y`). También se llama `mando limpiar`.
+
+Nunca toca una sesión abierta, pendiente de restaurar, fijada, con un
+«continúa» programado o usada en los últimos 15 minutos.
+
+Qué se lleva de cada sesión:
+
+| Agente | Qué borra |
+|---|---|
+| Claude Code | la conversación, sus subagentes y salidas de herramientas, y lo que guarda aparte bajo su id (copias de los archivos que editó, entorno, tareas) |
+| Codex | el archivo de la conversación. Su índice interno no se toca: al listar, Codex pasa por alto las que ya no tienen archivo |
+| Gemini CLI | los archivos de la conversación y de sus subagentes |
+| opencode, Cursor | nada: mando no borra ahí, se limpian desde el propio agente |
+
+`--unlisted` agrega lo que los agentes guardan y mando no muestra como
+sesión: corridas automáticas (`codex exec`), subagentes sueltos, archivos sin
+conversación y lo de carpetas que la configuración ignora. Solo entra por
+antigüedad.
+
+Borrar no se puede deshacer, pero el consumo no se pierde: lo que gastó una
+sesión borrada sigue contando en `mando usage` y en el tablero. Vale igual
+para las que quita el propio agente.
 
 ## Continúa
 

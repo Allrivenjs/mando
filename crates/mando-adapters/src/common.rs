@@ -77,6 +77,13 @@ pub fn activity_in_tail(path: &Path, track: impl Fn(&str) -> (Tracker, usize)) -
     track_tail(path, track).map(Tracker::into_activity)
 }
 
+/// Si `name` sirve como nombre de una sola carpeta o archivo: no vacío, sin
+/// separadores y sin subir de nivel. Con un id así se arman rutas sin salirse
+/// de donde se quiere.
+pub fn plain_name(name: &str) -> bool {
+    !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', ':'])
+}
+
 /// Nombre de archivo de una ruta, para mostrarlo corto.
 pub fn file_name(path: &str) -> String {
     base_name(path).to_string()

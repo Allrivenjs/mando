@@ -1,6 +1,7 @@
 //! mando: centro de mando para sesiones de agentes de código.
 
 mod app;
+mod clean;
 mod cmd;
 mod dash;
 mod embed;
@@ -62,6 +63,10 @@ enum Cmd {
     },
     /// Resumen de tokens y costo
     Usage(UsageArgs),
+    /// Borra del disco sesiones viejas, o las que se indiquen. Sin nada,
+    /// muestra cuánto ocupan; antes de borrar muestra qué se iría y pregunta
+    #[command(visible_alias = "limpiar")]
+    Clean(CleanArgs),
     /// Muestra la pantalla de una sesión abierta
     Peek {
         session: String,
@@ -196,6 +201,32 @@ struct ContinuaArgs {
 }
 
 #[derive(Args)]
+struct CleanArgs {
+    /// Sesiones a borrar: id, prefijo de id o `agente:prefijo`
+    #[arg(conflicts_with_all = ["older_than", "dir", "unlisted", "agent"])]
+    sessions: Vec<String>,
+    /// Las que llevan más de ese tiempo sin actividad: 30d, 8w, 6m (meses), 1y
+    #[arg(long, value_name = "TIEMPO")]
+    older_than: Option<String>,
+    /// Solo las de este agente
+    #[arg(short, long)]
+    agent: Option<String>,
+    /// Solo las de esta carpeta y las de dentro
+    #[arg(long, value_name = "CARPETA")]
+    dir: Option<PathBuf>,
+    /// También lo que mando no lista: corridas automáticas, subagentes
+    /// sueltos, archivos vacíos y carpetas ignoradas
+    #[arg(long, requires = "older_than", conflicts_with = "dir")]
+    unlisted: bool,
+    /// Muestra qué se borraría, sin borrar ni preguntar
+    #[arg(long)]
+    dry_run: bool,
+    /// Borra sin preguntar
+    #[arg(short = 'y', long, conflicts_with = "dry_run")]
+    yes: bool,
+}
+
+#[derive(Args)]
 struct UsageArgs {
     /// Cómo agrupar
     #[arg(long, value_enum, default_value = "group")]
@@ -229,6 +260,7 @@ fn quiet_on_closed_pipe(cmd: &Cmd) {
             | Cmd::Doctor
             | Cmd::Peek { .. }
             | Cmd::Setup { dry_run: true, .. }
+            | Cmd::Clean(CleanArgs { dry_run: true, .. })
     );
     #[cfg(unix)]
     if prints {
@@ -294,6 +326,7 @@ fn main() -> ExitCode {
         Some(Cmd::New { path, agent }) => cmd::new(path, agent),
         Some(Cmd::Restore { group, dry_run }) => cmd::restore(group.as_deref(), dry_run),
         Some(Cmd::Usage(args)) => cmd::usage(args),
+        Some(Cmd::Clean(args)) => clean::run(args),
         Some(Cmd::Peek { session, all }) => cmd::peek(&session, all),
         Some(Cmd::Send { session, text, enter }) => cmd::send(&session, &text.join(" "), enter),
         Some(Cmd::Continua(args)) => cmd::continua(args),

@@ -51,6 +51,13 @@ CREATE TABLE IF NOT EXISTS restore_set (
   agent TEXT NOT NULL, id TEXT NOT NULL, cwd TEXT NOT NULL, closed_at INTEGER NOT NULL,
   PRIMARY KEY (agent, id));
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS usage_kept (
+  agent TEXT NOT NULL, id TEXT NOT NULL, cwd TEXT NOT NULL DEFAULT '',
+  day TEXT NOT NULL, model TEXT NOT NULL,
+  input INTEGER NOT NULL, output INTEGER NOT NULL,
+  cache_read INTEGER NOT NULL, cache_write INTEGER NOT NULL, cost_usd REAL,
+  cost_partial INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (agent, id, day, model));
 CREATE TABLE IF NOT EXISTS nudges (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   agent TEXT NOT NULL, session TEXT NOT NULL, title TEXT NOT NULL DEFAULT '',
@@ -107,6 +114,21 @@ pub struct UsageRow {
 
 fn text(p: &Path) -> String {
     p.to_string_lossy().into_owned()
+}
+
+/// Copia el consumo de una sesión a `usage_kept`: lo gastado se sigue
+/// contando aunque la sesión deje de estar en disco.
+fn keep_usage_of(conn: &Connection, agent: &str, id: &str) -> rusqlite::Result<usize> {
+    conn.execute(
+        "INSERT OR REPLACE INTO usage_kept
+           (agent, id, cwd, day, model, input, output, cache_read, cache_write, cost_usd, cost_partial)
+         SELECT d.agent, d.id, s.cwd, d.day, d.model,
+                d.input, d.output, d.cache_read, d.cache_write, d.cost_usd, s.cost_partial
+         FROM usage_daily d
+         JOIN sessions s ON s.agent = d.agent AND s.id = d.id
+         WHERE d.agent = ?1 AND d.id = ?2",
+        params![agent, id],
+    )
 }
 
 fn usage_at(row: &Row, first: usize) -> rusqlite::Result<Usage> {
@@ -169,7 +191,8 @@ impl Store {
 
     /// Aplica el resultado de un reindexado en una sola transacción.
     /// `parsed` trae `None` para las fuentes que no son una conversación: se
-    /// recuerda su huella para no releerlas.
+    /// recuerda su huella para no releerlas. De las que ya no están
+    /// (`removed`) se va la sesión y se queda su consumo.
     pub fn apply_index(
         &self,
         agent: &str,
@@ -187,6 +210,11 @@ impl Store {
                     )?;
                 }
                 Some(m) => {
+                    // Volvió a estar en disco: su consumo se cuenta de ahí.
+                    tx.execute(
+                        "DELETE FROM usage_kept WHERE agent = ?1 AND id = ?2",
+                        params![agent, id],
+                    )?;
                     tx.execute(
                         "INSERT OR REPLACE INTO sessions (agent, id, fingerprint, empty, cwd, title,
                            last_prompt, branch, model, started_at, last_active, messages,
@@ -235,8 +263,20 @@ impl Store {
             }
         }
         for id in removed {
+            keep_usage_of(&tx, agent, id)?;
             tx.execute("DELETE FROM sessions WHERE agent = ?1 AND id = ?2", params![agent, id])?;
             tx.execute("DELETE FROM usage_daily WHERE agent = ?1 AND id = ?2", params![agent, id])?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Guarda aparte el consumo de esas sesiones antes de borrarlas del
+    /// disco: así no depende de quién note primero que ya no están.
+    pub fn keep_usage(&self, agent: &str, ids: &[String]) -> Result<()> {
+        let tx = self.conn.unchecked_transaction()?;
+        for id in ids {
+            keep_usage_of(&tx, agent, id)?;
         }
         tx.commit()?;
         Ok(())
@@ -304,13 +344,21 @@ impl Store {
     }
 
     /// Uso por sesión, día y modelo desde `since_day` (`AAAA-MM-DD`) inclusive.
+    /// Incluye el de las sesiones que ya no están en disco.
     pub fn usage_rows(&self, since_day: Option<&str>) -> Result<Vec<UsageRow>> {
         let mut stmt = self.conn.prepare(
             "SELECT d.agent, d.id, s.cwd, d.day, d.model,
                     d.input, d.output, d.cache_read, d.cache_write, d.cost_usd, s.cost_partial
              FROM usage_daily d
              JOIN sessions s ON s.agent = d.agent AND s.id = d.id
-             WHERE d.day >= ?1",
+             WHERE d.day >= ?1
+             UNION ALL
+             SELECT k.agent, k.id, k.cwd, k.day, k.model,
+                    k.input, k.output, k.cache_read, k.cache_write, k.cost_usd, k.cost_partial
+             FROM usage_kept k
+             WHERE k.day >= ?1
+               AND NOT EXISTS (SELECT 1 FROM sessions s
+                               WHERE s.agent = k.agent AND s.id = k.id AND s.empty = 0)",
         )?;
         let rows = stmt.query_map([since_day.unwrap_or("")], |r| {
             Ok(UsageRow {
@@ -685,7 +733,36 @@ mod tests {
 
         store.apply_index("claude", &[], &["a".into()]).unwrap();
         assert_eq!(store.sessions().unwrap().len(), 1);
-        assert_eq!(store.usage_rows(None).unwrap().len(), 1);
+        assert_eq!(store.fingerprints("claude").unwrap().len(), 2);
+    }
+
+    #[test]
+    fn usage_outlives_the_session_it_came_from() {
+        let total = |store: &Store| -> u64 {
+            store.usage_rows(None).unwrap().iter().map(|row| row.usage.total()).sum()
+        };
+        let store = Store::in_memory().unwrap();
+        indexed(&store, "a", "/p/x", 100);
+        indexed(&store, "b", "/p/y", 200);
+        let before = total(&store);
+
+        // Se borra del disco: la sesión se va, lo que gastó se sigue contando.
+        store.apply_index("claude", &[], &["a".into()]).unwrap();
+        assert_eq!(store.sessions().unwrap().len(), 1);
+        let rows = store.usage_rows(None).unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(total(&store), before);
+        let kept = rows.iter().find(|row| row.id == "a").unwrap();
+        assert_eq!((kept.cwd.as_path(), kept.day.as_str()), (Path::new("/p/x"), "2026-12-01"));
+        assert_eq!(store.usage_rows(Some("2026-12-02")).unwrap().len(), 0);
+
+        // Guardarlo antes de borrar no lo cuenta dos veces…
+        store.keep_usage("claude", &["b".into()]).unwrap();
+        assert_eq!(total(&store), before);
+        // …ni que la sesión vuelva a aparecer en disco.
+        indexed(&store, "a", "/p/x", 100);
+        assert_eq!(store.usage_rows(None).unwrap().len(), 2);
+        assert_eq!(total(&store), before);
     }
 
     #[test]

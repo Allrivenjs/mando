@@ -114,6 +114,14 @@ pub trait AgentAdapter: Send + Sync {
     fn new_command(&self, cwd: &Path) -> AgentCommand;
     fn resume_command(&self, session: &SessionMeta) -> AgentCommand;
 
+    /// Lo que una fuente ocupa en disco y es solo suyo: borrarlo la quita
+    /// sin tocar nada más. La primera ruta es la conversación misma. `None`
+    /// si el agente guarda sus sesiones juntas (una base de datos) o no se
+    /// sabe con certeza qué es de cada una: de ahí mando no borra.
+    fn owned_paths(&self, _src: &SourceRef) -> Option<Vec<PathBuf>> {
+        None
+    }
+
     /// Carpetas del paquete con que npm instala al agente. En Windows no
     /// hay un enlace con su nombre: corre como `node …\<paquete>\…`, y por
     /// esa carpeta se lo reconoce.

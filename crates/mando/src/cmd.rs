@@ -39,7 +39,7 @@ fn fresh() -> Result<(App, Vec<Row>)> {
 }
 
 /// Columnas alineadas; las marcadas en `right` van a la derecha.
-fn print_table(headers: &[&str], right: &[bool], rows: &[Vec<String>]) {
+pub(crate) fn print_table(headers: &[&str], right: &[bool], rows: &[Vec<String>]) {
     let width = |s: &str| s.chars().count();
     let mut widths: Vec<usize> = headers.iter().map(|h| width(h)).collect();
     for row in rows {

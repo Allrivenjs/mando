@@ -37,6 +37,9 @@ query it, never uses the network and never touches credentials.
   limits.
 - **Scheduled "continua"**: have mando type "continua" into a session at a
   given time, or when the usage limit is available again.
+- **Clean up old sessions**: `mando clean` shows how much disk the saved
+  sessions take and deletes the ones unused for months, after showing what
+  would go.
 - **Extensible**: plugins (`mando-<name>` on `PATH`), custom key bindings and
   JSON output for your scripts.
 
@@ -111,6 +114,7 @@ mando new .           # a new session in this folder
 mando open <id>       # focus an open session, or resume a closed one
 mando restore         # reopen what was open at the last shutdown
 mando usage           # tokens and cost
+mando clean           # disk taken by saved sessions; --older-than 90d deletes old ones
 mando limits          # what is left of the 5-hour and weekly limits
 mando mem             # memory held by each open agent
 ```
@@ -138,6 +142,15 @@ Everything is opened read-only. How well each one has been verified is in the
 [Spanish README](README.md#agentes).
 
 ## Common questions
+
+**How do I free the disk space taken by old Claude Code or Codex sessions?**
+`mando clean` shows how much the saved sessions take per agent and how much of
+it is older than 30 and 90 days. `mando clean --older-than 90d` lists what
+would be deleted, by folder, and asks before deleting; `--dry-run` only
+shows, `--yes` skips the question. It never touches a session that is open,
+pinned, waiting to be restored or used in the last 15 minutes, and the usage
+already counted stays in `mando usage`. Sessions of opencode and Cursor are
+not deleted by mando.
 
 **How do I manage many Claude Code (or Codex, Gemini CLI…) sessions at once?**
 Run `mando ventana`: one window with the session list on the left and the

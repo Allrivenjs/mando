@@ -10,8 +10,8 @@
 //!   corre y su estado. Da el cruce exacto proceso → sesión.
 
 use crate::common::{
-    Buckets, Clipped, activity_in_tail, file_fingerprint, file_name, mtime_ms, title_from_prompt,
-    track_tail,
+    Buckets, Clipped, activity_in_tail, file_fingerprint, file_name, mtime_ms, plain_name,
+    title_from_prompt, track_tail,
 };
 use anyhow::{Context, Result};
 use mando_core::activity::{Activity, SubAgent, ToolCall, ToolKind, Tracker};
@@ -57,6 +57,11 @@ impl Default for ClaudeAdapter {
         Self::new()
     }
 }
+
+/// Carpetas donde Claude Code guarda, bajo el id de cada sesión, cosas que
+/// son solo de ella: copias de los archivos que editó, su entorno y su lista
+/// de tareas.
+const SESSION_DIRS: [&str; 3] = ["file-history", "session-env", "tasks"];
 
 /// Nombre de carpeta que Claude Code usa para una ruta de lanzamiento.
 fn encode_cwd(cwd: &str) -> String {
@@ -841,6 +846,16 @@ impl AgentAdapter for ClaudeAdapter {
         &["claude-code"]
     }
 
+    /// El transcrito, su carpeta gemela (subagentes, salidas de herramientas)
+    /// y lo que Claude Code guarda aparte bajo el id de la sesión.
+    fn owned_paths(&self, src: &SourceRef) -> Option<Vec<PathBuf>> {
+        let mut paths = vec![src.path.clone(), src.path.with_extension("")];
+        if plain_name(&src.id) {
+            paths.extend(SESSION_DIRS.iter().map(|dir| self.root.join(dir).join(&src.id)));
+        }
+        Some(paths)
+    }
+
     fn list_sources(&self) -> Result<Vec<SourceRef>> {
         let projects = self.root.join("projects");
         let mut out = Vec::new();
@@ -1013,6 +1028,37 @@ mod tests {
                  "content": [{"type": "text", "text": "ok"}, {"type": "tool_use", "input": {"a": 1}}],
                  "usage": {"input_tokens": usage[0], "output_tokens": usage[1],
                            "cache_read_input_tokens": usage[2], "cache_creation_input_tokens": usage[3]}}})
+    }
+
+    #[test]
+    fn a_session_owns_its_transcript_its_twin_folder_and_what_is_kept_under_its_id() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let project = root.join("projects").join("-work-app");
+        fs::create_dir_all(project.join("abc").join("subagents")).unwrap();
+        fs::write(project.join("abc.jsonl"), "{}").unwrap();
+        fs::write(project.join("otra.jsonl"), "{}").unwrap();
+        let adapter = ClaudeAdapter::with_root(root);
+        let sources = adapter.list_sources().unwrap();
+        let src = sources.iter().find(|s| s.id == "abc").unwrap();
+
+        let owned = adapter.owned_paths(src).unwrap();
+        assert_eq!(owned[0], project.join("abc.jsonl"), "la conversación va primero");
+        assert!(owned.contains(&project.join("abc")));
+        for name in SESSION_DIRS {
+            assert!(owned.contains(&root.join(name).join("abc")), "{name}");
+        }
+        // Nada de otra sesión, ni una carpeta compartida entera.
+        assert!(
+            owned
+                .iter()
+                .all(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("abc")))
+        );
+
+        // Con un id que no es un nombre de una pieza no se arma ninguna ruta de fuera.
+        let odd =
+            SourceRef { id: "..".into(), path: project.join("abc.jsonl"), fingerprint: "x".into() };
+        assert_eq!(adapter.owned_paths(&odd).unwrap().len(), 2);
     }
 
     #[test]
