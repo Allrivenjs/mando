@@ -1,6 +1,10 @@
 # mando
 
 [![CI](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml/badge.svg)](https://github.com/Allrivenjs/mando/actions/workflows/ci.yml)
+[![Última versión](https://img.shields.io/github/v/release/Allrivenjs/mando?label=versi%C3%B3n)](https://github.com/Allrivenjs/mando/releases/latest)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+
+**Español** · [English](README.en.md)
 
 Un tablero para tus terminales con agentes de IA (Claude Code, Codex,
 opencode, Gemini CLI y Cursor): qué sesiones tienes, en qué proyecto y grupo
@@ -19,13 +23,23 @@ dos maneras:
 - **En kitty** (Linux): cada sesión en su ventana o pestaña de kitty, que
   mando abre, enfoca y lee por control remoto.
 
-> **In English.** mando is a dashboard for the terminal sessions of AI coding
-> agents (Claude Code, Codex, opencode, Gemini CLI, Cursor). It lists every
-> session by project and work group, shows which ones are open, what they
-> cost and how much memory they hold, reopens what was open before a reboot,
-> and can host the agents inside a single window with a session list beside
-> them. It only reads what the agents already store on disk. The interface
-> and the documentation are in Spanish; issues in English are welcome.
+Lo que hace:
+
+- **Todas tus sesiones en una lista**, de todos los agentes, por proyecto y
+  por grupo de trabajo, con búsqueda. Las abiertas, las que te esperan y las
+  que se pueden reanudar.
+- **Reabrir lo de ayer**: `mando restore` vuelve a abrir lo que estaba abierto
+  antes de apagar, cada sesión en su carpeta y con su conversación.
+- **Una sola ventana** con la lista a la izquierda y los agentes dentro, que
+  se maneja entera con el teclado. Cerrarla no cierra nada: cada sesión
+  sigue corriendo y vuelve a aparecer al abrirla.
+- **Cuánto gastas**: tokens y costo por sesión, proyecto, grupo y día, la
+  memoria que ocupa cada agente y lo que te queda de los cupos de 5 horas y
+  semanal.
+- **«Continúa» programado**: que mando escriba «continua» en una sesión a una
+  hora, o cuando el cupo vuelva a estar disponible.
+- **Extensible**: complementos (`mando-<nombre>` en `PATH`), atajos propios y
+  salidas en JSON para tus guiones.
 
 ## Qué funciona en cada sistema
 
@@ -44,19 +58,26 @@ ha probado y el vigilante habría que lanzarlo a mano (`mando watch`).
 
 ## Instalar
 
-Hace falta [Rust](https://rustup.rs) estable y reciente (se desarrolla con
-1.100).
+Hay binarios ya compilados en cada
+[versión](https://github.com/Allrivenjs/mando/releases/latest) (Linux y
+Windows, x86_64). Para compilarlo hace falta [Rust](https://rustup.rs) estable
+y reciente (se desarrolla con 1.100).
 
 ### Linux
 
 ```sh
-cargo install --git https://github.com/Allrivenjs/mando mando
+# el binario de la última versión, en ~/.local/bin
+mkdir -p ~/.local/bin
+curl -L https://github.com/Allrivenjs/mando/releases/latest/download/mando-linux-x86_64.tar.gz \
+  | tar xz -C ~/.local/bin mando
+
 mando setup --dry-run   # muestra qué cambiaría
 mando setup             # lo aplica
 mando doctor            # revisa que todo quedó bien
 ```
 
-Desde una copia del repositorio: `cargo install --path crates/mando`.
+O compilado en tu máquina: `cargo install --git https://github.com/Allrivenjs/mando mando`
+(desde una copia del repositorio, `cargo install --path crates/mando`).
 
 `mando setup` hace tres cosas fuera del proyecto, y `mando setup --remove` las
 deshace:
@@ -92,19 +113,27 @@ tecla la consola de kitty y pegar la línea `launch …` de `mando.conf`.
 
 ### Windows
 
-En PowerShell, con Rust para MSVC instalado:
+En PowerShell (mejor dentro de Windows Terminal):
 
 ```powershell
-cargo install --git https://github.com/Allrivenjs/mando mando
-mando setup --dry-run   # muestra qué cambiaría
-mando setup             # lo aplica
-mando ventana           # la lista de sesiones y los agentes, en una ventana
+# el binario de la última versión, en %LOCALAPPDATA%\Programs\mando
+$dest = "$env:LOCALAPPDATA\Programs\mando"
+New-Item -ItemType Directory -Force $dest | Out-Null
+Invoke-WebRequest https://github.com/Allrivenjs/mando/releases/latest/download/mando-windows-x86_64.zip -OutFile "$env:TEMP\mando.zip"
+Expand-Archive -Force "$env:TEMP\mando.zip" $dest
+
+& "$dest\mando.exe" setup --dry-run   # muestra qué cambiaría
+& "$dest\mando.exe" setup             # lo aplica
+& "$dest\mando.exe" ventana           # la lista de sesiones y los agentes, en una ventana
 ```
+
+Agrega esa carpeta a tu `PATH` para escribir solo `mando`. O compilado en tu
+máquina, con Rust para MSVC: `cargo install --git https://github.com/Allrivenjs/mando mando`.
 
 Allí `mando setup` crea `%APPDATA%\mando\config.toml` y deja anotado el
 vigilante para que arranque al iniciar tu sesión (y lo lanza en el momento,
 sin ventana). `mando setup --remove` lo quita. Antes de usarlo, lee
-[docs/windows.md](docs/windows.md): dice qué falta por comprobar.
+[docs/windows.md](docs/windows.md): dice qué está comprobado y qué no.
 
 ## Uso
 
@@ -681,7 +710,10 @@ tengas corriendo. Algunas usan `vim`, `python3` y `kitty` si están
 instalados (de kitty, solo su intérprete, sin ventana) y se saltan si no.
 
 En cada cambio, GitHub corre formato, clippy y las pruebas en Linux, y
-compila y prueba en Windows (`.github/workflows/ci.yml`).
+compila y prueba en Windows (`.github/workflows/ci.yml`). La prueba de humo
+(`crates/mando/tests/humo.rs`) es la que corre igual en los dos sistemas:
+arranca `mando` de verdad, abre una sesión dentro de la ventana, le escribe y
+comprueba que sigue viva al cerrarla.
 
 ## Contribuir
 

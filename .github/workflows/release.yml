@@ -18,7 +18,9 @@ jobs:
       matrix:
         include:
           - name: linux-x86_64
-            os: ubuntu-latest
+            # Una base anterior: el binario corre también en sistemas con
+            # una glibc menos nueva.
+            os: ubuntu-22.04
             bin: mando
           - name: windows-x86_64
             os: windows-latest
@@ -31,22 +33,28 @@ jobs:
           rustup default stable
       - name: Compilar
         run: cargo build --release --locked -p mando
+      - name: Comprobar que arranca
+        shell: bash
+        run: |
+          "target/release/${{ matrix.bin }}" --version
+          "target/release/${{ matrix.bin }}" --help > /dev/null
+      # Los nombres no llevan la versión: así `releases/latest/download/…`
+      # apunta siempre a la última.
       - name: Empaquetar
         shell: bash
         run: |
           mkdir dist
-          cp "target/release/${{ matrix.bin }}" README.md dist/
-          if [ -f LICENSE ]; then cp LICENSE dist/; fi
+          cp "target/release/${{ matrix.bin }}" README.md README.en.md LICENSE CHANGELOG.md dist/
           cd dist
           if [ "${{ runner.os }}" = "Windows" ]; then
-            7z a "../mando-${{ github.ref_name }}-${{ matrix.name }}.zip" .
+            7z a "../mando-${{ matrix.name }}.zip" *
           else
-            tar czf "../mando-${{ github.ref_name }}-${{ matrix.name }}.tar.gz" .
+            tar czf "../mando-${{ matrix.name }}.tar.gz" *
           fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
-          path: mando-${{ github.ref_name }}-${{ matrix.name }}.*
+          path: mando-${{ matrix.name }}.*
 
   release:
     name: Versión
@@ -61,4 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+        run: |
+          cd dist
+          sha256sum mando-* > SHA256SUMS
+          gh release create "$TAG" mando-* SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "mando $TAG" --generate-notes

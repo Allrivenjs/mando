@@ -5,6 +5,10 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+## 0.1.0 — 2026-12-10
+
+Primera versión pública.
+
 ### Agregado
 
 - Lista de sesiones de Claude Code, Codex, opencode, Gemini CLI y Cursor, por
@@ -19,4 +23,6 @@ Lo notable de cada versión. El formato sigue
   `alt+1…9`, y la lista de atajos a la vista.
 - Windows, experimental: la ventana de mando sobre ConPTY, PowerShell como
   shell, el vigilante al iniciar la sesión y guardianes por un puerto local.
-  Ver `docs/windows.md`.
+  Probado en cada cambio sobre Windows de verdad, con un agente de mentira;
+  falta el uso con agentes reales. Ver `docs/windows.md`.
+- Binarios para Linux y Windows (x86_64) en cada versión.

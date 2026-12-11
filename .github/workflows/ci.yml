@@ -63,3 +63,55 @@ jobs:
       - name: Pruebas
         # Todas, aunque alguna falle: así una pasada dice todo lo que falta.
         run: cargo test --workspace --no-fail-fast
+      - name: Instalación de verdad
+        # `mando setup` como en una máquina cualquiera: anota el vigilante
+        # para el inicio de sesión y lo lanza suelto; `--remove` lo deshace.
+        shell: pwsh
+        env:
+          MANDO_DATA_DIR: ${{ runner.temp }}\mando-datos
+          MANDO_CONFIG_DIR: ${{ runner.temp }}\mando-config
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $mando = (Resolve-Path "target\debug\mando.exe").Path
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          function Noted { (Get-ItemProperty $key -ErrorAction SilentlyContinue).mando }
+          function Watchers {
+            @(Get-CimInstance Win32_Process -Filter "Name='mando.exe'" |
+              Where-Object { $_.CommandLine -match '\swatch(\s|$)' })
+          }
+          function Check($ok, $what) {
+            if (-not $ok) { throw "no se cumple: $what" }
+            Write-Host "ok   $what"
+          }
+          try {
+            $said = (& $mando setup) -join "`n"
+            Write-Host $said
+            Check ($LASTEXITCODE -eq 0 -and $said -notmatch 'FALL') "setup termina bien"
+            Check (Test-Path "$env:MANDO_CONFIG_DIR\config.toml") "crea la configuración"
+
+            $line = Noted
+            Check ($line -match '^"([^"]+)" watch --detach$') "queda anotado para el inicio de sesión: $line"
+            Check (Test-Path -LiteralPath $Matches[1]) "lo anotado apunta a un programa que existe"
+
+            $alive = $false
+            foreach ($try in 1..30) {
+              if (((& $mando doctor) -join "`n") -match 'vigilante\s+active') { $alive = $true; break }
+              Start-Sleep -Seconds 1
+            }
+            Check $alive "el vigilante corre y mando doctor lo ve"
+            Check ((Watchers).Count -eq 1) "corre un solo vigilante"
+
+            $again = (& $mando watch --detach) -join "`n"
+            Check ($again -match 'ya .{1,3} corriendo') "pedirlo otra vez no lanza un segundo"
+            Check ((Watchers).Count -eq 1) "sigue habiendo uno solo"
+
+            $said = (& $mando setup --remove) -join "`n"
+            Write-Host $said
+            Check ($LASTEXITCODE -eq 0 -and $said -notmatch 'FALL') "setup --remove termina bien"
+            Check (-not (Noted)) "ya no está anotado"
+            Start-Sleep -Seconds 2
+            Check ((Watchers).Count -eq 0) "no queda ningún vigilante"
+          } finally {
+            Watchers | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+            Remove-ItemProperty $key -Name mando -ErrorAction SilentlyContinue
+          }

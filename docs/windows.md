@@ -5,25 +5,54 @@ comprobado, qué cambia respecto de Linux y qué no funciona.
 
 ## Qué está comprobado
 
-- **Las piezas, con pruebas automáticas** que no dependen del sistema donde
-  corren: dónde van la configuración y los datos, cómo se arma el comando para
-  PowerShell y para `cmd`, cómo se reconoce a un agente entre los procesos
-  (`claude.exe`, `node …\node_modules\@google\gemini-cli\…`), los
-  guardianes hablando por un puerto local en vez de un socket de archivo, la
-  lectura de procesos y memoria con una biblioteca portable, lo que
-  `mando setup` anota para arrancar con la sesión, y el pegado que llega tecla
-  por tecla.
-- **Que compila y que esas pruebas pasan en Windows**: lo dice la insignia de
-  CI del README, que corre en `windows-latest` con cada cambio. Si está en
-  rojo, esta página va por delante de la realidad.
-- **Por una persona, en una máquina con Windows y agentes de verdad: todavía
-  nada.** Quien escribió el port no tenía Windows a mano. Los formatos en
-  disco de cada agente se leen igual que en Linux, pero nadie ha confirmado
-  que en Windows estén en el mismo sitio y con la misma forma.
+**En un Windows de verdad, con cada cambio.** GitHub compila mando en
+`windows-latest` y corre ahí todas las pruebas (la insignia de CI del README
+dice si pasan). Entre ellas, las que arrancan el programa entero dentro de
+una consola como la de Windows Terminal (ConPTY):
+
+- La línea de comandos: `mando ls`, `mando doctor` (encuentra al agente en
+  `PATH`), `mando setup --dry-run`.
+- Un programa embebido con `mando term`: se ve, recibe lo que se escribe y
+  `F12` sale.
+- La ventana única (`mando ventana`): abre, `mando new` desde otra consola
+  mete una sesión dentro, lo que se teclea le llega, los atajos responden, y
+  al cerrar la ventana la sesión **sigue viva** con todo lo que tenía. Con
+  PowerShell y con `cmd` como shell.
+- El guardián de cada sesión: escribirle y leerle desde otro proceso, verla
+  desde dos ventanas, cambiarle el tamaño, soltarla y cerrarla.
+- La instalación: `mando setup` anota el vigilante en el registro y lo lanza
+  suelto, `mando doctor` lo ve corriendo, pedirlo otra vez no lanza un
+  segundo, y `mando setup --remove` lo borra y lo termina.
+
+Además, las piezas tienen pruebas que no dependen del sistema: dónde van la
+configuración y los datos, cómo se arma el comando para cada shell, cómo se
+reconoce a un agente entre los procesos (`claude.exe`,
+`node …\node_modules\@google\gemini-cli\…`), la lectura de procesos y
+memoria, y el pegado que llega tecla por tecla.
+
+**Lo que eso no cubre:**
+
+- **Agentes de verdad.** En esas pruebas el agente es un guion de mentira
+  llamado `claude.cmd`. Los formatos en disco de cada agente se leen igual
+  que en Linux, pero falta que alguien confirme que en Windows están en el
+  mismo sitio y con la misma forma.
+- **Una persona al teclado.** Las pruebas escriben por la pseudoconsola; el
+  ratón, el portapapeles y cómo se ve en Windows Terminal o en la consola
+  clásica solo los puede juzgar quien lo use.
 
 Si lo pruebas, cuenta qué pasó en un
 [issue](https://github.com/Allrivenjs/mando/issues), con la salida de
 `mando doctor`: es lo que más ayuda ahora.
+
+## Al descargar el binario
+
+- **No está firmado.** Windows puede avisar («Windows protegió su PC») la
+  primera vez: *Más información* → *Ejecutar de todas formas*. Si prefieres
+  no confiar en un binario ajeno, compílalo: `cargo install --git
+  https://github.com/Allrivenjs/mando mando`. Cada versión trae un
+  `SHA256SUMS` para comprobar lo descargado (`Get-FileHash`).
+- **Al iniciar sesión** puede asomar una consola un instante: es el
+  vigilante soltándose de ella.
 
 ## Qué cambia respecto de Linux
 
@@ -71,5 +100,7 @@ Si lo pruebas, cuenta qué pasó en un
   Para instalar una versión nueva: cierra las sesiones, `mando setup
   --remove`, instala y `mando setup`. En Linux el vigilante pasa solo a la
   versión nueva; aquí no.
-- **Las pruebas de punta a punta de la ventana** (`crates/mando/tests/ventana.rs`
-  y `term.rs`) usan guiones de `sh` y por ahora solo corren en Unix.
+- **Las pruebas largas de la ventana** (`crates/mando/tests/ventana.rs`
+  y `term.rs`) usan guiones de `sh` y solo corren en Unix. En Windows lo
+  esencial lo cubre la prueba de humo (`crates/mando/tests/humo.rs`); dos
+  sesiones a la vez, el ratón y el «continúa» programado no se prueban allí.
