@@ -72,6 +72,13 @@ impl Pty {
         if let Some(cwd) = cwd {
             cmd.cwd(cwd);
         }
+        // El programa ve el entorno de este proceso, como si se lanzara a
+        // mano desde aquí. En Windows hay que decirlo: si no, la biblioteca
+        // lo rehace con lo guardado en el registro, y se pierde lo que solo
+        // vale para esta sesión (un PATH ajustado, por ejemplo).
+        for (name, value) in std::env::vars_os() {
+            cmd.env(name, value);
+        }
         for name in OUTER_ENV {
             cmd.env_remove(name);
         }
