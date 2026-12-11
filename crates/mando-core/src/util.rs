@@ -265,13 +265,48 @@ fn is_executable(p: &Path) -> bool {
 
 /// Prepara `cmd` para que lo que lance no dependa de la consola de quien lo
 /// lanza: en Windows nace sin ventana y en su propio grupo, y así cerrar esa
-/// consola o un ctrl+c en ella no lo alcanzan.
+/// consola o un ctrl+c en ella no lo alcanzan. Tampoco se lleva la entrada
+/// ni la salida de este proceso.
 #[cfg(windows)]
 pub fn detached(cmd: &mut std::process::Command) {
     use std::os::windows::process::CommandExt;
     const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW);
+    keep_own_streams();
+}
+
+/// Windows le entrega a un proceso nuevo todo lo que su padre tenga marcado
+/// como heredable, se lo haya pedido o no; y la entrada y la salida con que
+/// nació este proceso lo están. Un guardián que las heredara las tendría
+/// abiertas mientras viva: quien lanzó a mando leyendo su salida (un guion,
+/// otro programa) se quedaría esperando un final que no llega.
+///
+/// Aquí se les quita la marca. Lo que después se lance heredando la salida
+/// a propósito la sigue recibiendo: para eso se le pasa una copia.
+#[cfg(windows)]
+fn keep_own_streams() {
+    use std::os::windows::io::AsRawHandle;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn SetHandleInformation(handle: *mut std::ffi::c_void, mask: u32, flags: u32) -> i32;
+    }
+    const HANDLE_FLAG_INHERIT: u32 = 1;
+
+    let streams = [
+        std::io::stdin().as_raw_handle(),
+        std::io::stdout().as_raw_handle(),
+        std::io::stderr().as_raw_handle(),
+    ];
+    for stream in streams {
+        if !stream.is_null() {
+            // SAFETY: el manejador es de este proceso y sigue abierto
+            // mientras viva; solo se le cambia una marca. Si no es válido,
+            // la llamada falla sin más.
+            let _ = unsafe { SetHandleInformation(stream, HANDLE_FLAG_INHERIT, 0) };
+        }
+    }
 }
 
 /// En Unix no hace falta: quien quiere soltarse lo hace él mismo, saliendo

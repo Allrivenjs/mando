@@ -99,14 +99,29 @@ impl World {
         World { dir, env, panes }
     }
 
-    /// Corre `mando` con esos argumentos, como desde otra terminal.
+    /// Corre `mando` con esos argumentos, como lo haría un guion: leyendo
+    /// todo lo que diga. Si lo que mando lance se quedara con su salida,
+    /// esa lectura no terminaría nunca: aquí falla en vez de colgarse.
     fn mando(&self, args: &[&str]) -> Output {
-        Command::new(MANDO)
+        let child = Command::new(MANDO)
             .args(args)
             .envs(self.env.iter().map(|(name, value)| (name.as_str(), value.as_str())))
             .stdin(Stdio::null())
-            .output()
-            .unwrap()
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let (done, result) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = done.send(child.wait_with_output());
+        });
+        match result.recv_timeout(SOON) {
+            Ok(output) => output.unwrap(),
+            Err(_) => panic!(
+                "`mando {}` no terminó, o algo que lanzó se quedó con su salida",
+                args.join(" ")
+            ),
+        }
     }
 
     /// `mando` con esos argumentos dentro de una terminal emulada.
