@@ -251,7 +251,7 @@ fn sessions_live_inside_the_window_and_outlive_it() {
     assert!(shows(&mut outer, "Nada abierto en esta ventana"), "{}", outer.screen.text());
 
     // La barra tiene el teclado: `n` abre una sesión nueva, embebida.
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     // Y el teclado pasa al chat: lo que se escribe le llega al agente.
     press(&mut outer, "hola\r");
@@ -329,7 +329,7 @@ fn dragging_over_the_chat_copies_and_the_wheel_shows_what_scrolled_away() {
     let world = World::new();
     let mut outer = world.window(120, 16);
     assert!(shows(&mut outer, "Nada abierto en esta ventana"));
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"));
     press(&mut outer, "una frase para copiar\r");
     assert!(shows(&mut outer, "eco: una frase para copiar"), "{}", outer.screen.text());
@@ -429,6 +429,14 @@ fn a_full_screen_editor_survives_closing_and_reopening_the_window() {
 }
 
 /// Abre los comandos, escribe para filtrar y elige el que queda.
+/// `n` pregunta en qué carpeta; ↵ acepta la primera que se ofrece, que es
+/// la de la sesión bajo el cursor (o la de la persona, si no hay ninguna).
+fn new_here(outer: &mut Terminal) {
+    press(outer, "n");
+    assert!(shows(outer, "¿en qué carpeta?"), "{}", outer.screen.text());
+    press(outer, "\r");
+}
+
 fn command(outer: &mut Terminal, filter: &str) {
     press(outer, F1);
     assert!(shows(outer, "Ir a la barra de sesiones"), "{}", outer.screen.text());
@@ -442,7 +450,7 @@ fn two_sessions_can_be_on_screen_at_once() {
     let world = World::new();
     let mut outer = world.window(150, 30);
     assert!(shows(&mut outer, "Nada abierto en esta ventana"));
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     press(&mut outer, "primera\r");
     assert!(shows(&mut outer, "eco: primera"));
@@ -529,7 +537,7 @@ fn a_scheduled_continua_is_typed_into_an_embedded_session() {
     let mando = env!("CARGO_BIN_EXE_mando");
     let mut outer = world.window(130, 30);
     assert!(shows(&mut outer, "Nada abierto en esta ventana"));
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     // Como al escribir `! mando continua . +1m` en el chat del agente: mando
     // reconoce la sesión desde la que se le llama.
@@ -708,7 +716,7 @@ fn going_to_an_embedded_session_with_no_window_open_asks_for_the_window() {
     let world = World::with_sessions().with_a_fake_kitty();
     let mut outer = world.window(120, 30);
     assert!(shows(&mut outer, "Nada abierto en esta ventana"));
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     // Lo último que se mostró es una terminal suelta, no la sesión.
     command(&mut outer, "terminal");
@@ -901,7 +909,7 @@ fn every_shortcut_is_reachable_without_function_keys() {
     let mut outer = world.window(120, 30);
     assert!(shows(&mut outer, "Nada abierto en esta ventana"), "{}", outer.screen.text());
     assert!(shows(&mut outer, "ctrl+espacio   todos los atajos"), "{}", outer.screen.text());
-    press(&mut outer, "n");
+    new_here(&mut outer);
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     press(&mut outer, "hola\r");
     assert!(shows(&mut outer, "eco: hola"), "{}", outer.screen.text());
@@ -974,4 +982,49 @@ fn every_shortcut_is_reachable_without_function_keys() {
     press(&mut outer, "q");
     assert!(outer.wait_for(SOON, |_| false) || outer.closed(), "la ventana no cerró");
     assert_eq!(world.panes.list().unwrap().len(), 2);
+}
+
+#[test]
+fn a_new_session_asks_where_and_offers_the_folders_already_used() {
+    let world = World::with_sessions();
+    let projects = world.dir.path().join("home").join("proyectos");
+    for name in ["alfa", "beta"] {
+        std::fs::create_dir_all(projects.join(name)).unwrap();
+    }
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+
+    // `n` no abre nada todavía: pregunta dónde, con la carpeta de siempre
+    // por delante.
+    press(&mut outer, "n");
+    assert!(shows(&mut outer, "sesión nueva de Claude Code: ¿en qué carpeta?"));
+    assert!(shows(&mut outer, "aquí"), "{}", outer.screen.text());
+    // Una ruta escrita lista lo que hay en el disco, y tab entra en la
+    // carpeta elegida.
+    press(&mut outer, "~/pro");
+    assert!(shows(&mut outer, "~/proyectos"), "{}", outer.screen.text());
+    press(&mut outer, "\t");
+    assert!(shows(&mut outer, "alfa"), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "beta"), "{}", outer.screen.text());
+    press(&mut outer, "be");
+    assert!(outer.wait_for(SOON, |s| !s.text().contains("alfa")), "{}", outer.screen.text());
+    press(&mut outer, "\r");
+    assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "beta · Claude Code"), "{}", outer.screen.text());
+
+    // Esa carpeta ya tuvo una sesión: la próxima vez se ofrece sin escribir
+    // nada, y con escribir un trozo de su nombre basta.
+    press(&mut outer, F2);
+    assert!(shows(&mut outer, "teclado en la barra"), "{}", outer.screen.text());
+    // (En cuanto mando lee la conversación que el agente dejó en disco.)
+    assert!(shows(&mut outer, "tarea de prueba"), "{}", outer.screen.text());
+    press(&mut outer, "n");
+    assert!(shows(&mut outer, "¿en qué carpeta?"), "{}", outer.screen.text());
+    press(&mut outer, "bet");
+    assert!(shows(&mut outer, "carpetas que casan"), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "~/proyectos/beta"), "{}", outer.screen.text());
+    // esc lo deja sin abrir nada.
+    press(&mut outer, "\x1b");
+    assert!(outer.wait_for(SOON, |s| !s.text().contains("¿en qué carpeta?")));
+    assert_eq!(world.panes.list().unwrap().len(), 1);
 }

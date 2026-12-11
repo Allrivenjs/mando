@@ -5,6 +5,14 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+### Cambiado
+
+- En la ventana única, la sesión nueva (`n`) ya no se abre sin más en la
+  carpeta de la sesión que se muestra: pregunta en cuál. Ofrece primero esa
+  carpeta, luego las ya usadas como un árbol sencillo con la más usada por
+  delante, filtra al escribir, y con una ruta lista cualquier carpeta del
+  disco (`tab` entra en ella).
+
 ## 0.1.1 — 2026-12-11
 
 ### Corregido

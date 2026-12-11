@@ -8,11 +8,12 @@
 //! volver a abrirla se reconecta con lo que siga corriendo.
 
 use crate::app::{App, Row, project_name};
+use crate::pick;
 use crate::side::{Side, Want};
 use anyhow::{Result, bail};
 use mando_core::host::{OpenRequest, WindowRef};
 use mando_core::shell;
-use mando_core::util::{home, truncate};
+use mando_core::util::{home, now_ms, rel_short, truncate};
 use mando_hosts::panes::{PaneHost, UiState};
 use mando_term::hold::{self, Link, PANE_ID};
 use mando_term::screen::{Colors, Select};
@@ -305,7 +306,7 @@ const ACTIONS: [Command; 14] = [
     (Action::Next, "Sesión siguiente", "alt+↓", 'j'),
     (Action::Prev, "Sesión anterior", "alt+↑", 'k'),
     (Action::Other, "Pasar a la otra sesión a la vista", "F3", 'o'),
-    (Action::New, "Sesión nueva en esta carpeta", "", 'n'),
+    (Action::New, "Sesión nueva: elegir la carpeta", "", 'n'),
     (Action::Shell, "Terminal en esta carpeta", "", 't'),
     (Action::Nudge, "Programar «continua» en esta sesión", "", 'c'),
     (Action::Close, "Cerrar este panel", "", 'x'),
@@ -343,6 +344,28 @@ enum Overlay {
         page: usize,
     },
     ConfirmClose,
+    /// Dónde abrir una sesión nueva: lo escrito y las carpetas que se
+    /// ofrecen para eso, con la elegida.
+    NewSession {
+        agent: String,
+        /// La carpeta de siempre: la de la sesión desde la que se pidió.
+        here: PathBuf,
+        folders: Vec<pick::Folder>,
+        input: String,
+        found: Vec<pick::Entry>,
+        at: usize,
+    },
+}
+
+/// El final de un texto que no cabe: de una ruta, lo que más dice es dónde
+/// termina.
+fn keep_end(text: &str, max: usize) -> String {
+    let count = text.chars().count();
+    if count <= max {
+        return text.to_string();
+    }
+    let kept: String = text.chars().skip(count + 1 - max.max(1)).collect();
+    format!("…{kept}")
 }
 
 /// Los comandos que casan con lo escrito, sin distinguir mayúsculas.
@@ -815,11 +838,8 @@ impl Window {
             Action::Next => self.cycle(1),
             Action::Prev => self.cycle(-1),
             Action::New => {
-                let (cwd, agent) = self.place();
-                if let Err(e) = self.side.app().new_session(&cwd, &agent) {
-                    self.say(format!("{e:#}"));
-                }
-                self.after_open();
+                let place = self.place();
+                self.ask_where(place);
             }
             Action::Shell => {
                 let (cwd, _) = self.place();
@@ -882,6 +902,25 @@ impl Window {
         self.side.touch();
     }
 
+    /// Pregunta en qué carpeta abrir una sesión nueva de ese agente. La
+    /// primera que se ofrece es la de siempre: con ↵ se abre ahí.
+    fn ask_where(&mut self, (here, agent): (PathBuf, String)) {
+        let folders = pick::folders(self.side.rows());
+        let found = pick::entries(&folders, &here, "", &home());
+        self.overlay =
+            Some(Overlay::NewSession { agent, here, folders, input: String::new(), found, at: 0 });
+    }
+
+    /// Lo pegado mientras se pregunta la carpeta va a lo escrito.
+    fn paste_where(&mut self, text: &str) {
+        if let Some(Overlay::NewSession { here, folders, input, found, at, .. }) = &mut self.overlay
+        {
+            input.extend(text.chars().filter(|c| !c.is_control()));
+            *found = pick::entries(folders, here, input, &home());
+            *at = 0;
+        }
+    }
+
     /// El panel completo, sobre toda la pantalla, hasta que se salga de él o
     /// se abra una sesión desde ahí.
     fn panel(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
@@ -903,6 +942,14 @@ impl Window {
                 Want::Chat => self.set_focus(Focus::Chat),
                 Want::Panel => self.panel(terminal)?,
                 Want::Keys => self.overlay = Some(Overlay::Keys { page: 1 }),
+                // Desde la barra, la carpeta de siempre es la de la sesión
+                // bajo el cursor.
+                Want::New => {
+                    let selected = self.side.selected();
+                    let place = selected.map(|row| (row.meta.cwd.clone(), row.meta.agent.clone()));
+                    let place = place.unwrap_or_else(|| self.place());
+                    self.ask_where(place);
+                }
             }
         }
         if self.host.has_want() {
@@ -920,6 +967,9 @@ impl Window {
     fn on_event(&mut self, event: Event, terminal: &mut DefaultTerminal) -> Result<()> {
         match &event {
             Event::Key(key) => self.on_key(*key, &event, terminal)?,
+            Event::Paste(text) if matches!(self.overlay, Some(Overlay::NewSession { .. })) => {
+                self.paste_where(text);
+            }
             Event::Paste(text) => match self.focus {
                 Focus::Chat => self.forward(&event),
                 Focus::Side if self.side.typing() => {
@@ -1134,6 +1184,41 @@ impl Window {
                 {
                     pane.link.kill();
                 }
+            }
+            Overlay::NewSession { agent, here, folders, mut input, mut found, mut at } => {
+                let before = input.clone();
+                let held = key.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT);
+                match key.code {
+                    KeyCode::Esc => return Ok(()),
+                    KeyCode::Enter => {
+                        if let Some(entry) = found.get(at) {
+                            if let Err(e) = self.side.app().new_session(&entry.path, &agent) {
+                                self.say(format!("{e:#}"));
+                            }
+                            self.after_open();
+                            return Ok(());
+                        }
+                    }
+                    // Entra en la carpeta elegida: se ve lo que hay dentro.
+                    KeyCode::Tab => {
+                        if let Some(entry) = found.get(at) {
+                            input = pick::inside(&entry.path, &home());
+                        }
+                    }
+                    KeyCode::Up => at = at.saturating_sub(1),
+                    KeyCode::Down => at = (at + 1).min(found.len().saturating_sub(1)),
+                    KeyCode::Backspace => {
+                        input.pop();
+                    }
+                    KeyCode::Char('u') if held => input.clear(),
+                    KeyCode::Char(c) if !held => input.push(c),
+                    _ => {}
+                }
+                if input != before {
+                    found = pick::entries(&folders, &here, &input, &home());
+                    at = 0;
+                }
+                self.overlay = Some(Overlay::NewSession { agent, here, folders, input, found, at });
             }
         }
         Ok(())
@@ -1368,6 +1453,9 @@ impl Window {
                 self.draw_palette(frame, area, input, *at, muted, accent, selected);
             }
             Some(Overlay::Keys { page }) => self.draw_keys(frame, area, *page),
+            Some(Overlay::NewSession { agent, input, found, at, .. }) => {
+                self.draw_where(frame, area, agent, input, found, *at, muted, accent, selected);
+            }
             Some(Overlay::ConfirmClose) => {
                 let title = truncate(&self.headline().0, 40);
                 let text =
@@ -1465,6 +1553,86 @@ impl Window {
         }
         if found.is_empty() {
             lines.push(Line::styled(" ningún comando se llama así", muted));
+        }
+        frame.render_widget(Paragraph::new(lines), inner);
+    }
+
+    /// Dónde abrir la sesión nueva: lo escrito, y las carpetas que se
+    /// ofrecen con cuántas sesiones tuvo cada una y cuándo fue la última.
+    #[allow(clippy::too_many_arguments)]
+    fn draw_where(
+        &self,
+        frame: &mut Frame,
+        area: Rect,
+        agent: &str,
+        input: &str,
+        found: &[pick::Entry],
+        at: usize,
+        muted: Style,
+        accent: Style,
+        selected: Style,
+    ) {
+        const HEAD: u16 = 3;
+        let app = self.side.app();
+        let name = app.adapter(agent).map_or_else(|_| agent.to_string(), |a| a.name().to_string());
+        let width = 78.min(area.width.saturating_sub(2));
+        let rows = found.len().max(1) as u16;
+        let height = (rows + HEAD + 2).min(area.height.saturating_sub(2));
+        let rect = Rect {
+            x: area.x + (area.width - width) / 2,
+            y: area.y + (area.height - height) / 3,
+            width,
+            height,
+        };
+        frame.render_widget(Clear, rect);
+        let block = self.side.theme().pane(format!("sesión nueva de {name}: ¿en qué carpeta?"));
+        let inner = block.inner(rect);
+        frame.render_widget(block, rect);
+        let wide = usize::from(inner.width);
+        let spread = |left: &str, right: &str| {
+            let used = left.chars().count() + right.chars().count();
+            format!("{left}{}{right}", " ".repeat(wide.saturating_sub(used).max(1)))
+        };
+        let heading = format!(" {}", pick::heading(input, &home()));
+        let mut lines = vec![
+            Line::from(vec![Span::styled(" › ", accent), Span::raw(format!("{input}▏"))]),
+            Line::styled(
+                " escribe para filtrar, o una ruta · tab entra · ↵ abre · esc cierra",
+                muted,
+            ),
+            Line::styled(spread(&heading, "sesiones · última "), muted),
+        ];
+        // Si no caben todas, la lista corre para que la elegida se vea.
+        let room = usize::from(inner.height).saturating_sub(lines.len()).max(1);
+        let first = at.saturating_sub(room - 1);
+        let now = now_ms();
+        for (index, entry) in found.iter().enumerate().skip(first).take(room) {
+            let right = match (entry.here, entry.used) {
+                (true, _) => "aquí ".to_string(),
+                (false, Some((sessions, last))) => {
+                    format!("{sessions} · {} ", rel_short(last, now))
+                }
+                (false, None) => String::new(),
+            };
+            // La elegida lleva además una marca: no se distingue solo por
+            // el color.
+            let mark = if index == at { "›" } else { " " };
+            let lead = format!(" {mark} {}", "  ".repeat(entry.depth));
+            let room = wide.saturating_sub(lead.chars().count() + right.chars().count() + 1);
+            let left = format!("{lead}{}", keep_end(&entry.label, room));
+            if index == at {
+                let style = selected.add_modifier(Modifier::BOLD);
+                lines.push(Line::styled(spread(&left, &right), style));
+            } else {
+                let gap = wide.saturating_sub(left.chars().count() + right.chars().count());
+                lines.push(Line::from(vec![
+                    Span::raw(format!("{left}{}", " ".repeat(gap.max(1)))),
+                    Span::styled(right, muted),
+                ]));
+            }
+        }
+        if found.is_empty() {
+            lines.push(Line::styled(" no hay ninguna carpeta así", muted));
         }
         frame.render_widget(Paragraph::new(lines), inner);
     }

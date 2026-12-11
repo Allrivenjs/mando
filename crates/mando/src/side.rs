@@ -321,6 +321,8 @@ pub(crate) enum Want {
     Panel,
     /// Mostrar todos los atajos.
     Keys,
+    /// Preguntar en qué carpeta abrir una sesión nueva.
+    New,
 }
 
 pub(crate) struct Side {
@@ -586,6 +588,11 @@ impl Side {
         self.selected_row()
     }
 
+    /// Todas las sesiones que conoce la barra, se vean o no.
+    pub(crate) fn rows(&self) -> &[Row] {
+        &self.rows
+    }
+
     /// Se está escribiendo en la barra (una búsqueda, una hora).
     pub(crate) fn typing(&self) -> bool {
         matches!(self.mode, Mode::Search | Mode::Nudge)
@@ -760,8 +767,12 @@ impl Side {
     }
 
     /// Sesión nueva en la carpeta y con el agente de la sesión bajo el
-    /// cursor, igual que en el panel completo.
+    /// cursor, igual que en el panel completo. En la ventana única hay sitio
+    /// para preguntar en qué carpeta, y lo hace ella.
     fn new_session(&mut self) {
+        if self.hosted {
+            return self.wants.push(Want::New);
+        }
         let base = self.selected_row().or_else(|| self.current().and_then(|i| self.rows.get(i)));
         let (cwd, agent) = match base {
             Some(row) => (row.meta.cwd.clone(), row.meta.agent.clone()),

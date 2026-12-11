@@ -274,7 +274,7 @@ panel (`ctrl+shift+[` y `ctrl+shift+]`).
 | `↑ ↓` `j k` | moverse |
 | `enter` o clic | ir a esa sesión; si no está abierta, reanudarla |
 | `esc` | volver al chat |
-| `n` | sesión nueva en el proyecto y con el agente de la sesión bajo el cursor |
+| `n` | sesión nueva en el proyecto y con el agente de la sesión bajo el cursor (en la ventana única pregunta en qué carpeta) |
 | `r` | restaurar lo que estaba abierto en el último apagado |
 | `c` · `C` | programar «continua» en la sesión elegida · quitarlo |
 | `/` | buscar entre todas las sesiones |
@@ -556,7 +556,8 @@ tiene. Cómo se ve: `docs/vista/ventana-6-atajos.png`.
 | `j` o `↓` · `k` o `↑` | `alt+↓` · `alt+↑` | sesión siguiente · anterior, en el orden de la barra |
 | `1`…`9` | `alt+1`…`alt+9` | la sesión con ese número |
 | `o` | `F3` | con dos sesiones a la vista, pasa el teclado a la otra |
-| `n` · `t` | | sesión nueva · terminal suelta, en la carpeta de la que se muestra |
+| `n` | | sesión nueva: pregunta en qué carpeta |
+| `t` | | terminal suelta, en la carpeta de la sesión que se muestra |
 | `c` | | programar «continúa» en esta sesión |
 | `x` | | cerrar este panel (pregunta antes) |
 | `d` | | ver dos sesiones a la vez, o volver a una |
@@ -597,11 +598,27 @@ renglón); la rueda mueve lo ya escrito; arrastrar la línea divisoria cambia
 el ancho de la barra, que se recuerda. Si el programa pidió el ratón (vim,
 htop), los clics son para él: con `mayús` se los queda mando.
 
-Los comandos de `F1`: sesión nueva o terminal suelta en la carpeta de la
+Los comandos de `F1`: sesión nueva, terminal suelta en la carpeta de la
 sesión que se muestra, programar «continúa» para ella, buscar en lo escrito
 (`↵` o `↑` van al hallazgo anterior, `↓` al siguiente), copiar todo lo
 escrito, ver dos sesiones a la vez, el panel completo, cerrar el panel y
 salir.
+
+**Sesión nueva** (`n` en la barra, o `ctrl+espacio` y `n`) pregunta en qué
+carpeta, con el agente de la sesión desde la que se pide:
+
+- Sin escribir nada, lo primero es la carpeta de esa sesión: `↵` abre ahí,
+  como antes. Debajo, las carpetas donde ya hubo sesiones, como un árbol
+  sencillo: cada una cuelga de la que la contiene, las vecinas se juntan
+  bajo su carpeta, y en cada nivel va primero la más usada. A la derecha,
+  cuántas sesiones tuvo y cuándo fue la última.
+- Al escribir se filtran las conocidas: `andes api` deja las que llevan las
+  dos palabras en la ruta.
+- Una ruta (`~/…` o `/…`, escrita o pegada) lista lo que hay en el disco,
+  se haya usado o no; `tab` entra en la carpeta elegida y muestra lo de
+  dentro. Las ocultas aparecen al escribir su punto.
+- `↑` `↓` eligen, `↵` abre, `ctrl+u` borra lo escrito y `esc` cierra sin
+  abrir nada.
 
 «Ver dos sesiones a la vez» parte el lado del chat: la que se muestra se
 queda con el teclado y la siguiente aparece al lado (o debajo, si la

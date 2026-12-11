@@ -118,8 +118,9 @@ mando mem             # memory held by each open agent
 In the single window, `ctrl+space` followed by a key reaches every command
 (and shows the list of shortcuts); `alt+↑` / `alt+↓` switch sessions and
 `alt+1…9` jump to one. In the session list: `enter` goes to a session or
-resumes it, `n` starts a new one, `r` restores, `/` searches and `q` quits
-(open sessions keep running).
+resumes it, `n` starts a new one (it asks in which folder, offering the most
+used ones), `r` restores, `/` searches and `q` quits (open sessions keep
+running).
 
 ![The shortcut list](docs/vista/ventana-6-atajos.png)
 

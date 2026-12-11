@@ -5,6 +5,7 @@ mod cmd;
 mod dash;
 mod embed;
 mod nudge;
+mod pick;
 mod setup;
 mod side;
 mod theme;
