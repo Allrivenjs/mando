@@ -273,38 +273,74 @@ pub fn detached(cmd: &mut std::process::Command) {
     const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW);
-    keep_own_streams();
+    // mando ya lo hizo al arrancar con todo lo heredado; esto es por quien
+    // use la biblioteca sin pasar por ahí (las pruebas).
+    inherited::keep_streams();
 }
 
-/// Windows le entrega a un proceso nuevo todo lo que su padre tenga marcado
-/// como heredable, se lo haya pedido o no; y la entrada y la salida con que
-/// nació este proceso lo están. Un guardián que las heredara las tendría
-/// abiertas mientras viva: quien lanzó a mando leyendo su salida (un guion,
-/// otro programa) se quedaría esperando un final que no llega.
+/// Windows le entrega a un proceso nuevo todo lo que su padre tenga abierto y
+/// marcado como heredable, se lo haya pedido o no. Así le llegan a mando la
+/// entrada y la salida con que nació, y también lo que quien lo lanzó tuviera
+/// abierto para otra cosa: la tubería por la que un guion lee a ese
+/// lanzador, por ejemplo. Si mando lo pasara a su vez, un guardián o el
+/// vigilante lo tendrían abierto mientras vivan, y quien espera el final de
+/// esa tubería no lo vería nunca.
 ///
-/// Aquí se les quita la marca. Lo que después se lance heredando la salida
-/// a propósito la sigue recibiendo: para eso se le pasa una copia.
+/// Por eso mando, al arrancar, le quita la marca a todo lo que heredó. Lo que
+/// después lance recibiendo su salida a propósito la sigue recibiendo: para
+/// eso se le pasa una copia. En Unix no hace falta: ahí lo heredado se cierra
+/// solo al lanzar otro programa.
+pub fn keep_what_was_inherited() {
+    #[cfg(windows)]
+    inherited::keep_all();
+}
+
 #[cfg(windows)]
-fn keep_own_streams() {
+mod inherited {
+    use std::ffi::c_void;
     use std::os::windows::io::AsRawHandle;
 
     #[link(name = "kernel32")]
     unsafe extern "system" {
-        fn SetHandleInformation(handle: *mut std::ffi::c_void, mask: u32, flags: u32) -> i32;
+        fn GetHandleInformation(handle: *mut c_void, flags: *mut u32) -> i32;
+        fn SetHandleInformation(handle: *mut c_void, mask: u32, flags: u32) -> i32;
     }
     const HANDLE_FLAG_INHERIT: u32 = 1;
 
-    let streams = [
-        std::io::stdin().as_raw_handle(),
-        std::io::stdout().as_raw_handle(),
-        std::io::stderr().as_raw_handle(),
-    ];
-    for stream in streams {
-        if !stream.is_null() {
-            // SAFETY: el manejador es de este proceso y sigue abierto
-            // mientras viva; solo se le cambia una marca. Si no es válido,
-            // la llamada falla sin más.
-            let _ = unsafe { SetHandleInformation(stream, HANDLE_FLAG_INHERIT, 0) };
+    /// Hasta qué manejador se mira. Windows los numera de cuatro en cuatro
+    /// y reutiliza los números bajos, y lo heredado conserva el número que
+    /// tenía en quien lanzó a mando: aquí caben más de dieciséis mil.
+    const LAST: usize = 0x1_0000;
+
+    /// Le quita la marca de heredable a un manejador, si existe y la tiene.
+    fn keep(handle: *mut c_void) {
+        if handle.is_null() {
+            return;
+        }
+        let mut flags = 0u32;
+        // SAFETY: las dos llamadas solo consultan y cambian una marca en la
+        // tabla de manejadores de este proceso; con un número que no es de
+        // ningún manejador abierto fallan sin más. No tocan lo que haya al
+        // otro lado, así que no esperan a nadie.
+        unsafe {
+            if GetHandleInformation(handle, &mut flags) != 0 && flags & HANDLE_FLAG_INHERIT != 0 {
+                let _ = SetHandleInformation(handle, HANDLE_FLAG_INHERIT, 0);
+            }
+        }
+    }
+
+    /// La entrada y la salida de este proceso.
+    pub fn keep_streams() {
+        keep(std::io::stdin().as_raw_handle());
+        keep(std::io::stdout().as_raw_handle());
+        keep(std::io::stderr().as_raw_handle());
+    }
+
+    /// Todo lo que este proceso tenga abierto.
+    pub fn keep_all() {
+        keep_streams();
+        for number in (4..=LAST).step_by(4) {
+            keep(number as *mut c_void);
         }
     }
 }

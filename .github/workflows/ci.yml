@@ -67,6 +67,7 @@ jobs:
         # `mando setup` como en una máquina cualquiera: anota el vigilante
         # para el inicio de sesión y lo lanza suelto; `--remove` lo deshace.
         shell: pwsh
+        timeout-minutes: 5
         env:
           MANDO_DATA_DIR: ${{ runner.temp }}\mando-datos
           MANDO_CONFIG_DIR: ${{ runner.temp }}\mando-config
@@ -84,9 +85,14 @@ jobs:
             Write-Host "ok   $what"
           }
           try {
-            $said = (& $mando setup) -join "`n"
+            # Como lo correría un guion de instalación al que otro le lee la
+            # salida: si el vigilante se quedara con esa tubería, esta línea
+            # no terminaría nunca.
+            $inner = "[Console]::OutputEncoding = [Text.Encoding]::UTF8; " +
+              "`$all = & '$mando' setup; `$all; exit `$LASTEXITCODE"
+            $said = (pwsh -NoProfile -Command $inner) -join "`n"
             Write-Host $said
-            Check ($LASTEXITCODE -eq 0 -and $said -notmatch 'FALL') "setup termina bien"
+            Check ($LASTEXITCODE -eq 0 -and $said -notmatch 'FALL') "setup termina bien y suelta la salida de quien lo llamó"
             Check (Test-Path "$env:MANDO_CONFIG_DIR\config.toml") "crea la configuración"
 
             $line = Noted

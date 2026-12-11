@@ -262,6 +262,8 @@ pub struct HoldArgs {
 }
 
 fn main() -> ExitCode {
+    // Antes de lanzar nada: lo heredado de quien lanzó a mando se queda aquí.
+    mando_core::util::keep_what_was_inherited();
     let cli = Cli::parse();
     if let Some(cmd) = &cli.cmd {
         quiet_on_closed_pipe(cmd);
