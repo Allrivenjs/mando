@@ -1,0 +1,5 @@
+# En Windows, mando lleva dentro la biblioteca de C de Visual Studio en vez de
+# pedirla al sistema: un Windows recién instalado no la trae
+# (`VCRUNTIME140.dll`), y sin esto el binario publicado no arrancaría ahí.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

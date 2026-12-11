@@ -5,6 +5,16 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+## 0.1.1 — 2026-12-11
+
+### Corregido
+
+- El binario de Windows ya no necesita el «Visual C++ Redistributable»: el de
+  la 0.1.0 pedía `VCRUNTIME140.dll`, que un Windows recién instalado no trae,
+  y ahí no arrancaba. Ahora lleva dentro esa biblioteca, y CI comprueba en
+  cada cambio que `mando.exe` no pida nada que el sistema no tenga.
+- `mando setup --dry-run | head` termina en silencio en vez de con un pánico.
+
 ## 0.1.0 — 2026-12-10
 
 Primera versión pública.

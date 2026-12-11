@@ -60,6 +60,9 @@ jobs:
           key: windows-${{ hashFiles('Cargo.lock') }}
       - name: Compilar
         run: cargo build --workspace --all-targets
+      - name: Lo que el binario le pide a Windows
+        # Nada que un Windows recién instalado no traiga.
+        run: python .github/scripts/pe_imports.py target/debug/mando.exe
       - name: Pruebas
         # Todas, aunque alguna falle: así una pasada dice todo lo que falta.
         run: cargo test --workspace --no-fail-fast

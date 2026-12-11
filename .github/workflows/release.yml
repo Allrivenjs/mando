@@ -38,6 +38,10 @@ jobs:
         run: |
           "target/release/${{ matrix.bin }}" --version
           "target/release/${{ matrix.bin }}" --help > /dev/null
+      - name: Lo que el binario le pide a Windows
+        # Nada que un Windows recién instalado no traiga.
+        if: runner.os == 'Windows'
+        run: python .github/scripts/pe_imports.py "target/release/${{ matrix.bin }}"
       # Los nombres no llevan la versión: así `releases/latest/download/…`
       # apunta siempre a la última.
       - name: Empaquetar

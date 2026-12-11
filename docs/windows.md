@@ -46,6 +46,10 @@ Si lo pruebas, cuenta qué pasó en un
 
 ## Al descargar el binario
 
+- **No hace falta instalar nada más.** `mando.exe` es un solo archivo para
+  Windows 10 y 11 de 64 bits y no pide el «Visual C++ Redistributable» (el
+  de la versión 0.1.0 sí lo pedía: si te dice que falta `VCRUNTIME140.dll`,
+  baja una versión posterior).
 - **No está firmado.** Windows puede avisar («Windows protegió su PC») la
   primera vez: *Más información* → *Ejecutar de todas formas*. Si prefieres
   no confiar en un binario ajeno, compílalo: `cargo install --git

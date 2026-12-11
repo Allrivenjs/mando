@@ -227,6 +227,7 @@ fn quiet_on_closed_pipe(cmd: &Cmd) {
             | Cmd::Continua(_)
             | Cmd::Doctor
             | Cmd::Peek { .. }
+            | Cmd::Setup { dry_run: true, .. }
     );
     #[cfg(unix)]
     if prints {
