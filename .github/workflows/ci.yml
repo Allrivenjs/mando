@@ -80,9 +80,11 @@ jobs:
             @(Get-CimInstance Win32_Process -Filter "Name='mando.exe'" |
               Where-Object { $_.CommandLine -match '\swatch(\s|$)' })
           }
+          # Anota cada falta y sigue: así una pasada dice todo lo que falla.
+          $missing = @()
           function Check($ok, $what) {
-            if (-not $ok) { throw "no se cumple: $what" }
-            Write-Host "ok   $what"
+            if ($ok) { Write-Host "ok     $what" }
+            else { Write-Host "FALTA  $what"; $script:missing += $what }
           }
           try {
             # Como lo correría un guion de instalación al que otro le lee la
@@ -96,8 +98,9 @@ jobs:
             Check (Test-Path "$env:MANDO_CONFIG_DIR\config.toml") "crea la configuración"
 
             $line = Noted
-            Check ($line -match '^"([^"]+)" watch --detach$') "queda anotado para el inicio de sesión: $line"
-            Check (Test-Path -LiteralPath $Matches[1]) "lo anotado apunta a un programa que existe"
+            $noted = $line -match '^"([^"]+)" watch --detach$'
+            Check $noted "queda anotado para el inicio de sesión: $line"
+            Check ($noted -and (Test-Path -LiteralPath $Matches[1])) "lo anotado apunta a un programa que existe"
 
             $alive = $false
             foreach ($try in 1..30) {
@@ -108,7 +111,7 @@ jobs:
             Check ((Watchers).Count -eq 1) "corre un solo vigilante"
 
             $again = (& $mando watch --detach) -join "`n"
-            Check ($again -match 'ya .{1,3} corriendo') "pedirlo otra vez no lanza un segundo"
+            Check ($again -match 'ya est.{1,3} corriendo') "pedirlo otra vez dice que ya corre: $again"
             Check ((Watchers).Count -eq 1) "sigue habiendo uno solo"
 
             $said = (& $mando setup --remove) -join "`n"
@@ -121,3 +124,4 @@ jobs:
             Watchers | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
             Remove-ItemProperty $key -Name mando -ErrorAction SilentlyContinue
           }
+          if ($missing.Count -gt 0) { throw "no se cumple: $($missing -join '; ')" }
