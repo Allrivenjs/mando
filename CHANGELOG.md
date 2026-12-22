@@ -5,6 +5,8 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+## 0.1.3 — 2026-12-22
+
 ### Agregado
 
 - Aviso de versión nueva y `mando update`. El vigilante pregunta una vez al

@@ -948,7 +948,7 @@ dependencies = [
 
 [[package]]
 name = "mando"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "chrono",
@@ -967,7 +967,7 @@ dependencies = [
 
 [[package]]
 name = "mando-adapters"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "mando-core",
@@ -979,7 +979,7 @@ dependencies = [
 
 [[package]]
 name = "mando-core"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "chrono",
@@ -994,7 +994,7 @@ dependencies = [
 
 [[package]]
 name = "mando-hosts"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "mando-core",
@@ -1006,7 +1006,7 @@ dependencies = [
 
 [[package]]
 name = "mando-term"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "alacritty_terminal",
  "anyhow",
