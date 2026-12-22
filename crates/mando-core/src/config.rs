@@ -23,6 +23,24 @@ pub struct Config {
     /// El texto que se programa para que un agente siga con lo suyo.
     #[serde(rename = "continua")]
     pub nudge: NudgeConfig,
+    /// Versiones nuevas de mando.
+    pub update: UpdateConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct UpdateConfig {
+    /// El vigilante pregunta una vez al día si hay una versión nueva. Es lo
+    /// único para lo que mando usa la red.
+    pub check: bool,
+    /// Además de avisar, la instala.
+    pub auto: bool,
+}
+
+impl Default for UpdateConfig {
+    fn default() -> Self {
+        UpdateConfig { check: true, auto: false }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -94,6 +112,7 @@ impl Default for Config {
             groups: Vec::new(),
             actions: Vec::new(),
             nudge: NudgeConfig::default(),
+            update: UpdateConfig::default(),
         }
     }
 }
@@ -328,6 +347,11 @@ mod tests {
         assert_eq!(cfg.terminal.host, default_host());
         assert!(cfg.terminal.shell.is_empty());
         assert_eq!(cfg.default_agent, "claude");
+        // Avisa de versiones nuevas, pero no las instala sin que se pida.
+        assert!(cfg.update.check && !cfg.update.auto);
+        let cfg = Config::parse("[update]\ncheck = false\nauto = true\n").unwrap();
+        assert!(!cfg.update.check && cfg.update.auto);
+        let cfg = Config::parse("").unwrap();
         assert_eq!(cfg.terminal.placement, Placement::GroupWindow);
         assert!(cfg.terminal.launch_via_shell);
     }

@@ -91,6 +91,8 @@ impl World {
             var("MANDO_CONFIG_DIR", path("config")),
             ("PATH".to_string(), search),
             ("MANDO_KITTY_ONLY".to_string(), "1".to_string()),
+            // Ninguna prueba pregunta a la red por versiones nuevas.
+            ("MANDO_UPDATE_URL".to_string(), "file:///no-existe".to_string()),
         ];
         if cfg!(unix) {
             env.push(("SHELL".to_string(), "/bin/sh".to_string()));

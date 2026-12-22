@@ -55,8 +55,10 @@ Es lo mismo que corre CI en Linux; en Windows compila y corre las pruebas.
 - **No ejecuta agentes para consultarlos.** Lee lo que dejan en disco, en
   solo lectura. Una prueba tampoco debe lanzar un agente de verdad: hay
   agentes de mentira en `crates/mando/tests/`.
-- **No usa la red ni lee credenciales.** Los cupos salen de lo que cada
-  agente ya anotó en disco.
+- **No lee credenciales, y la red solo para sus propias versiones.** Los
+  cupos salen de lo que cada agente ya anotó en disco. La única petición es
+  la de `update.rs` (cuál es la última versión, y bajarla si se pide); nada
+  más debe usar la red, y ninguna prueba la toca.
 - **No cierra lo que no abrió.** Los programas de otra instancia o de la
   persona se dejan como están.
 

@@ -134,6 +134,8 @@ impl World {
             ("SHELL".to_string(), "/bin/sh".to_string()),
             // Ningún kitty de verdad queda al alcance.
             ("MANDO_KITTY_ONLY".to_string(), "1".to_string()),
+            // Ninguna prueba pregunta a la red por versiones nuevas.
+            ("MANDO_UPDATE_URL".to_string(), "file:///no-existe".to_string()),
         ];
         let panes =
             PaneHost::at(path("data").join("run"), PathBuf::from(env!("CARGO_BIN_EXE_mando")));
@@ -1027,6 +1029,32 @@ fn a_new_session_asks_where_and_offers_the_folders_already_used() {
     press(&mut outer, "\x1b");
     assert!(outer.wait_for(SOON, |s| !s.text().contains("¿en qué carpeta?")));
     assert_eq!(world.panes.list().unwrap().len(), 1);
+}
+
+#[test]
+fn a_new_version_is_announced_in_the_bar_as_soon_as_the_window_opens() {
+    let mut world = World::with_sessions();
+    // Las versiones salen de una carpeta, no de la red.
+    let releases = world.dir.path().join("versiones");
+    std::fs::create_dir_all(releases.join("latest")).unwrap();
+    std::fs::write(releases.join("latest").join("VERSION"), "v999.0.0\n").unwrap();
+    let url = format!("file://{}", releases.display());
+    world.env.retain(|(name, _)| name != "MANDO_UPDATE_URL");
+    world.env.push(("MANDO_UPDATE_URL".to_string(), url));
+
+    // Sin haber preguntado, nada que anunciar.
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+    assert!(!outer.screen.text().contains("mando update"), "{}", outer.screen.text());
+    press(&mut outer, CTRL_SPACE);
+    press(&mut outer, "q");
+    assert!(outer.wait_for(SOON, |_| false) || outer.closed(), "la ventana no cerró");
+
+    // Ya se sabe que hay una: la barra lo dice desde que abre.
+    let out = world.mando(&["update", "--check"]);
+    assert!(String::from_utf8_lossy(&out.stdout).contains("999.0.0"), "{out:?}");
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "↑ mando 999.0.0: mando update"), "{}", outer.screen.text());
 }
 
 #[test]

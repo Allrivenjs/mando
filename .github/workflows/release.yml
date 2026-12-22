@@ -52,13 +52,16 @@ jobs:
           cd dist
           if [ "${{ runner.os }}" = "Windows" ]; then
             7z a "../mando-${{ matrix.name }}.zip" *
+            # El binario suelto es lo que baja `mando update`.
+            cp "${{ matrix.bin }}" "../mando-${{ matrix.name }}.exe"
           else
             tar czf "../mando-${{ matrix.name }}.tar.gz" *
+            cp "${{ matrix.bin }}" "../mando-${{ matrix.name }}"
           fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
-          path: mando-${{ matrix.name }}.*
+          path: mando-${{ matrix.name }}*
 
   release:
     name: Versión

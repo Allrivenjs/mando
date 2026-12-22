@@ -11,6 +11,7 @@ mod setup;
 mod side;
 mod theme;
 mod tui;
+mod update;
 mod usage;
 mod win;
 
@@ -130,6 +131,12 @@ enum Cmd {
     },
     /// Revisa agentes, terminal y servicio
     Doctor,
+    /// Instala la última versión de mando, si hay una más nueva
+    Update {
+        /// Solo dice si hay una versión nueva, sin instalarla
+        #[arg(long)]
+        check: bool,
+    },
     /// Deja listo lo de fuera del proyecto: la configuración, el vigilante
     /// y, donde hay kitty, su control remoto
     Setup {
@@ -348,6 +355,7 @@ fn main() -> ExitCode {
         Some(Cmd::Hold(args)) => cmd::hold(args),
         Some(Cmd::Group { path, name }) => cmd::group(&path, name.as_deref()),
         Some(Cmd::Groups) => cmd::groups(),
+        Some(Cmd::Update { check }) => update::run(check),
         Some(Cmd::Agent { agent, dir, unset }) => {
             cmd::agent(agent.as_deref(), dir.as_deref(), unset)
         }

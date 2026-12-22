@@ -16,7 +16,8 @@ open before you shut down. Linux and Windows, written in Rust.
 ![The mando window: the session list with two sessions on screen](docs/vista/ventana-4-dos-sesiones.png)
 
 mando reads what each agent already stores on disk. It never runs an agent to
-query it, never uses the network and never touches credentials.
+query it and never touches credentials. The only network use is a daily
+check for a new mando release, which can be turned off.
 
 > The interface and the full documentation are in Spanish. This page is a
 > summary; the complete guide is the [Spanish README](README.md). Issues and
@@ -180,8 +181,10 @@ Windows machine in CI. See [docs/windows.md](docs/windows.md) (Spanish) for
 what is and is not verified.
 
 **Does it send my data anywhere?** No. mando reads the files your agents
-already keep on disk, read-only, and never uses the network or touches
-credentials. See [SECURITY.md](SECURITY.md).
+already keep on disk, read-only, and never touches credentials. Its only
+network request is a daily check for a new release (the version number of
+the latest GitHub release; nothing about you is sent), off with
+`[update] check = false`. `mando update` installs it. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

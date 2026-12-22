@@ -60,6 +60,8 @@ impl World {
             var("MANDO_DATA_DIR", path("data")),
             var("MANDO_CONFIG_DIR", path("config")),
             ("MANDO_KITTY_ONLY".to_string(), "1".to_string()),
+            // Ninguna prueba pregunta a la red por versiones nuevas.
+            ("MANDO_UPDATE_URL".to_string(), "file:///no-existe".to_string()),
         ];
         World { dir, env }
     }

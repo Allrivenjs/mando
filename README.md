@@ -24,7 +24,8 @@ para Linux y Windows.
 ![La ventana de mando: la lista de sesiones y dos de ellas a la vista](docs/vista/ventana-4-dos-sesiones.png)
 
 mando lee lo que cada agente ya guarda en disco: no lo ejecuta para
-consultarlo, no usa la red y no toca credenciales. Las sesiones se abren de
+consultarlo y no toca credenciales. La red la usa solo para saber si hay una
+versión nueva de mando ([se puede apagar](#actualizar)). Las sesiones se abren de
 dos maneras:
 
 - **En la ventana de mando** (`mando ventana`): todas en una sola pantalla,
@@ -149,6 +150,33 @@ Allí `mando setup` crea `%APPDATA%\mando\config.toml` y deja anotado el
 vigilante para que arranque al iniciar tu sesión (y lo lanza en el momento,
 sin ventana). `mando setup --remove` lo quita. Antes de usarlo, lee
 [docs/windows.md](docs/windows.md): dice qué está comprobado y qué no.
+
+## Actualizar
+
+mando avisa cuando hay una versión nueva: el vigilante lo pregunta una vez al
+día, y el aviso sale en la barra de sesiones (`↑ mando 0.1.3: mando update`)
+y en `mando doctor`.
+
+```sh
+mando update           # baja la última versión y la pone en lugar de la instalada
+mando update --check   # solo dice si hay una nueva
+```
+
+Lo que ya está abierto sigue con la versión anterior hasta que lo reabras; en
+Linux el vigilante pasa solo a la nueva. En `config.toml`:
+
+```toml
+[update]
+check = true    # false: no pregunta nunca (mando deja de usar la red)
+auto = false    # true: además de avisar, el vigilante la instala (en Windows solo avisa)
+```
+
+La consulta pide la página de la última versión publicada en GitHub y lee su
+número: no manda nada tuyo. Hace falta `curl`, que viene con Linux y con
+Windows 10 en adelante. Sin el vigilante corriendo (`mando setup` lo deja
+instalado) nadie pregunta: ahí queda `mando update --check`. Un mando
+compilado desde el código (en `target/…` o instalado con `cargo install`) no
+se reemplaza: ese se actualiza con cargo.
 
 ## Uso
 

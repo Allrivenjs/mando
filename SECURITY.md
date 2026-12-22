@@ -6,8 +6,14 @@ Saberlo ayuda a juzgar un reporte:
 
 - **Lee** lo que cada agente guarda en disco (sesiones, transcritos, cupos),
   en solo lectura. No lee credenciales ni tokens de ningún agente.
-- **No usa la red.** No hace peticiones, no manda telemetría y no se
-  actualiza solo.
+- **Usa la red para una sola cosa:** saber si hay una versión nueva. El
+  vigilante le pide una vez al día a GitHub la página de la última versión
+  publicada y lee su número; no manda nada de la máquina ni de las sesiones,
+  y no hay telemetría. Se apaga con `[update] check = false`. No se actualiza
+  solo salvo que se pida (`[update] auto = true`); `mando update` baja el
+  binario publicado, compara su suma con `SHA256SUMS` y lo pone en lugar del
+  instalado. Esa suma cubre una descarga dañada, no una versión publicada
+  con mala intención.
 - **Escribe** su configuración y sus datos (`~/.config/mando`,
   `~/.local/share/mando`; en Windows, `%APPDATA%\mando` y
   `%LOCALAPPDATA%\mando`) y, con `mando setup`, lo que ese comando anuncia

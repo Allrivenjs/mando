@@ -7,6 +7,16 @@ Lo notable de cada versión. El formato sigue
 
 ### Agregado
 
+- Aviso de versión nueva y `mando update`. El vigilante pregunta una vez al
+  día cuál es la última versión publicada y, si es posterior a la instalada,
+  lo dicen la barra de sesiones y `mando doctor`. `mando update` la baja,
+  compara su suma con la publicada, comprueba que arranca y la pone en lugar
+  de la instalada; `mando update --check` solo pregunta. Con `[update] auto
+  = true` el vigilante la instala él mismo (en Windows solo avisa), y con
+  `check = false` no se pregunta nunca. Es el único uso que mando hace de la
+  red; las versiones publican ahora también el binario suelto, que es lo que
+  se baja.
+
 - Antigravity CLI (`agy`) como un agente más: sus conversaciones salen en la
   lista, se reanudan con `agy --conversation <id>`, se abren nuevas con
   `mando new -a agy` y su consumo en tokens entra en `mando usage` y en el

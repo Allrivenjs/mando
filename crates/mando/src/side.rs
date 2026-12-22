@@ -374,6 +374,8 @@ pub(crate) struct Side {
     /// Qué está usando cada sesión abierta.
     activity: Activities,
     limits: Vec<Limits>,
+    /// El aviso de que hay una versión nueva de mando, si la hay.
+    update: Option<String>,
     /// Los «continúa» que faltan por escribir, para marcar su sesión.
     nudges: Vec<Nudge>,
     /// Mientras se pregunta cuándo: para qué sesión (`agente:id`) y lo escrito.
@@ -431,6 +433,7 @@ impl Side {
                 .map(|(mine, theirs)| mine.columns + theirs.columns),
             ..Default::default()
         };
+        let update = crate::update::notice(&app.store);
         let mut side = Side {
             app,
             hosted: false,
@@ -463,6 +466,7 @@ impl Side {
             mem: Memory::default(),
             activity: Activities::default(),
             limits: Vec::new(),
+            update,
             nudges: Vec::new(),
             nudge_for: String::new(),
             nudge_input: String::new(),
@@ -711,6 +715,7 @@ impl Side {
     fn refresh_slow(&mut self) {
         self.last_slow = Instant::now();
         self.limits = self.app.limits();
+        self.update = crate::update::notice(&self.app.store);
         self.theme = Theme::new(self.app.host.colors());
     }
 
@@ -1321,6 +1326,21 @@ impl Side {
                 [key("↵", "ir"), key("n", "nueva"), key("r", "restaurar")].concat(),
                 [key("/", "buscar"), key("c", "continua"), key("?", "ayuda")].concat(),
             ],
+        };
+        // Una versión nueva se anuncia en el segundo renglón: las teclas que
+        // había ahí siguen en la ayuda.
+        let hints = match (&self.update, self.mode) {
+            (Some(note), Mode::Normal) => {
+                let [first, _] = hints;
+                [
+                    first,
+                    vec![Span::styled(
+                        format!(" ↑ {}", truncate(note, width.saturating_sub(3))),
+                        t.accent(),
+                    )],
+                ]
+            }
+            _ => hints,
         };
         frame.render_widget(Paragraph::new(hints.map(Line::from).to_vec()), foot);
     }

@@ -833,6 +833,9 @@ pub fn watch(interval: u64, detach: bool) -> Result<()> {
         if let Err(e) = app.beat(now_ms(), interval) {
             eprintln!("estado: {e:#}");
         }
+        if let Some(said) = crate::update::tick(&app) {
+            eprintln!("versión: {said}");
+        }
         follow_new_version(&mut stuck);
         std::thread::sleep(interval);
     }
@@ -861,6 +864,12 @@ pub fn doctor() -> Result<()> {
         if cfg_path.exists() { "" } else { " (no existe: se usan los valores por defecto)" };
     println!("configuración  {}{exists}", tildify(&cfg_path));
     println!("datos          {}", tildify(&app::db_path()));
+    let update = match crate::update::pending(&app.store) {
+        Some(latest) => format!(" · hay una nueva, {latest}: `mando update`"),
+        None if !app.cfg.update.check => " · no se consultan versiones nuevas".to_string(),
+        None => String::new(),
+    };
+    println!("versión        {}{update}", crate::update::current());
 
     println!("\nagentes");
     let table: Vec<Vec<String>> = app

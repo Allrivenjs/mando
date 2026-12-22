@@ -62,6 +62,12 @@ ignore = ["~/.cache", "/tmp"]
 # Agente para sesiones nuevas cuando no se indica otro.
 default_agent = "claude"
 
+# Versiones nuevas de mando: `check` pregunta una vez al día si hay una (es
+# lo único para lo que mando usa la red) y `auto` además la instala.
+# [update]
+# check = true
+# auto = false
+
 [terminal]
 # Dónde se abre lo nuevo:
 #   "kitty"  cada sesión en una ventana o pestaña de kitty
