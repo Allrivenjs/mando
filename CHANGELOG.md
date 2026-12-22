@@ -14,6 +14,11 @@ Lo notable de cada versión. El formato sigue
   `mando clean` no borra ahí.
 - En el cuadro de la sesión nueva, `ctrl+a` pasa al siguiente agente
   instalado: ya no hace falta estar parado en una sesión de ese agente.
+- `mando agent`: el agente con que se abre lo nuevo, editable sin tocar la
+  configuración. `mando agent codex` cambia el de siempre y
+  `mando agent agy --dir <carpeta>` le da uno propio a una carpeta y a lo que
+  tiene dentro; `--unset` lo quita y sin argumentos muestra los elegidos.
+  `mando new` y el cuadro de la sesión nueva lo respetan.
 
 ## 0.1.2 — 2026-12-11
 

@@ -208,7 +208,20 @@ mando peek bec8a5ea           # pantalla de una sesión abierta
 mando send bec8a5ea "continúa" --enter
 mando continua bec8a5ea 03:30 # escribe «continua» a esa hora (o +2h, o cuando vuelva el cupo)
 mando group /ruta/al/proyecto andes
+mando agent                   # con qué agente se abre lo nuevo: el de siempre y el de cada carpeta
+mando agent codex             # cambia el de siempre
+mando agent agy --dir ~/projects/andes   # esa carpeta y lo de dentro abren con otro
+mando agent --unset --dir ~/projects/andes
 ```
+
+**Agente por defecto.** Lo nuevo se abre con el agente de la carpeta, si
+tiene uno asignado con `mando agent <agente> --dir <carpeta>` (vale también
+para lo que tiene dentro; gana la carpeta más cercana). Si no, con el de
+siempre: el elegido con `mando agent <agente>` o, si no se eligió ninguno,
+`default_agent` de la configuración. `--unset` quita cualquiera de los dos.
+`mando new -a <agente>` y `ctrl+a` en el cuadro de sesión nueva mandan sobre
+todo eso para esa vez. El de siempre lo toman las ventanas al abrirse; el de
+una carpeta vale al instante.
 
 `ls`, `usage`, `mem`, `limits` y `continua` aceptan `--json`.
 
@@ -652,8 +665,9 @@ escrito, ver dos sesiones a la vez, el panel completo, cerrar el panel y
 salir.
 
 **Sesión nueva** (`n` en la barra, o `ctrl+espacio` y `n`) pregunta en qué
-carpeta, con el agente de la sesión desde la que se pide (`ctrl+a` pasa al
-siguiente agente instalado):
+carpeta. El agente es el asignado a la carpeta elegida (`mando agent`) o, si
+no tiene, el de la sesión desde la que se pide; `ctrl+a` pasa al siguiente
+agente instalado:
 
 - Sin escribir nada, lo primero es la carpeta de esa sesión: `↵` abre ahí,
   como antes. Debajo, las carpetas donde ya hubo sesiones, como un árbol

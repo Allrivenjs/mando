@@ -775,8 +775,11 @@ impl Side {
         }
         let base = self.selected_row().or_else(|| self.current().and_then(|i| self.rows.get(i)));
         let (cwd, agent) = match base {
-            Some(row) => (row.meta.cwd.clone(), row.meta.agent.clone()),
-            None => (home(), self.app.cfg.default_agent.clone()),
+            Some(row) => {
+                let agent = self.app.folder_agent(&row.meta.cwd);
+                (row.meta.cwd.clone(), agent.unwrap_or_else(|| row.meta.agent.clone()))
+            }
+            None => (home(), self.app.agent_for(&home())),
         };
         match self.app.new_session(&cwd, &agent) {
             Ok(()) => self.say(format!("nueva de {agent} en {}", project_name(&cwd))),

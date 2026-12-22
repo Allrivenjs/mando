@@ -49,7 +49,7 @@ enum Cmd {
     New {
         /// Carpeta del proyecto (por defecto, la actual)
         path: Option<PathBuf>,
-        /// Agente (por defecto, `default_agent` de la configuración)
+        /// Agente (por defecto, el de la carpeta o el de siempre: `mando agent`)
         #[arg(short, long)]
         agent: Option<String>,
     },
@@ -103,6 +103,19 @@ enum Cmd {
     Group { path: PathBuf, name: Option<String> },
     /// Lista los grupos con sus conteos
     Groups,
+    /// El agente con que se abre lo nuevo: el de siempre, o el de una
+    /// carpeta y lo que tiene dentro. Sin nada, muestra los elegidos
+    Agent {
+        /// Agente que se quiere (claude, codex, agy…)
+        #[arg(conflicts_with = "unset")]
+        agent: Option<String>,
+        /// Solo para esta carpeta y lo que tiene dentro
+        #[arg(long, value_name = "CARPETA")]
+        dir: Option<PathBuf>,
+        /// Quita el elegido: el de la carpeta con --dir, o el de siempre
+        #[arg(long)]
+        unset: bool,
+    },
     /// Actualiza el índice y el estado de sesiones abiertas
     Sync,
     /// Vigila en segundo plano qué sesiones están abiertas
@@ -335,6 +348,9 @@ fn main() -> ExitCode {
         Some(Cmd::Hold(args)) => cmd::hold(args),
         Some(Cmd::Group { path, name }) => cmd::group(&path, name.as_deref()),
         Some(Cmd::Groups) => cmd::groups(),
+        Some(Cmd::Agent { agent, dir, unset }) => {
+            cmd::agent(agent.as_deref(), dir.as_deref(), unset)
+        }
         Some(Cmd::Sync) => cmd::sync(),
         Some(Cmd::Watch { interval, detach }) => cmd::watch(interval, detach),
         Some(Cmd::Doctor) => cmd::doctor(),

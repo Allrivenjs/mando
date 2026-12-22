@@ -261,13 +261,44 @@ pub enum Opened {
     Elsewhere,
 }
 
+/// Dónde se guarda el agente de siempre elegido con `mando agent`. Vacío
+/// es «ninguno»: vale el de la configuración.
+pub const KV_DEFAULT_AGENT: &str = "default_agent";
+
 impl App {
     pub fn load() -> Result<App> {
-        let cfg = Config::load()?;
+        let mut cfg = Config::load()?;
         let store = Store::open(&db_path())?;
+        let adapters = mando_adapters::all();
+        // El agente de siempre elegido con `mando agent` gana al de la
+        // configuración, mientras siga siendo uno que mando conoce.
+        if let Some(chosen) = store.kv_get(KV_DEFAULT_AGENT)?
+            && adapters.iter().any(|a| a.id() == chosen)
+        {
+            cfg.default_agent = chosen;
+        }
         let resolver = GroupResolver::new(&cfg, store.group_overrides()?)?;
         let host = mando_hosts::by_name(&cfg.terminal.host)?;
-        Ok(App { cfg, store, adapters: mando_adapters::all(), host, resolver })
+        Ok(App { cfg, store, adapters, host, resolver })
+    }
+
+    /// El agente asignado a esa carpeta o, si no tiene, a la más cercana
+    /// de las que la contienen. `None` si ninguna tiene uno que mando
+    /// conozca.
+    pub fn folder_agent(&self, cwd: &Path) -> Option<String> {
+        self.store
+            .agent_defaults()
+            .ok()?
+            .into_iter()
+            .filter(|(folder, agent)| cwd.starts_with(folder) && self.adapter(agent).is_ok())
+            .max_by_key(|(folder, _)| folder.as_os_str().len())
+            .map(|(_, agent)| agent)
+    }
+
+    /// Con qué agente se abre lo nuevo en esa carpeta: el suyo, o el de
+    /// siempre.
+    pub fn agent_for(&self, cwd: &Path) -> String {
+        self.folder_agent(cwd).unwrap_or_else(|| self.cfg.default_agent.clone())
     }
 
     /// Para la ventana única: lo nuevo se abre embebido, en un panel suyo.

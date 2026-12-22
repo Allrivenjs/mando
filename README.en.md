@@ -111,6 +111,7 @@ mando                 # the interface
 mando ventana         # the single window: session list plus embedded agents
 mando ls              # sessions, most recent first
 mando new .           # a new session in this folder
+mando agent codex     # default agent; add --dir <folder> for one project
 mando open <id>       # focus an open session, or resume a closed one
 mando restore         # reopen what was open at the last shutdown
 mando usage           # tokens and cost

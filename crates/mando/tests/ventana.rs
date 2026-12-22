@@ -1030,6 +1030,69 @@ fn a_new_session_asks_where_and_offers_the_folders_already_used() {
 }
 
 #[test]
+fn a_folder_opens_with_its_own_agent_and_the_rest_with_the_usual_one() {
+    let world = World::with_sessions();
+    let agy = world.dir.path().join("bin").join("agy");
+    std::fs::write(&agy, AGENT).unwrap();
+    std::fs::set_permissions(&agy, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let projects = world.dir.path().join("home").join("proyectos");
+    for name in ["alfa", "beta"] {
+        std::fs::create_dir_all(projects.join(name)).unwrap();
+    }
+    let said = |args: &[&str]| {
+        let out = world.mando(args);
+        (
+            out.status.success(),
+            format!(
+                "{}{}",
+                String::from_utf8_lossy(&out.stdout),
+                String::from_utf8_lossy(&out.stderr)
+            ),
+        )
+    };
+    let beta = projects.join("beta").display().to_string();
+
+    // Una carpeta con agente propio; el de siempre sigue siendo el otro.
+    let (ok, text) = said(&["agent", "agy", "--dir", &beta]);
+    assert!(ok && text.contains("lo nuevo se abre con Antigravity"), "{text}");
+    let (_, text) = said(&["agent"]);
+    assert!(text.contains("agente de siempre: Claude Code (claude)"), "{text}");
+    assert!(text.contains("beta") && text.contains("Antigravity (agy)"), "{text}");
+    let (ok, text) = said(&["agent", "nadie"]);
+    assert!(!ok && text.contains("no conozco el agente `nadie`"), "{text}");
+
+    // En el cuadro, el agente sigue a la carpeta elegida.
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+    press(&mut outer, "n");
+    assert!(shows(&mut outer, "sesión nueva de Claude Code: ¿en qué carpeta?"));
+    press(&mut outer, "~/pro");
+    assert!(shows(&mut outer, "~/proyectos"), "{}", outer.screen.text());
+    press(&mut outer, "\t");
+    assert!(shows(&mut outer, "alfa"), "{}", outer.screen.text());
+    press(&mut outer, "be");
+    assert!(
+        shows(&mut outer, "sesión nueva de Antigravity: ¿en qué carpeta?"),
+        "{}",
+        outer.screen.text()
+    );
+    press(&mut outer, "\r");
+    assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "beta · Antigravity"), "{}", outer.screen.text());
+
+    // Se quita, y el de siempre también se cambia y se devuelve.
+    let (_, text) = said(&["agent", "--unset", "--dir", &beta]);
+    assert!(text.contains("sin agente propio, usa Claude Code"), "{text}");
+    let (_, text) = said(&["agent", "agy"]);
+    assert!(text.contains("agente de siempre: Antigravity"), "{text}");
+    let (_, text) = said(&["agent"]);
+    assert!(text.contains("agente de siempre: Antigravity (agy)"), "{text}");
+    assert!(text.contains("ninguna carpeta tiene agente propio"), "{text}");
+    let (_, text) = said(&["agent", "--unset"]);
+    assert!(text.contains("agente de siempre: Claude Code (el de la configuración)"), "{text}");
+}
+
+#[test]
 fn the_new_session_box_switches_to_another_installed_agent() {
     let world = World::with_sessions();
     // Otro agente instalado: basta con que su programa esté en el PATH.

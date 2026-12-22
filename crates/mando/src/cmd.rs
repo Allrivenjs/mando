@@ -330,7 +330,7 @@ pub fn new(path: Option<PathBuf>, agent: Option<String>) -> Result<()> {
         .canonicalize()
         .map(mando_core::util::plain)
         .with_context(|| format!("no existe {}", path.display()))?;
-    let agent = agent.unwrap_or_else(|| app.cfg.default_agent.clone());
+    let agent = agent.unwrap_or_else(|| app.agent_for(&cwd));
     app.new_session(&cwd, &agent)?;
     println!("sesión nueva de {agent} en {}", tildify(&cwd));
     Ok(())
@@ -631,6 +631,75 @@ pub fn group(path: &Path, name: Option<&str>) -> Result<()> {
     match name {
         Some(n) => println!("{} → grupo {n}", tildify(&cwd)),
         None => println!("{}: asignación quitada", tildify(&cwd)),
+    }
+    Ok(())
+}
+
+/// El agente con que se abre lo nuevo: muestra los elegidos, o cambia el de
+/// siempre o el de una carpeta.
+pub fn agent(agent: Option<&str>, dir: Option<&Path>, unset: bool) -> Result<()> {
+    let app = App::load()?;
+    // La carpeta puede ya no existir; se acepta tal cual si no se puede resolver.
+    let dir = dir.map(|path| {
+        path.canonicalize()
+            .map(mando_core::util::plain)
+            .unwrap_or_else(|_| mando_core::util::expand_tilde(&path.to_string_lossy()))
+    });
+    let named =
+        |id: &str| app.adapter(id).map_or_else(|_| id.to_string(), |a| a.name().to_string());
+    if unset {
+        match &dir {
+            Some(dir) => {
+                app.store.set_agent_default(dir, None)?;
+                println!("{}: sin agente propio, usa {}", tildify(dir), named(&app.agent_for(dir)));
+            }
+            None => {
+                app.store.kv_set(crate::app::KV_DEFAULT_AGENT, "")?;
+                let back = &Config::load()?.default_agent;
+                println!("agente de siempre: {} (el de la configuración)", named(back));
+            }
+        }
+        return Ok(());
+    }
+    let Some(id) = agent else {
+        println!(
+            "agente de siempre: {} ({})",
+            named(&app.cfg.default_agent),
+            app.cfg.default_agent
+        );
+        let folders = app.store.agent_defaults()?;
+        if folders.is_empty() {
+            println!("ninguna carpeta tiene agente propio");
+        } else {
+            let rows = folders
+                .iter()
+                .map(|(folder, id)| vec![tildify(folder), format!("{} ({id})", named(id))])
+                .collect::<Vec<_>>();
+            println!();
+            print_table(&["carpeta", "agente"], &[false, false], &rows);
+        }
+        println!(
+            "\ncambiar: mando agent <agente> [--dir <carpeta>] · quitar: mando agent --unset [--dir <carpeta>]"
+        );
+        return Ok(());
+    };
+    let Ok(adapter) = app.adapter(id) else {
+        let known = app.adapters.iter().map(|a| a.id()).collect::<Vec<_>>().join(", ");
+        bail!("no conozco el agente `{id}`. Los que hay: {known}");
+    };
+    match &dir {
+        Some(dir) => {
+            app.store.set_agent_default(dir, Some(id))?;
+            println!(
+                "{} y lo que tiene dentro: lo nuevo se abre con {}",
+                tildify(dir),
+                adapter.name()
+            );
+        }
+        None => {
+            app.store.kv_set(crate::app::KV_DEFAULT_AGENT, id)?;
+            println!("agente de siempre: {}", adapter.name());
+        }
     }
     Ok(())
 }

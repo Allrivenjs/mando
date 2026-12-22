@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS usage_daily (
 
 const OWN_TABLES: &str = r#"
 CREATE TABLE IF NOT EXISTS project_group (cwd TEXT PRIMARY KEY, grp TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS project_agent (cwd TEXT PRIMARY KEY, agent TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS session_user (
   agent TEXT NOT NULL, id TEXT NOT NULL,
   pinned INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
@@ -392,6 +393,27 @@ impl Store {
                 params![text(cwd), g],
             )?,
             None => self.conn.execute("DELETE FROM project_group WHERE cwd = ?1", [text(cwd)])?,
+        };
+        Ok(())
+    }
+
+    /// El agente con que se abre lo nuevo en cada carpeta que tiene uno
+    /// asignado.
+    pub fn agent_defaults(&self) -> Result<Vec<(PathBuf, String)>> {
+        let mut stmt = self.conn.prepare("SELECT cwd, agent FROM project_agent ORDER BY cwd")?;
+        let rows =
+            stmt.query_map([], |r| Ok((PathBuf::from(r.get::<_, String>(0)?), r.get(1)?)))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Asigna un agente a una carpeta; `None` quita la asignación.
+    pub fn set_agent_default(&self, cwd: &Path, agent: Option<&str>) -> Result<()> {
+        match agent {
+            Some(a) => self.conn.execute(
+                "INSERT OR REPLACE INTO project_agent (cwd, agent) VALUES (?1, ?2)",
+                params![text(cwd), a],
+            )?,
+            None => self.conn.execute("DELETE FROM project_agent WHERE cwd = ?1", [text(cwd)])?,
         };
         Ok(())
     }
@@ -800,6 +822,12 @@ mod tests {
         );
         store.set_group_override(Path::new("/p/x"), None).unwrap();
         assert!(store.group_overrides().unwrap().is_empty());
+
+        store.set_agent_default(Path::new("/p/x"), Some("codex")).unwrap();
+        store.set_agent_default(Path::new("/p/x"), Some("agy")).unwrap();
+        assert_eq!(store.agent_defaults().unwrap(), [(PathBuf::from("/p/x"), "agy".to_string())]);
+        store.set_agent_default(Path::new("/p/x"), None).unwrap();
+        assert!(store.agent_defaults().unwrap().is_empty());
 
         let live = LiveRow {
             agent: "claude".into(),

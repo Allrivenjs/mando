@@ -347,7 +347,10 @@ enum Overlay {
     /// Dónde abrir una sesión nueva: lo escrito y las carpetas que se
     /// ofrecen para eso, con la elegida.
     NewSession {
+        /// Con qué agente, si la carpeta elegida no tiene uno propio.
         agent: String,
+        /// Se eligió el agente a mano (`ctrl+a`): ya no lo cambia la carpeta.
+        fixed: bool,
         /// La carpeta de siempre: la de la sesión desde la que se pidió.
         here: PathBuf,
         folders: Vec<pick::Folder>,
@@ -907,8 +910,24 @@ impl Window {
     fn ask_where(&mut self, (here, agent): (PathBuf, String)) {
         let folders = pick::folders(self.side.rows());
         let found = pick::entries(&folders, &here, "", &home());
-        self.overlay =
-            Some(Overlay::NewSession { agent, here, folders, input: String::new(), found, at: 0 });
+        self.overlay = Some(Overlay::NewSession {
+            agent,
+            fixed: false,
+            here,
+            folders,
+            input: String::new(),
+            found,
+            at: 0,
+        });
+    }
+
+    /// Con qué agente se abriría la sesión en esa carpeta: el que tenga
+    /// asignado, salvo que ya se haya elegido uno a mano.
+    fn agent_in(&self, agent: &str, fixed: bool, entry: Option<&pick::Entry>) -> String {
+        entry
+            .filter(|_| !fixed)
+            .and_then(|entry| self.side.app().folder_agent(&entry.path))
+            .unwrap_or_else(|| agent.to_string())
     }
 
     /// Lo pegado mientras se pregunta la carpeta va a lo escrito.
@@ -1185,13 +1204,22 @@ impl Window {
                     pane.link.kill();
                 }
             }
-            Overlay::NewSession { mut agent, here, folders, mut input, mut found, mut at } => {
+            Overlay::NewSession {
+                mut agent,
+                mut fixed,
+                here,
+                folders,
+                mut input,
+                mut found,
+                mut at,
+            } => {
                 let before = input.clone();
                 let held = key.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT);
                 match key.code {
                     KeyCode::Esc => return Ok(()),
                     KeyCode::Enter => {
                         if let Some(entry) = found.get(at) {
+                            let agent = self.agent_in(&agent, fixed, Some(entry));
                             if let Err(e) = self.side.app().new_session(&entry.path, &agent) {
                                 self.say(format!("{e:#}"));
                             }
@@ -1213,7 +1241,9 @@ impl Window {
                     KeyCode::Char('u') if held => input.clear(),
                     // Para otro agente: el siguiente de los instalados.
                     KeyCode::Char('a') if key.modifiers.contains(KeyModifiers::CONTROL) => {
-                        agent = self.side.app().next_agent(&agent);
+                        let shown = self.agent_in(&agent, fixed, found.get(at));
+                        agent = self.side.app().next_agent(&shown);
+                        fixed = true;
                     }
                     KeyCode::Char(c) if !held => input.push(c),
                     _ => {}
@@ -1222,7 +1252,8 @@ impl Window {
                     found = pick::entries(&folders, &here, &input, &home());
                     at = 0;
                 }
-                self.overlay = Some(Overlay::NewSession { agent, here, folders, input, found, at });
+                self.overlay =
+                    Some(Overlay::NewSession { agent, fixed, here, folders, input, found, at });
             }
         }
         Ok(())
@@ -1457,7 +1488,8 @@ impl Window {
                 self.draw_palette(frame, area, input, *at, muted, accent, selected);
             }
             Some(Overlay::Keys { page }) => self.draw_keys(frame, area, *page),
-            Some(Overlay::NewSession { agent, input, found, at, .. }) => {
+            Some(Overlay::NewSession { agent, fixed, input, found, at, .. }) => {
+                let agent = &self.agent_in(agent, *fixed, found.get(*at));
                 self.draw_where(frame, area, agent, input, found, *at, muted, accent, selected);
             }
             Some(Overlay::ConfirmClose) => {
