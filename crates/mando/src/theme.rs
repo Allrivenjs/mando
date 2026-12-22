@@ -31,25 +31,27 @@ const LEVEL_CRITICAL: f64 = 15.0;
 /// en este orden. Son tonos fijos y no los de la terminal porque los de
 /// esta ya significan otra cosa (estados, cupos). Cada juego está medido
 /// con su fondo: los vecinos se distinguen también con daltonismo. Sobre
-/// fondo claro cuatro no llegan a 3:1, por eso cada serie va siempre con su
+/// fondo claro cinco no llegan a 3:1, por eso cada serie va siempre con su
 /// nombre y su valor al lado.
-const SERIES_DARK: [Rgb; 5] = [
+const SERIES_DARK: [Rgb; 6] = [
     (0x33, 0x8C, 0xED),
     (0xE7, 0x66, 0x24),
     (0x00, 0xA8, 0x88),
     (0xD2, 0x8E, 0x05),
     (0xE2, 0x4D, 0x8B),
+    (0xB3, 0x94, 0xF5),
 ];
-const SERIES_LIGHT: [Rgb; 5] = [
+const SERIES_LIGHT: [Rgb; 6] = [
     (0x25, 0x7D, 0xE0),
     (0xF4, 0x72, 0x30),
     (0x00, 0xB8, 0x94),
     (0xF2, 0xA6, 0x00),
     (0xEE, 0x7F, 0xAC),
+    (0xB3, 0x94, 0xF5),
 ];
 /// Sin saber los colores de la terminal, los suyos con nombre.
-const SERIES_PLAIN: [Color; 5] =
-    [Color::Blue, Color::LightRed, Color::Cyan, Color::Yellow, Color::Magenta];
+const SERIES_PLAIN: [Color; 6] =
+    [Color::Blue, Color::LightRed, Color::Cyan, Color::Yellow, Color::Magenta, Color::LightGreen];
 /// Luminancia del fondo desde la que la terminal cuenta como clara.
 const LIGHT_FROM: f64 = 0.18;
 
@@ -91,7 +93,7 @@ pub struct Theme {
     muted: Style,
     faint: Style,
     selected: Style,
-    series: [Color; 5],
+    series: [Color; 6],
 }
 
 impl Theme {

@@ -21,7 +21,7 @@ use std::collections::{HashMap, HashSet};
 /// Orden fijo de los agentes: decide su color y su lugar en la pila, así
 /// que no cambia con el filtro ni con quién gasta más. Uno que no esté
 /// aquí va a «otros».
-pub const AGENTS: [&str; 5] = ["claude", "codex", "gemini", "opencode", "cursor"];
+pub const AGENTS: [&str; 6] = ["claude", "codex", "gemini", "opencode", "cursor", "agy"];
 /// Lugares de la pila: los agentes y «otros».
 pub const SLOTS: usize = AGENTS.len() + 1;
 const OTHERS: &str = "otros";
@@ -1014,7 +1014,11 @@ mod tests {
             dash.agents.iter().map(|p| (p.name.as_str(), p.value, p.slot)).collect();
         assert_eq!(
             agents,
-            [("claude", 900.0, Some(0)), ("codex", 100.0, Some(1)), ("otros", 50.0, Some(5))]
+            [
+                ("claude", 900.0, Some(0)),
+                ("codex", 100.0, Some(1)),
+                ("otros", 50.0, Some(AGENTS.len()))
+            ]
         );
         // El costo es lo que se reportó: codex no lo dice y la suma queda corta.
         assert_eq!(dash.cost, Some(9.0));

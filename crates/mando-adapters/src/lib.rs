@@ -4,6 +4,8 @@ use mando_core::adapter::AgentAdapter;
 
 pub mod common;
 
+#[cfg(feature = "agy")]
+pub mod agy;
 #[cfg(feature = "claude")]
 pub mod claude;
 #[cfg(feature = "codex")]
@@ -31,5 +33,7 @@ pub fn all() -> Vec<Box<dyn AgentAdapter>> {
     adapters.push(Box::new(opencode::OpencodeAdapter::new()));
     #[cfg(feature = "cursor")]
     adapters.push(Box::new(cursor::CursorAdapter::new()));
+    #[cfg(feature = "agy")]
+    adapters.push(Box::new(agy::AgyAdapter::new()));
     adapters
 }

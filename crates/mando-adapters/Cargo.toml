@@ -9,12 +9,13 @@ description = "Lo que mando sabe leer de cada agente"
 # Un adaptador por agente, cada uno detrás de su feature: quitar un agente es
 # quitar su feature; agregar uno es un archivo nuevo y una línea en lib.rs.
 [features]
-default = ["claude", "codex", "gemini", "opencode", "cursor"]
+default = ["claude", "codex", "gemini", "opencode", "cursor", "agy"]
 claude = []
 codex = []
 gemini = []
 opencode = []
 cursor = []
+agy = []
 
 [dependencies]
 mando-core.workspace = true

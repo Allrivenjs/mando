@@ -737,6 +737,22 @@ impl App {
     }
 
     /// Sesión nueva de un agente en una carpeta.
+    /// El agente que sigue a `current` entre los instalados, en el orden en
+    /// que se muestran; después del último vuelve al primero.
+    pub fn next_agent(&self, current: &str) -> String {
+        let installed: Vec<&str> = self
+            .adapters
+            .iter()
+            .filter(|adapter| which(adapter.binary()).is_some())
+            .map(|adapter| adapter.id())
+            .collect();
+        let next = match installed.iter().position(|id| *id == current) {
+            Some(at) => installed.get((at + 1) % installed.len()),
+            None => installed.first(),
+        };
+        next.copied().unwrap_or(current).to_string()
+    }
+
     pub fn new_session(&self, cwd: &Path, agent: &str) -> Result<()> {
         let adapter = self.adapter(agent)?;
         let cmd = adapter.new_command(cwd);

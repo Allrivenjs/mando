@@ -5,6 +5,16 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+### Agregado
+
+- Antigravity CLI (`agy`) como un agente más: sus conversaciones salen en la
+  lista, se reanudan con `agy --conversation <id>`, se abren nuevas con
+  `mando new -a agy` y su consumo en tokens entra en `mando usage` y en el
+  tablero, por modelo. agy no anota costo, así que ese dato sale como `—`.
+  `mando clean` no borra ahí.
+- En el cuadro de la sesión nueva, `ctrl+a` pasa al siguiente agente
+  instalado: ya no hace falta estar parado en una sesión de ese agente.
+
 ## 0.1.2 — 2026-12-11
 
 ### Agregado

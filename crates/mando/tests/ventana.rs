@@ -1028,3 +1028,37 @@ fn a_new_session_asks_where_and_offers_the_folders_already_used() {
     assert!(outer.wait_for(SOON, |s| !s.text().contains("¿en qué carpeta?")));
     assert_eq!(world.panes.list().unwrap().len(), 1);
 }
+
+#[test]
+fn the_new_session_box_switches_to_another_installed_agent() {
+    let world = World::with_sessions();
+    // Otro agente instalado: basta con que su programa esté en el PATH.
+    let agy = world.dir.path().join("bin").join("agy");
+    std::fs::write(&agy, AGENT).unwrap();
+    std::fs::set_permissions(&agy, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+    press(&mut outer, "n");
+    assert!(shows(&mut outer, "sesión nueva de Claude Code: ¿en qué carpeta?"));
+    assert!(shows(&mut outer, "ctrl+a agente"), "{}", outer.screen.text());
+
+    // ctrl+a pasa al siguiente instalado y da la vuelta. Cuántos hay antes
+    // de Antigravity depende de la máquina: se avanza hasta llegar.
+    let title =
+        |text: &str| text.lines().find(|l| l.contains("sesión nueva de")).map(str::to_string);
+    let mut reached = false;
+    for _ in 0..8 {
+        let before = title(&outer.screen.text());
+        press(&mut outer, "\x01");
+        assert!(outer.wait_for(SOON, |s| title(&s.text()) != before), "{}", outer.screen.text());
+        if outer.screen.text().contains("sesión nueva de Antigravity") {
+            reached = true;
+            break;
+        }
+    }
+    assert!(reached, "{}", outer.screen.text());
+    // Lo escrito sigue filtrando, y la sesión se abre con ese agente.
+    press(&mut outer, "\r");
+    assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "· Antigravity"), "{}", outer.screen.text());
+}

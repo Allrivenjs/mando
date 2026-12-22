@@ -1185,7 +1185,7 @@ impl Window {
                     pane.link.kill();
                 }
             }
-            Overlay::NewSession { agent, here, folders, mut input, mut found, mut at } => {
+            Overlay::NewSession { mut agent, here, folders, mut input, mut found, mut at } => {
                 let before = input.clone();
                 let held = key.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT);
                 match key.code {
@@ -1211,6 +1211,10 @@ impl Window {
                         input.pop();
                     }
                     KeyCode::Char('u') if held => input.clear(),
+                    // Para otro agente: el siguiente de los instalados.
+                    KeyCode::Char('a') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                        agent = self.side.app().next_agent(&agent);
+                    }
                     KeyCode::Char(c) if !held => input.push(c),
                     _ => {}
                 }
@@ -1597,7 +1601,7 @@ impl Window {
         let mut lines = vec![
             Line::from(vec![Span::styled(" › ", accent), Span::raw(format!("{input}▏"))]),
             Line::styled(
-                " escribe para filtrar, o una ruta · tab entra · ↵ abre · esc cierra",
+                " filtra o escribe una ruta · tab entra · ctrl+a agente · ↵ abre · esc cierra",
                 muted,
             ),
             Line::styled(spread(&heading, "sesiones · última "), muted),

@@ -7,14 +7,15 @@
 **Español** · [English](README.en.md)
 
 > **mando** is a terminal dashboard (TUI) and session manager for AI coding
-> agents: Claude Code, Codex CLI, opencode, Gemini CLI and Cursor Agent. List,
+> agents: Claude Code, Codex CLI, opencode, Gemini CLI, Antigravity CLI and
+> Cursor Agent. List,
 > search and resume every session, restore what was open before a reboot, run
 > several agents side by side in one window, and track token usage, cost and
 > rate limits. Linux and Windows, written in Rust.
 > **[Read this in English →](README.en.md)**
 
 Un tablero para tus terminales con agentes de IA (Claude Code, Codex,
-opencode, Gemini CLI y Cursor): qué sesiones tienes, en qué proyecto y grupo
+opencode, Gemini CLI, Antigravity CLI y Cursor): qué sesiones tienes, en qué proyecto y grupo
 de trabajo, cuáles están abiertas, cuánto han gastado, y un comando para
 reabrir lo que tenías abierto antes de apagar. Es un gestor de sesiones hecho
 para agentes: una interfaz de terminal (TUI) y una línea de comandos, en Rust,
@@ -328,7 +329,7 @@ propio agente anota, sin estimaciones:
 - `$12.30` costo completo;
 - `$12.30+` falta una parte (el agente lo anotó antes de la última actividad,
   o la suma incluye sesiones sin costo);
-- `—` el agente no lo reporta (Codex, Cursor).
+- `—` el agente no lo reporta (Codex, Antigravity, Cursor).
 
 ### El tablero
 
@@ -380,7 +381,7 @@ sin actividad.
 marcha, y `mando ls --json` trae `activity` con las llamadas y los
 subagentes.
 
-Lo saben decir Claude Code y Codex. Gemini, opencode y Cursor no dejan en
+Lo saben decir Claude Code y Codex. Gemini, opencode, Antigravity y Cursor no dejan en
 disco qué están usando, y sus sesiones salen sin ese dato. Un comando que el
 agente dejó corriendo de fondo ya tiene respuesta en la transcripción, así
 que no aparece.
@@ -476,7 +477,7 @@ Qué se lleva de cada sesión:
 | Claude Code | la conversación, sus subagentes y salidas de herramientas, y lo que guarda aparte bajo su id (copias de los archivos que editó, entorno, tareas) |
 | Codex | el archivo de la conversación. Su índice interno no se toca: al listar, Codex pasa por alto las que ya no tienen archivo |
 | Gemini CLI | los archivos de la conversación y de sus subagentes |
-| opencode, Cursor | nada: mando no borra ahí, se limpian desde el propio agente |
+| opencode, Antigravity, Cursor | nada: mando no borra ahí, se limpian desde el propio agente |
 
 `--unlisted` agrega lo que los agentes guardan y mando no muestra como
 sesión: corridas automáticas (`codex exec`), subagentes sueltos, archivos sin
@@ -651,7 +652,8 @@ escrito, ver dos sesiones a la vez, el panel completo, cerrar el panel y
 salir.
 
 **Sesión nueva** (`n` en la barra, o `ctrl+espacio` y `n`) pregunta en qué
-carpeta, con el agente de la sesión desde la que se pide:
+carpeta, con el agente de la sesión desde la que se pide (`ctrl+a` pasa al
+siguiente agente instalado):
 
 - Sin escribir nada, lo primero es la carpeta de esa sesión: `↵` abre ahí,
   como antes. Debajo, las carpetas donde ya hubo sesiones, como un árbol
@@ -708,6 +710,7 @@ agentes de verdad. La lista completa, con fechas y capturas, está en
 | Codex | `~/.codex/sessions/**/rollout-*.jsonl` | `codex resume <id>` | probado con datos reales |
 | opencode | `~/.local/share/opencode/opencode.db` | `opencode --session <id>` | probado con datos reales |
 | Gemini CLI | `~/.gemini/tmp/<proyecto>/chats/` | `gemini --resume <id>` | lectura probada; reanudar sin ejecutar |
+| Antigravity CLI (`agy`) | `~/.gemini/antigravity-cli/conversation_summaries.db` y `conversations/<id>.db` | `agy --conversation <id>` | lectura probada con datos reales de la 1.5.11; reanudar sin ejecutar |
 | Cursor | `<raíz>/chats/<hash>/<id>/meta.json` | `cursor-agent --resume <id>` | formato sin verificar con datos reales |
 
 Todo se abre en solo lectura. mando nunca ejecuta un agente para consultarlo:

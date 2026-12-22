@@ -7,8 +7,8 @@
 [Español](README.md) · **English**
 
 **mando** is a terminal dashboard (TUI) and command-line session manager for
-AI coding agents: **Claude Code**, **Codex CLI**, **opencode**, **Gemini CLI**
-and **Cursor Agent**. It shows every session you have, by project and work
+AI coding agents: **Claude Code**, **Codex CLI**, **opencode**, **Gemini CLI**,
+**Antigravity CLI** and **Cursor Agent**. It shows every session you have, by project and work
 group, which ones are open and what they have cost; it resumes any of them,
 runs several agents side by side in a single window, and reopens what was
 open before you shut down. Linux and Windows, written in Rust.
@@ -123,7 +123,7 @@ In the single window, `ctrl+space` followed by a key reaches every command
 (and shows the list of shortcuts); `alt+↑` / `alt+↓` switch sessions and
 `alt+1…9` jump to one. In the session list: `enter` goes to a session or
 resumes it, `n` starts a new one (it asks in which folder, offering the most
-used ones), `r` restores, `/` searches and `q` quits (open sessions keep
+used ones; `ctrl+a` there switches agent), `r` restores, `/` searches and `q` quits (open sessions keep
 running).
 
 ![The shortcut list](docs/vista/ventana-6-atajos.png)
@@ -136,6 +136,7 @@ running).
 | Codex | `~/.codex/sessions/**/rollout-*.jsonl` | `codex resume <id>` |
 | opencode | `~/.local/share/opencode/opencode.db` | `opencode --session <id>` |
 | Gemini CLI | `~/.gemini/tmp/<project>/chats/` | `gemini --resume <id>` |
+| Antigravity CLI (`agy`) | `~/.gemini/antigravity-cli/conversations/<id>.db` | `agy --conversation <id>` |
 | Cursor | `<root>/chats/<hash>/<id>/meta.json` | `cursor-agent --resume <id>` |
 
 Everything is opened read-only. How well each one has been verified is in the
@@ -149,8 +150,8 @@ it is older than 30 and 90 days. `mando clean --older-than 90d` lists what
 would be deleted, by folder, and asks before deleting; `--dry-run` only
 shows, `--yes` skips the question. It never touches a session that is open,
 pinned, waiting to be restored or used in the last 15 minutes, and the usage
-already counted stays in `mando usage`. Sessions of opencode and Cursor are
-not deleted by mando.
+already counted stays in `mando usage`. Sessions of opencode, Antigravity and
+Cursor are not deleted by mando.
 
 **How do I manage many Claude Code (or Codex, Gemini CLI…) sessions at once?**
 Run `mando ventana`: one window with the session list on the left and the
