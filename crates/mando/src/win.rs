@@ -855,6 +855,7 @@ impl Window {
                     tag: None,
                     placement: Default::default(),
                     keep_focus: false,
+                    env: Vec::new(),
                 };
                 if let Err(e) = self.side.app().host.open(&req) {
                     self.say(format!("{e:#}"));

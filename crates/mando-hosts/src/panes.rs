@@ -283,6 +283,9 @@ impl TerminalHost for PaneHost {
         if let Some(name) = config::instance() {
             cmd.env(config::ENV_INSTANCE, name);
         }
+        // Lo que se abre desde una tarea no es esa tarea.
+        cmd.env_remove(mando_core::task::ENV_TASK);
+        cmd.envs(req.env.iter().map(|(name, value)| (name, value)));
         cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
         detached(&mut cmd);
         let mut child = cmd.spawn().context("no se pudo lanzar el guardián del panel")?;
@@ -397,6 +400,7 @@ mod tests {
             tag: None,
             placement: Default::default(),
             keep_focus: false,
+            env: Vec::new(),
         };
         // El título vacío va primero: sin él, `start` tomaría como título
         // la ruta del programa si lleva comillas.
@@ -490,6 +494,7 @@ mod tests {
             tag: None,
             placement: Default::default(),
             keep_focus: true,
+            env: Vec::new(),
         };
         let error = host.open(&req).unwrap_err().to_string();
         assert!(error.contains("terminó sin abrirlo"), "{error}");

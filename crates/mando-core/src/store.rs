@@ -7,6 +7,7 @@
 use crate::host::WindowRef;
 use crate::model::{SessionMeta, Usage, UsageBucket};
 use crate::nudge::{Nudge, State, When};
+use crate::task::{Task, TaskMark, TaskState};
 use anyhow::{Context, Result};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use std::collections::HashMap;
@@ -66,6 +67,15 @@ CREATE TABLE IF NOT EXISTS nudges (
   host_pid INTEGER, host_window INTEGER,
   created_at INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'pending',
   done_at INTEGER, note TEXT);
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  parent TEXT, title TEXT NOT NULL, agent TEXT NOT NULL, model TEXT, role TEXT, flow TEXT,
+  brief TEXT NOT NULL, cwd TEXT NOT NULL, workdir TEXT,
+  apart INTEGER NOT NULL DEFAULT 0, branch TEXT, inside INTEGER,
+  state TEXT NOT NULL DEFAULT 'queued', host_pid INTEGER, host_window INTEGER, session TEXT,
+  created_at INTEGER NOT NULL, started_at INTEGER, done_at INTEGER, result TEXT, note TEXT);
+CREATE TABLE IF NOT EXISTS task_after (
+  task INTEGER NOT NULL, needs INTEGER NOT NULL, PRIMARY KEY (task, needs));
 "#;
 
 pub struct Store {
@@ -629,6 +639,217 @@ impl Store {
         Ok(())
     }
 
+    // ---- tareas ------------------------------------------------------------
+
+    /// Guarda varias tareas de una vez, o ninguna. En `after` e `inside`, un
+    /// número negativo es otra de la misma lista: -1 la primera, -2 la
+    /// segunda. Devuelve sus números en orden.
+    pub fn add_tasks(&self, tasks: &[Task]) -> Result<Vec<i64>> {
+        let tx = self.conn.unchecked_transaction()?;
+        let mut ids: Vec<i64> = Vec::with_capacity(tasks.len());
+        for task in tasks {
+            let real = |id: i64| match id < 0 {
+                true => ids.get((-id - 1) as usize).copied().unwrap_or(id),
+                false => id,
+            };
+            tx.execute(
+                "INSERT INTO tasks
+                   (parent, title, agent, model, role, flow, brief, cwd, apart, inside, created_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+                params![
+                    task.parent,
+                    task.title,
+                    task.agent,
+                    task.model,
+                    task.role,
+                    task.flow,
+                    task.brief,
+                    text(&task.cwd),
+                    task.apart,
+                    task.inside.map(real),
+                    task.created_at,
+                ],
+            )?;
+            let id = tx.last_insert_rowid();
+            for needs in &task.after {
+                tx.execute(
+                    "INSERT OR IGNORE INTO task_after (task, needs) VALUES (?1, ?2)",
+                    params![id, real(*needs)],
+                )?;
+            }
+            ids.push(id);
+        }
+        tx.commit()?;
+        Ok(ids)
+    }
+
+    /// Las tareas sin terminar y las que terminaron de `done_since` en
+    /// adelante, de la más vieja a la más nueva.
+    pub fn tasks(&self, done_since: i64) -> Result<Vec<Task>> {
+        let mut needs: HashMap<i64, Vec<i64>> = HashMap::new();
+        let mut stmt = self.conn.prepare("SELECT task, needs FROM task_after ORDER BY needs")?;
+        for pair in stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))? {
+            let (task, needed): (i64, i64) = pair?;
+            needs.entry(task).or_default().push(needed);
+        }
+        let mut stmt = self.conn.prepare(
+            "SELECT id, parent, title, agent, model, role, flow, brief, cwd, workdir, apart, branch,
+                    inside, state, host_pid, host_window, session, created_at, started_at, done_at,
+                    result, note
+             FROM tasks
+             WHERE state IN ('queued', 'running') OR done_at >= ?1
+             ORDER BY id",
+        )?;
+        let rows = stmt.query_map([done_since], |r| {
+            let id = r.get(0)?;
+            let host_pid: Option<u32> = r.get(14)?;
+            let host_window: Option<i64> = r.get(15)?;
+            Ok(Task {
+                id,
+                parent: r.get(1)?,
+                title: r.get(2)?,
+                agent: r.get(3)?,
+                model: r.get(4)?,
+                role: r.get(5)?,
+                flow: r.get(6)?,
+                brief: r.get(7)?,
+                cwd: PathBuf::from(r.get::<_, String>(8)?),
+                workdir: r.get::<_, Option<String>>(9)?.map(PathBuf::from),
+                apart: r.get(10)?,
+                branch: r.get(11)?,
+                inside: r.get(12)?,
+                after: needs.remove(&id).unwrap_or_default(),
+                state: TaskState::parse(&r.get::<_, String>(13)?),
+                window: host_pid
+                    .zip(host_window)
+                    .map(|(host_pid, w)| WindowRef { host_pid, window_id: w as u64 }),
+                session: r.get(16)?,
+                created_at: r.get(17)?,
+                started_at: r.get(18)?,
+                done_at: r.get(19)?,
+                result: r.get(20)?,
+                note: r.get(21)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Las tareas que tienen o tuvieron sesión, sin el encargo ni la entrega.
+    pub fn task_marks(&self) -> Result<Vec<TaskMark>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, title, state, parent, session, host_pid, host_window, agent,
+                    COALESCE(workdir, cwd)
+             FROM tasks
+             WHERE session IS NOT NULL OR host_pid IS NOT NULL ORDER BY id",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            let host_pid: Option<u32> = r.get(5)?;
+            let host_window: Option<i64> = r.get(6)?;
+            Ok(TaskMark {
+                id: r.get(0)?,
+                agent: r.get(7)?,
+                dir: PathBuf::from(r.get::<_, String>(8)?),
+                title: r.get(1)?,
+                state: TaskState::parse(&r.get::<_, String>(2)?),
+                parent: r.get(3)?,
+                session: r.get(4)?,
+                window: host_pid
+                    .zip(host_window)
+                    .map(|(host_pid, w)| WindowRef { host_pid, window_id: w as u64 }),
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Olvida las que terminaron antes de `done_before`, menos las que otra
+    /// sin terminar todavía necesita.
+    pub fn prune_tasks(&self, done_before: i64) -> Result<()> {
+        self.conn.execute(
+            "DELETE FROM tasks
+             WHERE state NOT IN ('queued', 'running') AND done_at < ?1
+               AND id NOT IN (SELECT a.needs FROM task_after a JOIN tasks t ON t.id = a.task
+                              WHERE t.state IN ('queued', 'running'))",
+            [done_before],
+        )?;
+        self.conn.execute("DELETE FROM task_after WHERE task NOT IN (SELECT id FROM tasks)", [])?;
+        Ok(())
+    }
+
+    /// Le da un puesto a una tarea que está en `from`, si queda alguno de los
+    /// `max`. Es un solo paso: aunque varios mandos lo intenten a la vez,
+    /// nunca trabajan más de `max` ni se abre dos veces la misma.
+    pub fn claim_task(&self, id: i64, from: TaskState, max: u32, now: i64) -> Result<bool> {
+        let taken = self.conn.execute(
+            "UPDATE tasks SET state = 'running', started_at = ?4, done_at = NULL, note = NULL
+             WHERE id = ?1 AND state = ?2
+               AND (SELECT COUNT(*) FROM tasks WHERE state = 'running') < ?3",
+            params![id, from.as_str(), max, now],
+        )?;
+        Ok(taken == 1)
+    }
+
+    /// Dónde quedó trabajando.
+    pub fn place_task(
+        &self,
+        id: i64,
+        window: Option<WindowRef>,
+        workdir: &Path,
+        branch: Option<&str>,
+    ) -> Result<()> {
+        self.conn.execute(
+            "UPDATE tasks SET host_pid = ?2, host_window = ?3, workdir = ?4, branch = ?5
+             WHERE id = ?1",
+            params![
+                id,
+                window.map(|w| w.host_pid),
+                window.map(|w| w.window_id as i64),
+                text(workdir),
+                branch
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn set_task_session(&self, id: i64, session: &str) -> Result<()> {
+        self.conn.execute("UPDATE tasks SET session = ?2 WHERE id = ?1", params![id, session])?;
+        Ok(())
+    }
+
+    pub fn set_task_brief(&self, id: i64, brief: &str) -> Result<()> {
+        self.conn.execute("UPDATE tasks SET brief = ?2 WHERE id = ?1", params![id, brief])?;
+        Ok(())
+    }
+
+    /// Pasa una tarea de `from` a un estado final. `false` si ya no estaba en
+    /// `from`: alguien se adelantó.
+    pub fn finish_task(
+        &self,
+        id: i64,
+        from: TaskState,
+        to: TaskState,
+        result: Option<&str>,
+        note: Option<&str>,
+        now: i64,
+    ) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE tasks SET state = ?3, result = COALESCE(?4, result), note = ?5, done_at = ?6
+             WHERE id = ?1 AND state = ?2",
+            params![id, from.as_str(), to.as_str(), result, note, now],
+        )?;
+        Ok(changed == 1)
+    }
+
+    /// Vuelve a poner en cola una que falló o se canceló.
+    pub fn requeue_task(&self, id: i64) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE tasks SET state = 'queued', host_pid = NULL, host_window = NULL,
+                    session = NULL, started_at = NULL, done_at = NULL, note = NULL
+             WHERE id = ?1 AND state IN ('failed', 'cancelled')",
+            [id],
+        )?;
+        Ok(changed == 1)
+    }
+
     // ---- clave/valor -------------------------------------------------------
 
     pub fn kv_get(&self, key: &str) -> Result<Option<String>> {
@@ -853,5 +1074,74 @@ mod tests {
         assert_eq!(store.kv_get("k").unwrap(), None);
         store.kv_set("k", "v").unwrap();
         assert_eq!(store.kv_get("k").unwrap().as_deref(), Some("v"));
+    }
+
+    fn task(title: &str, after: &[i64]) -> Task {
+        Task {
+            id: 0,
+            parent: Some("claude:jefe".into()),
+            title: title.into(),
+            agent: "claude".into(),
+            model: None,
+            role: Some("autor".into()),
+            flow: None,
+            brief: "haz algo".into(),
+            cwd: "/p/x".into(),
+            workdir: None,
+            apart: true,
+            branch: None,
+            inside: after.first().copied(),
+            after: after.to_vec(),
+            state: TaskState::Queued,
+            window: None,
+            session: None,
+            created_at: 5,
+            started_at: None,
+            done_at: None,
+            result: None,
+            note: None,
+        }
+    }
+
+    #[test]
+    fn tasks_take_a_place_once_and_only_while_there_is_one() {
+        use TaskState::*;
+        let store = Store::in_memory().unwrap();
+        // Los que todavía no tienen número se nombran por su puesto en la lista.
+        let ids = store.add_tasks(&[task("a", &[]), task("b", &[-1]), task("c", &[-2, -1])]);
+        let [a, b, c] = ids.unwrap()[..] else { panic!("tres") };
+        let all = store.tasks(0).unwrap();
+        assert_eq!(all[1].after, [a]);
+        assert_eq!((all[2].after.as_slice(), all[2].inside), (&[a, b][..], Some(b)));
+
+        assert!(store.claim_task(a, Queued, 1, 10).unwrap());
+        assert!(!store.claim_task(a, Queued, 9, 10).unwrap(), "ya la tiene otro");
+        assert!(!store.claim_task(b, Queued, 1, 10).unwrap(), "no queda puesto");
+        let window = WindowRef { host_pid: 7, window_id: 1 };
+        store.place_task(a, Some(window), Path::new("/p/copia"), Some("mando/1-a")).unwrap();
+
+        assert!(store.finish_task(a, Running, Done, Some("hecho"), None, 20).unwrap());
+        assert!(!store.finish_task(a, Running, Failed, None, Some("tarde"), 21).unwrap());
+        let done = store.tasks(0).unwrap().remove(0);
+        assert_eq!((done.state, done.result.as_deref()), (Done, Some("hecho")));
+        assert_eq!((done.window, done.place()), (Some(window), Path::new("/p/copia")));
+
+        assert!(store.claim_task(b, Queued, 1, 30).unwrap());
+        assert!(!store.requeue_task(b).unwrap(), "trabaja");
+        assert!(store.finish_task(b, Running, Failed, None, Some("se cerró"), 40).unwrap());
+        assert!(store.requeue_task(b).unwrap());
+        // Las que terminaron hace mucho no salen si no se piden.
+        let left: Vec<i64> = store.tasks(35).unwrap().iter().map(|t| t.id).collect();
+        assert_eq!(left, [b, c]);
+        // Se olvidan las viejas, salvo la que otra todavía espera.
+        store.prune_tasks(100).unwrap();
+        assert_eq!(store.tasks(0).unwrap().len(), 3);
+        for id in [b, c] {
+            assert!(store.finish_task(id, Queued, Cancelled, None, None, 200).unwrap());
+        }
+        assert_eq!(store.task_marks().unwrap().len(), 1, "solo una llegó a abrirse");
+        store.prune_tasks(100).unwrap();
+        let left: Vec<i64> = store.tasks(0).unwrap().iter().map(|t| t.id).collect();
+        assert_eq!(left, [b, c]);
     }
 }

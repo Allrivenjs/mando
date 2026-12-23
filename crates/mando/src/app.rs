@@ -3,7 +3,7 @@
 
 use anyhow::{Context, Result, anyhow, bail};
 use mando_core::activity::{Activity, SubAgent, ToolCall, ToolKind, main_call};
-use mando_core::adapter::{AgentAdapter, AgentCommand, STATUS_IDLE};
+use mando_core::adapter::{AgentAdapter, AgentCommand, STATUS_IDLE, STATUS_UNKNOWN};
 use mando_core::config::{Config, data_dir};
 use mando_core::groups::GroupResolver;
 use mando_core::host::{Gathered, HostWindow, OpenRequest, Placement, TerminalHost, WindowRef};
@@ -15,6 +15,7 @@ use mando_core::model::SessionMeta;
 use mando_core::proc;
 use mando_core::shell;
 use mando_core::store::{LiveRow, Store};
+use mando_core::task::{TaskMark, TaskState};
 use mando_core::util::{home, now_ms, which};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
@@ -232,9 +233,56 @@ pub struct Row {
     pub live: Option<LiveRow>,
     /// Estaba abierta en el último corte y sigue cerrada.
     pub pending: bool,
+    /// La tarea del equipo que hace, si mando la abrió para una.
+    pub task: Option<RowTask>,
+}
+
+/// Con esto empieza el id de una tarea abierta que aún no tiene sesión.
+pub const UNSTARTED: &str = "tarea-";
+
+/// Lo que las vistas dicen de la tarea de una sesión.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RowTask {
+    pub id: i64,
+    pub state: TaskState,
+    /// La sesión que la encargó, `agente:id`.
+    pub parent: Option<String>,
+}
+
+impl RowTask {
+    fn of(task: &TaskMark) -> RowTask {
+        RowTask { id: task.id, state: task.state, parent: task.parent.clone() }
+    }
 }
 
 impl Row {
+    /// Fila para una sesión abierta que todavía no está en el índice.
+    pub fn unindexed(live: &LiveRow, group: String, now: i64) -> Row {
+        Row {
+            meta: SessionMeta {
+                agent: live.agent.clone(),
+                id: live.id.clone(),
+                cwd: live.cwd.clone(),
+                title: crate::side::NEW_TITLE.into(),
+                started_at: now,
+                last_active: now,
+                ..Default::default()
+            },
+            group,
+            pinned: false,
+            hidden: false,
+            live: Some(live.clone()),
+            pending: false,
+            task: None,
+        }
+    }
+
+    /// Hace una tarea y el índice todavía no la leyó: una leída tiene al
+    /// menos el encargo.
+    pub fn task_unindexed(&self) -> bool {
+        self.task.is_some() && self.live.is_some() && self.meta.messages == 0
+    }
+
     /// Nombre corto del proyecto: la última carpeta de la ruta.
     pub fn project(&self) -> String {
         project_name(&self.meta.cwd)
@@ -502,6 +550,15 @@ impl App {
             live.iter().map(|l| ((l.agent.as_str(), l.id.as_str()), l)).collect();
         let pending: HashSet<(String, String)> =
             self.store.restore_set()?.into_iter().map(|r| (r.agent, r.id)).collect();
+        let tasks = self.store.task_marks()?;
+        // Por su sesión o, mientras no se sepa cuál es, por su panel.
+        let task_of = |tag: &str, live: Option<&LiveRow>| {
+            let window = live.and_then(|l| l.window);
+            tasks.iter().rev().find(|t| match &t.session {
+                Some(session) => session == tag,
+                None => !t.state.finished() && t.window.is_some() && t.window == window,
+            })
+        };
         let mut rows: Vec<Row> = self
             .store
             .sessions()?
@@ -512,9 +569,45 @@ impl App {
                     live_by_key.get(&(s.meta.agent.as_str(), s.meta.id.as_str())).copied().cloned();
                 let pending =
                     live.is_none() && pending.contains(&(s.meta.agent.clone(), s.meta.id.clone()));
-                Some(Row { meta: s.meta, group, pinned: s.pinned, hidden: s.hidden, live, pending })
+                let task = task_of(&s.meta.tag(), live.as_ref());
+                let mut meta = s.meta;
+                // Su primer mensaje es el encargo entero: dice más el título.
+                if let Some(task) = task {
+                    meta.title = task.title.clone();
+                }
+                let task = task.map(RowTask::of);
+                let (pinned, hidden) = (s.pinned, s.hidden);
+                Some(Row { meta, group, pinned, hidden, live, pending, task })
             })
             .collect();
+        // Una tarea recién abierta todavía no está en el índice, y puede
+        // estar esperando un permiso: se tiene que ver ya.
+        for task in tasks.iter().filter(|t| t.state == TaskState::Running && t.window.is_some()) {
+            // Sin sesión todavía: el agente pregunta algo antes de empezar,
+            // como si confías en la carpeta. Es cuando más falta hace verla.
+            let unstarted = || LiveRow {
+                agent: task.agent.clone(),
+                id: format!("{UNSTARTED}{}", task.id),
+                pid: task.window.map_or(0, |w| w.host_pid),
+                cwd: task.dir.clone(),
+                status: STATUS_UNKNOWN.into(),
+                window: task.window,
+                last_seen: now_ms(),
+            };
+            let l =
+                &live.iter().find(|l| l.window == task.window).cloned().unwrap_or_else(unstarted);
+            if l.id.starts_with(UNSTARTED) && !proc::alive(l.pid) {
+                continue;
+            }
+            let Some(group) = self.resolver.resolve(&l.cwd) else { continue };
+            if rows.iter().any(|r| r.meta.agent == l.agent && r.meta.id == l.id) {
+                continue;
+            }
+            let mut row = Row::unindexed(l, group, now_ms());
+            row.meta.title = task.title.clone();
+            row.task = Some(RowTask::of(task));
+            rows.push(row);
+        }
         rows.sort_by_key(|r| (!r.pinned, std::cmp::Reverse(r.meta.last_active)));
         Ok(rows)
     }
@@ -522,7 +615,7 @@ impl App {
     /// Comando final para la terminal. Con `launch_via_shell` el agente corre
     /// dentro de tu shell interactiva (mismo entorno que a mano) y al salir
     /// queda la shell abierta en la carpeta.
-    fn terminal_argv(&self, cmd: &AgentCommand) -> Vec<String> {
+    pub fn terminal_argv(&self, cmd: &AgentCommand) -> Vec<String> {
         if !self.cfg.terminal.launch_via_shell {
             // La terminal no tiene por qué compartir nuestro PATH: se le pasa
             // la ruta completa del ejecutable.
@@ -559,6 +652,7 @@ impl App {
             // Solo dentro de la ventana de mando: ahí abrir varias a la vez
             // no debe sacarte del panel.
             keep_focus: !focus && self.in_app(),
+            env: Vec::new(),
         };
         let window = self.host.open(&req).context("no se pudo abrir la ventana")?;
         if let Some(window) = window {
@@ -706,6 +800,7 @@ impl App {
             tag: None,
             placement: Placement::App,
             keep_focus: false,
+            env: Vec::new(),
         };
         if let Some(window) = self.host.open(&req).context("no se pudo abrir el panel")? {
             // kitty ya la dejó activa; falta traerla al frente del escritorio.
@@ -736,6 +831,7 @@ impl App {
             tag: None,
             placement: Placement::App,
             keep_focus: false,
+            env: Vec::new(),
         };
         if let Some(window) = self.host.open_outer(&req).context("no se pudo abrir la ventana")? {
             let _ = self.host.focus(window);
@@ -832,6 +928,7 @@ pub(crate) mod tests {
             hidden: false,
             live: None,
             pending: false,
+            task: None,
         }
     }
 

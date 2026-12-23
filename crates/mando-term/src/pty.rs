@@ -23,6 +23,30 @@ const OUTER_ENV: [&str; 10] = [
     "TMUX_PANE",
     "ZELLIJ",
 ];
+/// Lo que un agente le deja dicho de sí mismo a lo que lanza. A otro agente
+/// abierto desde ahí no le toca: creería ser parte de esa conversación, y
+/// alguna es una llave para hablarle. Las credenciales y la configuración que
+/// haya puesto la persona se quedan como están.
+const AGENT_ENV: [&str; 18] = [
+    "AI_AGENT",
+    "CLAUDECODE",
+    "CLAUDE_CODE_CHILD_NOTES_DIR",
+    "CLAUDE_CODE_CHILD_SESSION",
+    "CLAUDE_CODE_ENTRYPOINT",
+    "CLAUDE_CODE_EXECPATH",
+    "CLAUDE_CODE_MESSAGING_SOCKET",
+    "CLAUDE_CODE_MESSAGING_TOKEN",
+    "CLAUDE_CODE_SESSION_ATTENDED",
+    "CLAUDE_CODE_SESSION_ID",
+    "CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS",
+    "CLAUDE_EFFORT",
+    "CLAUDE_PID",
+    "CODEX_SANDBOX",
+    "CODEX_SANDBOX_NETWORK_DISABLED",
+    "CODEX_THREAD_ID",
+    "CURSOR_AGENT",
+    "GEMINI_CLI",
+];
 /// Cuánto se lee de una vez.
 const READ_CHUNK: usize = 16 * 1024;
 
@@ -79,7 +103,7 @@ impl Pty {
         for (name, value) in std::env::vars_os() {
             cmd.env(name, value);
         }
-        for name in OUTER_ENV {
+        for name in OUTER_ENV.into_iter().chain(AGENT_ENV) {
             cmd.env_remove(name);
         }
         cmd.env("TERM", TERM);

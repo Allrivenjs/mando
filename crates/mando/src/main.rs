@@ -9,6 +9,7 @@ mod nudge;
 mod pick;
 mod setup;
 mod side;
+mod team;
 mod theme;
 mod tui;
 mod update;
@@ -86,6 +87,72 @@ enum Cmd {
     /// Programa que mando escriba «continua» en una sesión abierta, a una
     /// hora o cuando el agente vuelva a tener cupo. Sin sesión, lista lo programado
     Continua(ContinuaArgs),
+    /// Encarga una tarea a otro agente, que la hace en su propia sesión. Lo
+    /// pueden usar los agentes mismos: `mando guia` les explica cómo
+    Lanzar(LaunchArgs),
+    /// Encarga los pasos de un flujo de trabajo, cada uno a su rol. Sin
+    /// nombre, muestra los que hay
+    Flujo {
+        name: Option<String>,
+        /// Qué hay que hacer; `-` lo lee de la entrada
+        request: Vec<String>,
+        #[arg(long, value_name = "CARPETA")]
+        dir: Option<PathBuf>,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Las tareas encargadas y cómo va cada una
+    #[command(args_conflicts_with_subcommands = true)]
+    Equipo {
+        #[command(subcommand)]
+        cmd: Option<TeamCmd>,
+        /// También las que terminaron hace más de un día
+        #[arg(long)]
+        todo: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Una tarea: su estado y lo que entregó
+    Tarea {
+        task: i64,
+        /// El encargo completo que recibió
+        #[arg(long)]
+        encargo: bool,
+        /// Lo que se ve ahora en su sesión
+        #[arg(long, conflicts_with = "encargo")]
+        pantalla: bool,
+        #[arg(long, conflicts_with_all = ["encargo", "pantalla"])]
+        json: bool,
+    },
+    /// Espera a que terminen las tareas y muestra lo que entregaron. Sin
+    /// números, las que encargó esta sesión
+    Esperar(WaitArgs),
+    /// Le pide algo más a quien hizo una tarea, en su misma sesión
+    Pedir {
+        task: i64,
+        /// Qué pedirle; `-` lo lee de la entrada
+        #[arg(required = true)]
+        text: Vec<String>,
+    },
+    /// Cancela tareas y cierra sus sesiones
+    Cancelar {
+        #[arg(required = true)]
+        tasks: Vec<i64>,
+    },
+    /// Vuelve a encargar una tarea que falló o se canceló
+    Reintentar { task: i64 },
+    /// Entrega una tarea. Lo ejecuta el agente que la hizo, al terminar
+    Listo(DoneArgs),
+    /// Cómo reparte trabajo un agente con mando, y lo definido en este proyecto
+    Guia {
+        /// La deja como skill en este proyecto, para que los agentes la
+        /// encuentren solos
+        #[arg(long)]
+        instalar: bool,
+        /// La skill va en tu carpeta personal: vale en todos los proyectos
+        #[arg(long, requires = "instalar")]
+        global: bool,
+    },
     /// En prueba: corre un programa dentro de mando, en un panel suyo
     /// (`mando term -- claude`). F12 sale
     Term {
@@ -202,6 +269,77 @@ struct LsArgs {
     json: bool,
 }
 
+#[derive(Subcommand)]
+enum TeamCmd {
+    /// Los roles, formatos y flujos que valen en esta carpeta
+    Definiciones,
+    /// Crea `.mando/equipo.toml` en este proyecto, con ejemplos
+    Iniciar,
+    /// Cierra las sesiones de las tareas que ya terminaron
+    Cerrar,
+}
+
+#[derive(Args)]
+struct LaunchArgs {
+    /// Qué hay que hacer; `-` lo lee de la entrada
+    #[arg(required = true)]
+    request: Vec<String>,
+    /// Agente (por defecto, el que prefiera el rol o el de la carpeta)
+    #[arg(short, long = "agente", alias = "agent", value_name = "AGENTE")]
+    agent: Option<String>,
+    /// Rol con que trabaja (`mando equipo definiciones`)
+    #[arg(short, long = "rol", value_name = "ROL")]
+    role: Option<String>,
+    #[arg(long = "modelo", value_name = "MODELO")]
+    model: Option<String>,
+    /// Carpeta donde trabaja (por defecto, la actual)
+    #[arg(long, value_name = "CARPETA")]
+    dir: Option<PathBuf>,
+    #[arg(long = "titulo", value_name = "TÍTULO")]
+    title: Option<String>,
+    /// Cómo entrega, en vez del formato del rol
+    #[arg(long = "formato", value_name = "FORMATO")]
+    format: Option<String>,
+    /// Skill que aplica, por nombre o por su archivo. Se puede repetir
+    #[arg(long = "skill", value_name = "SKILL")]
+    skills: Vec<String>,
+    /// Empieza cuando esa tarea esté lista, y recibe lo que entregó. Se puede
+    /// repetir
+    #[arg(long = "despues", value_name = "Nº")]
+    after: Vec<i64>,
+    /// Como --despues, y además trabaja en la carpeta de esa tarea
+    #[arg(long = "en", value_name = "Nº", conflicts_with = "apart")]
+    inside: Option<i64>,
+    /// Trabaja en una copia de git propia, con su rama
+    #[arg(long = "aparte")]
+    apart: bool,
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Args)]
+struct WaitArgs {
+    tasks: Vec<i64>,
+    /// Vuelve en cuanto termine una, no todas
+    #[arg(long = "alguna")]
+    any: bool,
+    /// Segundos que espera como mucho antes de decir cómo van
+    #[arg(long, default_value_t = 100, value_name = "SEGUNDOS")]
+    max: u64,
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Args)]
+struct DoneArgs {
+    /// El número de la tarea y lo que entregas; `-` lo lee de la entrada
+    #[arg(required = true)]
+    words: Vec<String>,
+    /// No se pudo terminar: el texto dice por qué
+    #[arg(long = "fallo")]
+    failed: bool,
+}
+
 #[derive(Args)]
 struct ContinuaArgs {
     /// Id, prefijo de id o `agente:prefijo` de una sesión abierta; `.` es la
@@ -278,6 +416,9 @@ fn quiet_on_closed_pipe(cmd: &Cmd) {
             | Cmd::Groups
             | Cmd::Continua(_)
             | Cmd::Doctor
+            | Cmd::Equipo { cmd: None | Some(TeamCmd::Definiciones), .. }
+            | Cmd::Tarea { .. }
+            | Cmd::Guia { instalar: false, .. }
             | Cmd::Peek { .. }
             | Cmd::Setup { dry_run: true, .. }
             | Cmd::Clean(CleanArgs { dry_run: true, .. })
@@ -350,6 +491,19 @@ fn main() -> ExitCode {
         Some(Cmd::Peek { session, all }) => cmd::peek(&session, all),
         Some(Cmd::Send { session, text, enter }) => cmd::send(&session, &text.join(" "), enter),
         Some(Cmd::Continua(args)) => cmd::continua(args),
+        Some(Cmd::Lanzar(args)) => team::launch(args),
+        Some(Cmd::Flujo { name, request, dir, json }) => {
+            team::flow(name.as_deref(), &request, dir.as_deref(), json)
+        }
+        Some(Cmd::Equipo { cmd, todo, json }) => team::team(cmd, todo, json),
+        Some(Cmd::Tarea { task, pantalla: true, .. }) => team::screen(task),
+        Some(Cmd::Tarea { task, encargo, json, .. }) => team::show(task, encargo, json),
+        Some(Cmd::Esperar(args)) => team::wait(args),
+        Some(Cmd::Pedir { task, text }) => team::ask(task, &text),
+        Some(Cmd::Cancelar { tasks }) => team::cancel(&tasks),
+        Some(Cmd::Reintentar { task }) => team::retry(task),
+        Some(Cmd::Listo(args)) => team::done(args),
+        Some(Cmd::Guia { instalar, global }) => team::guide(instalar, global),
         Some(Cmd::Term { command }) => embed::run(&command),
         Some(Cmd::Ventana) => win::run(),
         Some(Cmd::Hold(args)) => cmd::hold(args),

@@ -462,6 +462,12 @@ impl AgentAdapter for AgyAdapter {
         AgentCommand { cwd: cwd.to_path_buf(), argv: vec!["agy".into()] }
     }
 
+    /// `--prompt-interactive`: "Run an initial prompt interactively and
+    /// continue the session".
+    fn prompt_args(&self, prompt: &str) -> Vec<String> {
+        vec!["--prompt-interactive".into(), prompt.to_string()]
+    }
+
     /// `agy --conversation <id>`: "Resume a previous conversation by ID".
     fn resume_command(&self, session: &SessionMeta) -> AgentCommand {
         AgentCommand {

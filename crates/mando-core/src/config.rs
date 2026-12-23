@@ -25,6 +25,25 @@ pub struct Config {
     pub nudge: NudgeConfig,
     /// Versiones nuevas de mando.
     pub update: UpdateConfig,
+    /// Tareas que unos agentes les encargan a otros.
+    #[serde(rename = "equipo")]
+    pub team: TeamConfig,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct TeamConfig {
+    /// Cuántas tareas trabajan a la vez; las demás esperan en cola.
+    pub max: u32,
+    /// RAM que tiene que quedar disponible, en MB, para abrir otra mientras
+    /// ya hay alguna trabajando.
+    pub min_free_mb: u64,
+}
+
+impl Default for TeamConfig {
+    fn default() -> Self {
+        TeamConfig { max: 4, min_free_mb: 2048 }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -113,6 +132,7 @@ impl Default for Config {
             actions: Vec::new(),
             nudge: NudgeConfig::default(),
             update: UpdateConfig::default(),
+            team: TeamConfig::default(),
         }
     }
 }

@@ -44,6 +44,14 @@ check for a new mando release, which can be turned off.
 - **Extensible**: plugins (`mando-<name>` on `PATH`), custom key bindings and
   JSON output for your scripts.
 
+### Agents that delegate to agents
+
+`mando lanzar "…"` opens another agent in its own session with a brief,
+`mando esperar` returns what it delivers, and `mando flujo desarrollo "…"`
+chains plan, code, tests and review. Roles, delivery formats and flows live in
+`.mando/equipo.toml`. Run `mando guia --instalar` to give your agents a skill
+that teaches them how to use it.
+
 ## Platform support
 
 | | Linux | Windows |

@@ -46,6 +46,7 @@ fn request(dir: &Path, argv: Vec<String>, keep_focus: bool) -> OpenRequest {
         tag: Some("claude:abc".into()),
         placement: Default::default(),
         keep_focus,
+        env: Vec::new(),
     }
 }
 

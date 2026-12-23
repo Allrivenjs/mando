@@ -245,6 +245,7 @@ mod tests {
             hidden: false,
             live: Some(live(agent, id, window_id)),
             pending: false,
+            task: None,
         }
     }
 

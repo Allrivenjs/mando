@@ -309,6 +309,7 @@ fn launch_args(req: &OpenRequest, near_tab: Option<u64>, scope: &Scope) -> Vec<S
     if req.placement == Placement::App {
         args.push(format!("--var={VAR_APP}={APP_SESSION}"));
     }
+    args.extend(req.env.iter().map(|(name, value)| format!("--env={name}={value}")));
     args.push("--".into());
     args.extend(req.argv.iter().cloned());
     args
@@ -509,6 +510,7 @@ impl KittyHost {
         Command::new("kitty")
             .arg("--detach")
             .envs(self.scope.env.iter().map(|(key, value)| (key, value)))
+            .envs(req.env.iter().map(|(key, value)| (key, value)))
             .args(class)
             .arg("--directory")
             .arg(&req.cwd)
@@ -1008,6 +1010,7 @@ mod tests {
             tag: Some("claude:abc".into()),
             placement,
             keep_focus: false,
+            env: Vec::new(),
         }
     }
 

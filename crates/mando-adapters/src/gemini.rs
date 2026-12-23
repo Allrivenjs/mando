@@ -497,6 +497,12 @@ impl AgentAdapter for GeminiAdapter {
         AgentCommand { cwd: cwd.to_path_buf(), argv: vec!["gemini".into()] }
     }
 
+    /// `--prompt-interactive`: "Execute the provided prompt and continue in
+    /// interactive mode".
+    fn prompt_args(&self, prompt: &str) -> Vec<String> {
+        vec!["--prompt-interactive".into(), prompt.to_string()]
+    }
+
     /// `gemini --resume <uuid>` acepta el id completo de la sesión (además de
     /// `latest` o un índice), y solo la encuentra desde la carpeta del proyecto.
     fn resume_command(&self, session: &SessionMeta) -> AgentCommand {

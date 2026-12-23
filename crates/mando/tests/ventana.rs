@@ -1153,3 +1153,30 @@ fn the_new_session_box_switches_to_another_installed_agent() {
     assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
     assert!(shows(&mut outer, "· Antigravity"), "{}", outer.screen.text());
 }
+
+/// Antes de empezar, un agente puede preguntar si se confía en la carpeta, y
+/// entonces todavía no hay sesión: la tarea se tiene que ver igual.
+#[test]
+fn a_task_that_has_not_started_is_listed_and_can_be_entered() {
+    let mut world = World::new();
+    world.set("MANDO_TASK_GRACE_MS", "60000");
+    let config =
+        format!("roots = [{:?}]\nignore = []\n\n[terminal]\nhost = \"mando\"\n", world.dir.path());
+    std::fs::write(world.dir.path().join("config/config.toml"), config).unwrap();
+    let mut outer = world.window(130, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+    let home = world.dir.path().join("home").display().to_string();
+    // Delante hay otra, que es la que se sigue viendo.
+    assert!(world.mando(&["new", "--agent", "claude", &home]).status.success());
+    assert!(shows(&mut outer, "agente falso listo"), "{}", outer.screen.text());
+    press(&mut outer, "la de antes\r");
+    assert!(shows(&mut outer, "eco: la de antes"), "{}", outer.screen.text());
+    let out = world.mando(&["lanzar", "--dir", &home, "--titulo", "con dudas", "algo"]);
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert!(shows(&mut outer, "nº 1 · sin empezar"), "{}", outer.screen.text());
+    assert!(outer.screen.text().contains("eco: la de antes"), "{}", outer.screen.text());
+    // Se entra como a cualquier otra.
+    press(&mut outer, ALT_1);
+    let entered = outer.wait_for(SOON, |s| !s.text().contains("eco: la de antes"));
+    assert!(entered, "{}", outer.screen.text());
+}

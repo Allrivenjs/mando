@@ -329,6 +329,16 @@ impl AgentAdapter for OpencodeAdapter {
         AgentCommand { cwd: cwd.to_path_buf(), argv: vec!["opencode".into()] }
     }
 
+    /// El argumento suelto de opencode es la carpeta, no el mensaje.
+    fn prompt_args(&self, prompt: &str) -> Vec<String> {
+        vec!["--prompt".into(), prompt.to_string()]
+    }
+
+    /// Su `--help` no trae cómo elegir el modelo al abrir la interfaz.
+    fn model_args(&self, _model: &str) -> Vec<String> {
+        Vec::new()
+    }
+
     /// `opencode --session <id>`: "Session ID to continue". Es el id `ses_…`
     /// de `session_v2.id`.
     fn resume_command(&self, session: &SessionMeta) -> AgentCommand {

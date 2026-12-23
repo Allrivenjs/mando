@@ -8,7 +8,7 @@
 //! Es una vista: lee el estado que mantiene el vigilante y solo consulta el
 //! sistema ella misma si nadie lo hizo en los últimos segundos.
 
-use crate::app::{Activities, AgentMemory, App, Memory, Opened, Row, project_name};
+use crate::app::{Activities, AgentMemory, App, Memory, Opened, Row, UNSTARTED, project_name};
 use crate::cmd::{matches_query, status_label};
 use crate::nudge;
 use crate::theme::Theme;
@@ -18,15 +18,15 @@ use crate::tui::{
 };
 use anyhow::Result;
 use mando_core::activity::ToolKind;
-use mando_core::adapter::STATUS_WAITING;
+use mando_core::adapter::{STATUS_IDLE, STATUS_WAITING};
 use mando_core::host::{OpenRequest, Placement, TermColors, WindowRef};
 use mando_core::index::IndexStats;
 use mando_core::limits::Limits;
 use mando_core::mem::TreeMem;
-use mando_core::model::SessionMeta;
 use mando_core::nudge::Nudge;
 use mando_core::proc;
 use mando_core::store::LiveRow;
+use mando_core::task::TaskState;
 use mando_core::util::{fmt_mem, home, now_ms, rel_short, truncate};
 use ratatui::crossterm::event::{
     self, DisableFocusChange, DisableMouseCapture, EnableFocusChange, EnableMouseCapture, Event,
@@ -61,7 +61,7 @@ const REINDEX_EVERY: Duration = Duration::from_secs(30);
 /// Cada cuánto se mira si un agente que no dice qué sesión corre tiene una
 /// conversación nueva en disco. Mirar es barato: solo lista archivos.
 const UNSEEN_EVERY: Duration = Duration::from_secs(10);
-const NEW_TITLE: &str = "sesión nueva";
+pub(crate) const NEW_TITLE: &str = "sesión nueva";
 /// Cuánto debe llevar quieto el ancho de la barra para darlo por decidido:
 /// al arrastrar el borde llegan muchos cambios seguidos.
 const RESIZE_SETTLE: Duration = Duration::from_millis(700);
@@ -147,6 +147,26 @@ fn order_key(row: &Row) -> (u8, std::cmp::Reverse<i64>) {
     }
 }
 
+/// Pone cada sesión que hace una tarea justo debajo de la que la encargó, si
+/// están las dos en el grupo.
+fn nest(rows: &[Row], members: &[usize]) -> Vec<usize> {
+    let parent_of = |i: usize| {
+        let parent = rows[i].task.as_ref()?.parent.as_ref()?;
+        members.iter().copied().find(|&j| j != i && rows[j].meta.tag() == *parent)
+    };
+    let children = |of: usize| members.iter().copied().filter(move |&i| parent_of(i) == Some(of));
+    let mut out = Vec::with_capacity(members.len());
+    for &i in members.iter().filter(|&&i| parent_of(i).is_none()) {
+        out.push(i);
+        out.extend(children(i));
+    }
+    // Una tarea no encarga otras, pero si se reanudó a mano y lo hizo, que
+    // nadie desaparezca de la lista.
+    let left: Vec<usize> = members.iter().copied().filter(|i| !out.contains(i)).collect();
+    out.extend(left);
+    out
+}
+
 /// Qué sesiones entran en la barra y en qué orden. `rows` viene con la más
 /// reciente primero; `current` es la sesión de esta pestaña, que entra
 /// siempre. Los grupos van por nombre: la lista es la misma en todas las
@@ -189,7 +209,7 @@ fn build_items(
             .iter()
             .position(|&i| &rows[i].group != group)
             .map_or(picked.len(), |n| start + n);
-        let members = &picked[start..end];
+        let members = &nest(rows, &picked[start..end]);
         items.push(Item::Group {
             name: group.clone(),
             live: members.iter().filter(|&&i| rows[i].live.is_some()).count(),
@@ -199,26 +219,6 @@ fn build_items(
         start = end;
     }
     items
-}
-
-/// Fila para una sesión abierta que todavía no está en el índice.
-fn placeholder(live: &LiveRow, group: String, now: i64) -> Row {
-    Row {
-        meta: SessionMeta {
-            agent: live.agent.clone(),
-            id: live.id.clone(),
-            cwd: live.cwd.clone(),
-            title: NEW_TITLE.into(),
-            started_at: now,
-            last_active: now,
-            ..Default::default()
-        },
-        group,
-        pinned: false,
-        hidden: false,
-        live: Some(live.clone()),
-        pending: false,
-    }
 }
 
 /// Lo que la barra de la ventana única relee cada tanto. Lo lee otro hilo:
@@ -260,9 +260,10 @@ fn read_all(app: &App, partner: Option<WindowRef>, limits: &[Limits]) -> Result<
         && !rows.iter().any(|r| r.meta.agent == l.agent && r.meta.id == l.id)
         && let Some(group) = app.resolver.resolve(&l.cwd)
     {
-        rows.push(placeholder(l, group, now_ms()));
+        rows.push(Row::unindexed(l, group, now_ms()));
         unindexed = true;
     }
+    unindexed |= rows.iter().any(Row::task_unindexed);
     let activity = app.activity(&rows, ACTIVITY_SHARED_MS)?;
     let nudges = nudge::pending(app).unwrap_or_default();
     let guessed = app.guessed_agents();
@@ -700,9 +701,10 @@ impl Side {
             && !rows.iter().any(|r| r.meta.agent == l.agent && r.meta.id == l.id)
             && let Some(group) = self.app.resolver.resolve(&l.cwd)
         {
-            rows.push(placeholder(l, group, now_ms()));
+            rows.push(Row::unindexed(l, group, now_ms()));
             self.unindexed = true;
         }
+        self.unindexed |= rows.iter().any(Row::task_unindexed);
         self.activity = self.app.activity(&rows, ACTIVITY_SHARED_MS)?;
         // Si no se pueden leer, la lista se dibuja igual, sin esa marca.
         self.nudges = nudge::pending(&self.app).unwrap_or_default();
@@ -887,6 +889,7 @@ impl Side {
             tag: None,
             placement: Placement::Tab,
             keep_focus: false,
+            env: Vec::new(),
         };
         if let Err(e) = self.app.host.open(&req) {
             self.fail(format!("{e:#}"));
@@ -1519,6 +1522,21 @@ impl Look<'_> {
             }
             None => state,
         };
+        // De una tarea del equipo, su número y cómo va, con las palabras de
+        // `mando equipo`.
+        let state = match (&row.task, &row.live) {
+            (Some(task), Some(live)) if task.state == TaskState::Running => {
+                let state = match live.status.as_str() {
+                    _ if row.meta.id.starts_with(UNSTARTED) => "sin empezar".to_string(),
+                    STATUS_IDLE => "quieta".to_string(),
+                    STATUS_WAITING => state.replacen(status_label(STATUS_WAITING), "te espera", 1),
+                    _ => state,
+                };
+                format!("nº {} · {state}", task.id)
+            }
+            (Some(task), _) => format!("nº {} {} · {state}", task.id, task.state.label()),
+            (None, _) => state,
+        };
         let state_width = state.chars().count();
         // A la derecha la memoria, si deja sitio para algo del lugar.
         let mem = mem
@@ -1594,6 +1612,7 @@ pub fn run(window: Option<u64>) -> Result<()> {
 mod tests {
     use super::*;
     use mando_core::activity::{Activity, SubAgent, ToolCall};
+    use mando_core::model::SessionMeta;
     use std::path::PathBuf;
 
     fn row(id: &str, group: &str, last_active: i64) -> Row {
@@ -1612,6 +1631,7 @@ mod tests {
             hidden: false,
             live: None,
             pending: false,
+            task: None,
         }
     }
 
@@ -1666,6 +1686,38 @@ mod tests {
         // La sesión de la pestaña entra aunque no esté "en uso".
         let items = build_items(&rows, Some(2), View::InUse, &[], now);
         assert_eq!(shape(&rows, &items)[..4], ["andes(1,1)", "a1", "a2", "a3"]);
+    }
+
+    #[test]
+    fn a_task_goes_under_the_session_that_asked_for_it() {
+        let by = |id: i64, parent: &str| {
+            let parent = Some(parent.to_string());
+            Some(crate::app::RowTask { id, state: TaskState::Running, parent })
+        };
+        let mut rows: Vec<Row> = [("jefe", 50), ("otra", 40), ("hija", 90), ("suelta", 80)]
+            .iter()
+            .enumerate()
+            .map(|(at, (id, started))| {
+                let mut r = open(row(id, "g", 1), at as u64);
+                r.meta.started_at = *started;
+                r
+            })
+            .collect();
+        rows[2].task = by(12, &rows[0].meta.tag());
+        // Quien la encargó no está a la vista: queda en su sitio.
+        rows[3].task = by(13, "claude:cerrada");
+        let items = build_items(&rows, None, View::InUse, &[], 100);
+        let order: Vec<&str> = items
+            .iter()
+            .filter_map(|item| match item {
+                Item::Session(i) => Some(rows[*i].meta.id.as_str()),
+                Item::Group { .. } => None,
+            })
+            .collect();
+        assert_eq!(order, ["suelta", "jefe", "hija", "otra"]);
+        let theme = Theme::new(None);
+        let lines = look(&theme, 60, 100).session(&rows[2], false, None, None);
+        assert!(text(&lines[1]).contains("nº 12 · quieta"), "{}", text(&lines[1]));
     }
 
     #[test]

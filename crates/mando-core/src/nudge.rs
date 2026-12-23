@@ -137,6 +137,12 @@ fn exhausted(window: &LimitWindow, now: i64) -> bool {
     !window.renewed(now) && window.left_percent(now) <= EXHAUSTED_LEFT
 }
 
+/// Si a ese agente ya no le queda cupo. Uno de un solo modelo no cuenta: los
+/// demás siguen disponibles.
+pub fn out_of_quota(limits: Option<&Limits>, now: i64) -> bool {
+    limits.is_some_and(|l| l.windows.iter().any(|w| w.scope.is_none() && exhausted(w, now)))
+}
+
 fn window_label(minutes: u32) -> String {
     LimitWindow::new(minutes, 0.0, None).label()
 }

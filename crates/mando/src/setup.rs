@@ -68,6 +68,12 @@ default_agent = "claude"
 # check = true
 # auto = false
 
+# Tareas que unos agentes les encargan a otros (`mando guia`): cuántas trabajan
+# a la vez, y la RAM en MB que tiene que quedar libre para abrir otra.
+# [equipo]
+# max = 4
+# min_free_mb = 2048
+
 [terminal]
 # Dónde se abre lo nuevo:
 #   "kitty"  cada sesión en una ventana o pestaña de kitty

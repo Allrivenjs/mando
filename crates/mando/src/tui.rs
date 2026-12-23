@@ -2028,7 +2028,15 @@ mod tests {
             window: None,
             last_seen: 0,
         });
-        Row { meta, group: "g".into(), pinned: false, hidden: false, live, pending: false }
+        Row {
+            meta,
+            group: "g".into(),
+            pinned: false,
+            hidden: false,
+            live,
+            pending: false,
+            task: None,
+        }
     }
 
     fn shell(command: &str, since: i64) -> ToolCall {

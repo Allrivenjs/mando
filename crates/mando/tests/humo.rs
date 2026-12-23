@@ -108,6 +108,8 @@ impl World {
         let child = Command::new(MANDO)
             .args(args)
             .envs(self.env.iter().map(|(name, value)| (name.as_str(), value.as_str())))
+            // Por si la prueba la corre un agente que hace una tarea.
+            .env_remove("MANDO_TASK")
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -256,4 +258,34 @@ fn a_session_lives_inside_the_window_with_the_shell_of_this_system() {
 #[test]
 fn a_session_lives_inside_the_window_with_cmd() {
     a_session_lives_inside_the_window("cmd");
+}
+
+#[test]
+fn a_task_is_opened_delivered_and_received() {
+    let mut world = World::new("");
+    let made = world.mando(&["lanzar", "-a", "claude", "mira \"esto\" y 'aquello'"]);
+    assert!(made.status.success() && said(&made).contains("tarea 1"), "{}", said(&made));
+    // Está abierta en su panel, sin que nadie tuviera que mostrarla.
+    let panes = world.panes.list().unwrap();
+    assert_eq!(panes.iter().filter(|w| w.tag.as_deref() == Some("tarea:1")).count(), 1);
+    let brief = world.mando(&["tarea", "1", "--encargo"]);
+    assert!(said(&brief).contains("mira \"esto\" y 'aquello'"), "{}", said(&brief));
+    // El agente no dice qué sesión corre: que siga ahí basta para no darla
+    // por perdida.
+    let start = Instant::now();
+    let ready = |w: &World| {
+        let screen = w.mando(&["tarea", "1", "--pantalla"]);
+        said(&screen).contains("agente falso listo")
+    };
+    while !ready(&world) {
+        assert!(start.elapsed() < SOON, "{}", said(&world.mando(&["tarea", "1", "--pantalla"])));
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    world.env.push(("MANDO_TASK_GRACE_MS".to_string(), "1".to_string()));
+    let state = said(&world.mando(&["tarea", "1"]));
+    assert!(state.contains("trabajando"), "{state}");
+    let done = world.mando(&["listo", "1", "todo bien"]);
+    assert!(done.status.success(), "{}", said(&done));
+    let got = world.mando(&["esperar", "1"]);
+    assert!(said(&got).contains("todo bien"), "{}", said(&got));
 }

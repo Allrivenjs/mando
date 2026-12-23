@@ -601,6 +601,90 @@ Lo que conviene saber:
   servicio lo renueva más tarde de lo que dijo, el agente contestará otra vez
   que no tiene cupo y habrá que programarlo de nuevo.
 
+## El equipo: agentes que encargan a otros agentes
+
+Un agente puede repartir trabajo: le encarga una tarea a otro, que la hace en
+su propia sesión, y recibe lo que entrega. Esas sesiones son como las demás:
+salen en la barra, debajo de la que las encargó, y puedes entrar en
+cualquiera. También puedes encargar tú.
+
+```sh
+mando lanzar "explica cómo se calcula el envío"
+mando lanzar -r revisor -a codex "revisa el último commit"
+mando lanzar -r autor --aparte "agrega el filtro por fecha"   # en su propia copia de git
+mando flujo desarrollo "agrega el filtro por fecha"           # plan → código → pruebas → revisión
+mando esperar                    # hasta que entreguen, y muestra qué
+mando equipo                     # cómo va cada una y cuánto lleva gastado
+mando tarea 12                   # lo que entregó (--encargo: lo que recibió; --pantalla: lo que se ve)
+mando pedir 12 "corrige lo que dijo la revisión"
+mando cancelar 12
+mando reintentar 12
+mando equipo cerrar              # cierra las sesiones de las que terminaron
+```
+
+Para que tus agentes sepan hacerlo, `mando guia --instalar` les deja una skill
+en el proyecto (`.claude/skills` y `.agents/skills`); con `--global`, en tu
+carpeta personal. Sin instalar nada basta con pedirles que lean `mando guia`.
+
+Límites:
+
+- Las tareas terminadas se olvidan a los 30 días; sus sesiones, no.
+- Trabajan cuatro a la vez; el resto espera en cola, también si falta memoria.
+  La cola avanza cuando alguien encarga, espera o entrega: mando no abre
+  agentes por su cuenta, tampoco tras un reinicio.
+- Quien hace una tarea no puede encargar otras.
+- La primera vez en una carpeta, el agente pregunta si confías en ella antes de
+  empezar. La tarea sale como «sin empezar» en la barra: entra y respóndele.
+- mando no se salta los permisos de ningún agente. Si una tarea pide uno, sale
+  como «te espera» y lo respondes tú. Eso incluye el `mando listo` con que
+  entrega: en Claude Code puedes permitirlo con `Bash(mando listo:*)`. No
+  permitas `mando` entero: ahí cabe `mando clean`.
+- Las copias aparte quedan en `.mando/aparte/<nº>`, en su rama. mando no las
+  fusiona ni las borra (`git worktree remove <carpeta>`).
+- Solo Claude Code dice si está ocupado, quieto o esperando. De los demás se
+  sabe si siguen abiertos y si entregaron.
+
+```toml
+[equipo]
+max = 4              # cuántas trabajan a la vez
+min_free_mb = 2048   # RAM que tiene que quedar libre para abrir otra
+```
+
+### Roles, formatos y flujos
+
+`mando equipo definiciones` muestra los que valen en la carpeta y
+`mando equipo iniciar` crea `.mando/equipo.toml` para escribir los del
+proyecto. Los que quieras en todos van en `~/.config/mando/equipo.toml`. Con el
+nombre de uno de fábrica, el tuyo lo reemplaza.
+
+```toml
+[rol.backend]
+about = "Escribe el código del servidor"
+agents = ["codex", "claude"]            # en orden: el primero instalado y con cupo
+model = "…"                             # vale para el primero de la lista
+skills = ["api-smoke-testing", "docs/estilo.md"]   # por nombre, o un archivo del proyecto
+format = "corto"
+apart = true                            # en su propia copia de git
+text = """
+Cómo trabaja, qué cuida y qué no hace."""
+
+[formato.corto]
+text = "Qué hiciste, cómo lo comprobaste y qué falta. Un renglón cada uno."
+
+[flujo.arreglo]
+about = "Arregla y revisa"
+step = [
+  { id = "codigo", role = "backend" },
+  { id = "revision", role = "revisor", after = ["codigo"], in = "codigo", task = "Revisa el arreglo de: {encargo}" },
+]
+```
+
+`after` es lo que tiene que estar listo antes (cada paso recibe lo que
+entregaron) e `in` lo pone a trabajar en la carpeta de otro paso. En estos
+archivos solo hay texto y nombres: nada se ejecuta ni se le pasa como opción a
+un agente, salvo el modelo. Pero el texto sí le llega como instrucción: en un
+proyecto ajeno, léelo antes de usarlo, como harías con su `CLAUDE.md`.
+
 ## La ventana única
 
 Con kitty como anfitrión, la barra de mando y el chat son dos ventanas de

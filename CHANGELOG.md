@@ -5,6 +5,29 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+### Agregado
+
+- El equipo: un agente les encarga tareas a otros y las administra desde su
+  terminal. `mando lanzar` abre una sesión con el encargo, `mando esperar`
+  recibe lo que entrega, `mando pedir` le pide algo más en la misma sesión, y
+  están `mando equipo`, `tarea`, `cancelar` y `reintentar`. Quien la hace
+  entrega con `mando listo`. Trabajan cuatro a la vez (`[equipo] max`), el
+  resto espera en cola, y quien hace una tarea no puede encargar otras.
+- `--aparte` le da a una tarea su propia copia de git, con su rama, en
+  `.mando/aparte`. mando no la fusiona ni la borra.
+- Roles, formatos de entrega y flujos en `.mando/equipo.toml` (el proyecto) o
+  en `equipo.toml` junto a la configuración (todos). `mando flujo desarrollo
+  "…"` encadena plan, código, pruebas y revisión.
+- `mando guia` les explica a los agentes cómo repartir trabajo, y con
+  `--instalar` lo deja como skill del proyecto.
+- En la barra, la sesión de una tarea va debajo de la que la encargó, con su
+  número y cómo va.
+
+### Corregido
+
+- Un agente abierto desde la terminal de otro, dentro de la ventana de mando,
+  ya no hereda las variables de esa conversación.
+
 ## 0.1.3 — 2026-12-22
 
 ### Agregado

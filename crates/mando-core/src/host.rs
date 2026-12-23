@@ -43,6 +43,8 @@ pub struct OpenRequest {
     pub placement: Placement,
     /// Abrirla sin quitarle el foco a lo que lo tiene ahora.
     pub keep_focus: bool,
+    /// Variables que se agregan al entorno de lo que corre dentro.
+    pub env: Vec<(String, String)>,
 }
 
 #[derive(Debug, Clone)]

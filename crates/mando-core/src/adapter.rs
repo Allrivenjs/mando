@@ -114,6 +114,17 @@ pub trait AgentAdapter: Send + Sync {
     fn new_command(&self, cwd: &Path) -> AgentCommand;
     fn resume_command(&self, session: &SessionMeta) -> AgentCommand;
 
+    /// Los argumentos con que se abre conversando, con ese primer mensaje ya
+    /// enviado. Casi todos lo toman como argumento suelto.
+    fn prompt_args(&self, prompt: &str) -> Vec<String> {
+        vec![prompt.to_string()]
+    }
+
+    /// Los argumentos que eligen el modelo. Vacío si no se puede al abrir.
+    fn model_args(&self, model: &str) -> Vec<String> {
+        vec!["--model".into(), model.to_string()]
+    }
+
     /// Lo que una fuente ocupa en disco y es solo suyo: borrarlo la quita
     /// sin tocar nada más. La primera ruta es la conversación misma. `None`
     /// si el agente guarda sus sesiones juntas (una base de datos) o no se
