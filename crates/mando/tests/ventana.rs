@@ -969,7 +969,7 @@ fn every_shortcut_is_reachable_without_function_keys() {
     assert!(shows(&mut outer, "y después una tecla"), "{}", outer.screen.text());
     press(&mut outer, "b");
     assert!(shows(&mut outer, "teclado en la barra"), "{}", outer.screen.text());
-    press(&mut outer, "x");
+    press(&mut outer, "z");
     assert!(shows(&mut outer, "esc: al chat"), "{}", outer.screen.text());
     press(&mut outer, "\x03");
     // `q` pregunta antes de salir, y cualquier otra tecla lo deja.
@@ -1186,4 +1186,85 @@ fn a_task_that_has_not_started_is_listed_and_can_be_entered() {
     press(&mut outer, ALT_1);
     let entered = outer.wait_for(SOON, |s| !s.text().contains("eco: la de antes"));
     assert!(entered, "{}", outer.screen.text());
+}
+
+#[test]
+fn a_session_is_closed_with_one_key_and_asks_only_if_it_may_be_busy() {
+    let world = World::with_sessions();
+    let config = world.dir.path().join("config").join("config.toml");
+    let mut text = std::fs::read_to_string(&config).unwrap();
+    text.push_str("\n[terminal]\nhost = \"mando\"\n");
+    std::fs::write(&config, text).unwrap();
+    let home = world.dir.path().join("home");
+    let notes = home.join(".claude/sessions");
+    let pids = || -> Vec<String> {
+        let files = std::fs::read_dir(&notes).into_iter().flatten().flatten();
+        let names = files.map(|f| f.file_name().to_string_lossy().replace(".json", ""));
+        names.filter(|pid| std::path::Path::new("/proc").join(pid).exists()).collect()
+    };
+    let open = |outer: &mut Terminal| {
+        assert!(
+            world.mando(&["new", "--agent", "claude", home.to_str().unwrap()]).status.success()
+        );
+        assert!(shows(outer, "agente falso listo"), "{}", outer.screen.text());
+        assert!(shows(outer, "home · esperándote"), "{}", outer.screen.text());
+        assert_eq!(pids().len(), 1);
+    };
+    let gone = || {
+        let end = std::time::Instant::now() + SOON;
+        while std::time::Instant::now() < end {
+            if pids().is_empty() && world.panes.list().unwrap().is_empty() {
+                return true;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        false
+    };
+    let busy = || {
+        let note = notes.join(format!("{}.json", pids()[0]));
+        let text = std::fs::read_to_string(&note).unwrap();
+        std::fs::write(&note, text.replace("idle", "busy")).unwrap();
+    };
+    let mut outer = world.window(120, 30);
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"));
+
+    // Quieta: se va de una vez, con su agente y su terminal.
+    open(&mut outer);
+    press(&mut outer, "\x1bx");
+    assert!(gone(), "{}", outer.screen.text());
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"), "{}", outer.screen.text());
+
+    // Se cerró a propósito: no queda como algo que restaurar.
+    std::thread::sleep(Duration::from_secs(3));
+    assert!(world.mando(&["ls"]).status.success());
+    let store = mando_core::store::Store::open(&world.dir.path().join("data/mando.db")).unwrap();
+    assert!(store.restore_set().unwrap().is_empty());
+
+    // Trabajando: pregunta, y otra tecla la deja como estaba.
+    open(&mut outer);
+    busy();
+    press(&mut outer, "\x1bx");
+    assert!(shows(&mut outer, "¿Cerrar «"), "{}", outer.screen.text());
+    press(&mut outer, "n");
+    assert!(outer.wait_for(SOON, |s| !s.text().contains("¿Cerrar «")));
+    assert_eq!(pids().len(), 1);
+    // Desde la barra, la que está bajo el cursor.
+    press(&mut outer, F2);
+    assert!(shows(&mut outer, "teclado en la barra"), "{}", outer.screen.text());
+    press(&mut outer, "x");
+    assert!(shows(&mut outer, "¿Cerrar «"), "{}", outer.screen.text());
+    press(&mut outer, "s");
+    assert!(gone(), "{}", outer.screen.text());
+
+    // Desde una terminal: sin nadie a quien preguntar, no corta nada.
+    assert!(shows(&mut outer, "Nada abierto en esta ventana"), "{}", outer.screen.text());
+    open(&mut outer);
+    busy();
+    let id = format!("00000000-0000-4000-8000-{:0>12}", pids()[0]);
+    let refused = world.mando(&["close", &id]);
+    assert!(!refused.status.success() && pids().len() == 1);
+    let done = world.mando(&["cerrar", &id, "--yes"]);
+    assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+    assert!(gone());
+    assert!(store.restore_set().unwrap().is_empty());
 }

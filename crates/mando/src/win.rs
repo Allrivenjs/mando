@@ -143,6 +143,9 @@ impl Chord {
     }
 }
 
+/// Cerrar la sesión sin pasar por la lista de atajos.
+const CLOSE: Chord = Chord { code: KeyCode::Char('x'), mods: KeyModifiers::ALT };
+
 /// Cambiar de sesión sin pasar por la barra: alt con una flecha (la de al
 /// lado, en el orden de la barra) o con su número.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -309,7 +312,7 @@ const ACTIONS: [Command; 14] = [
     (Action::New, "Sesión nueva: elegir la carpeta", "", 'n'),
     (Action::Shell, "Terminal en esta carpeta", "", 't'),
     (Action::Nudge, "Programar «continua» en esta sesión", "", 'c'),
-    (Action::Close, "Cerrar este panel", "", 'x'),
+    (Action::Close, "Cerrar esta sesión (se puede reanudar)", "alt+x", 'x'),
     (Action::Split, "Ver dos sesiones a la vez (o volver a una)", "", 'd'),
     (Action::Search, "Buscar en lo escrito", "", '/'),
     (Action::CopyAll, "Copiar todo lo escrito", "", 'y'),
@@ -343,7 +346,11 @@ enum Overlay {
     Keys {
         page: usize,
     },
-    ConfirmClose,
+    /// Antes de cerrar una que no está quieta: cuál, y cómo se llama.
+    ConfirmClose {
+        window: WindowRef,
+        title: String,
+    },
     /// Dónde abrir una sesión nueva: lo escrito y las carpetas que se
     /// ofrecen para eso, con la elegida.
     NewSession {
@@ -429,6 +436,8 @@ struct Window {
     overlay: Option<Overlay>,
     /// Al terminar lo que se está escribiendo en la barra, volver al chat.
     back_to_chat: bool,
+    /// Las que se mandaron cerrar y aún no terminan, con su sesión.
+    closing: Vec<(WindowRef, String, String)>,
     colors: Colors,
     /// La ventana de la terminal de fuera donde corre esta.
     outer: Option<WindowRef>,
@@ -469,6 +478,7 @@ impl Window {
             leader: leader.unwrap_or(LEADER),
             overlay: None,
             back_to_chat: false,
+            closing: Vec::new(),
             colors,
             outer,
             last_scan: Instant::now(),
@@ -551,6 +561,18 @@ impl Window {
         let shown = self.pane().map(|pane| pane.window);
         let before = (self.panes.len(), self.active);
         self.panes.retain(|pane| !pane.link.closed());
+        // Ya terminadas: antes, otra lectura las volvería a dar por abiertas.
+        let panes = &self.panes;
+        let ended = |(window, ..): &mut (WindowRef, String, String)| {
+            !panes.iter().any(|pane| pane.window == *window)
+        };
+        let ended: Vec<_> = self.closing.extract_if(.., ended).collect();
+        for (_, agent, id) in &ended {
+            let _ = self.side.app().store.closed_on_purpose(agent, id);
+        }
+        if !ended.is_empty() {
+            self.side.touch();
+        }
         let (cols, rows) = (self.areas.pane.width, self.areas.pane.height);
         for (pid, socket) in self.host.sockets() {
             if self.panes.iter().any(|pane| pane.window.host_pid == pid) {
@@ -888,14 +910,46 @@ impl Window {
                 }
             }
             Action::Panel => self.panel(terminal)?,
-            Action::Close => {
-                if self.pane().is_some() {
-                    self.overlay = Some(Overlay::ConfirmClose);
-                }
-            }
+            Action::Close => self.close(),
             Action::Quit => self.quit = true,
         }
         Ok(())
+    }
+
+    /// Cierra la sesión que se muestra o, con el teclado en la barra, la que
+    /// está bajo el cursor. Pregunta si no consta que esté quieta.
+    fn close(&mut self) {
+        let window = match self.focus {
+            Focus::Chat => self.pane().map(|pane| pane.window),
+            Focus::Side => match self.side.selected().map(|row| row.live.as_ref()) {
+                Some(Some(live)) => live.window,
+                Some(None) => return self.say("esa sesión no está abierta"),
+                None => return,
+            },
+        };
+        let Some(pane) = self.panes.iter().find(|pane| Some(pane.window) == window) else {
+            return self.say("esa sesión está en otra terminal: ciérrala allá");
+        };
+        let window = pane.window;
+        // La etiqueta sola no basta: dice con qué se abrió, no lo que corre.
+        let row = self.row_in(pane);
+        let row = row.filter(|r| r.live.as_ref().is_some_and(|l| l.window == Some(window)));
+        let title = row.map_or_else(|| pane.name.clone(), |row| row.meta.title.clone());
+        match row.is_some_and(|row| self.side.app().at_rest(row)) {
+            true => self.kill(window, &title),
+            false => self.overlay = Some(Overlay::ConfirmClose { window, title }),
+        }
+    }
+
+    fn kill(&mut self, window: WindowRef, title: &str) {
+        let live = |row: &&Row| row.live.as_ref().is_some_and(|l| l.window == Some(window));
+        let session = self.side.rows().iter().find(live);
+        let session = session.map(|row| (window, row.meta.agent.clone(), row.meta.id.clone()));
+        if let Some(pane) = self.panes.iter_mut().find(|pane| pane.window == window) {
+            pane.link.kill();
+            self.closing.extend(session);
+            self.say(format!("cerrada: {}", truncate(title, 40)));
+        }
     }
 
     /// Tras pedir que se abra algo: se conecta y lo muestra sin esperar a la
@@ -962,6 +1016,7 @@ impl Window {
                 Want::Chat => self.set_focus(Focus::Chat),
                 Want::Panel => self.panel(terminal)?,
                 Want::Keys => self.overlay = Some(Overlay::Keys { page: 1 }),
+                Want::Close => self.close(),
                 // Desde la barra, la carpeta de siempre es la de la sesión
                 // bajo el cursor.
                 Want::New => {
@@ -1049,6 +1104,13 @@ impl Window {
                     let page = usize::from(self.focus == Focus::Side);
                     self.overlay = Some(Overlay::Keys { page });
                 }
+            }
+            return Ok(());
+        }
+        if CLOSE.matches(&key) {
+            // Dejarla pulsada no cierra una detrás de otra.
+            if key.kind == KeyEventKind::Press {
+                self.close();
             }
             return Ok(());
         }
@@ -1198,11 +1260,9 @@ impl Window {
                     None => self.overlay = Some(Overlay::Keys { page }),
                 }
             }
-            Overlay::ConfirmClose => {
-                if matches!(key.code, KeyCode::Char('s' | 'S' | 'y'))
-                    && let Some(pane) = self.pane_mut()
-                {
-                    pane.link.kill();
+            Overlay::ConfirmClose { window, title } => {
+                if matches!(key.code, KeyCode::Char('s' | 'S' | 'y')) {
+                    self.kill(window, &title);
                 }
             }
             Overlay::NewSession {
@@ -1493,8 +1553,8 @@ impl Window {
                 let agent = &self.agent_in(agent, *fixed, found.get(*at));
                 self.draw_where(frame, area, agent, input, found, *at, muted, accent, selected);
             }
-            Some(Overlay::ConfirmClose) => {
-                let title = truncate(&self.headline().0, 40);
+            Some(Overlay::ConfirmClose { title, .. }) => {
+                let title = truncate(title, 40);
                 let text =
                     format!(" ¿Cerrar «{title}»? Termina lo que corre ahí.  s sí · otra tecla no ");
                 let width = (text.chars().count() as u16).min(area.width);

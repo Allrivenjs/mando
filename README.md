@@ -234,6 +234,7 @@ mando mem                     # memoria de cada agente abierto
 mando limits                  # cuánto queda de los cupos de 5 horas y semanal
 mando peek bec8a5ea           # pantalla de una sesión abierta
 mando send bec8a5ea "continúa" --enter
+mando close bec8a5ea          # cierra la sesión y su terminal; se puede reanudar
 mando continua bec8a5ea 03:30 # escribe «continua» a esa hora (o +2h, o cuando vuelva el cupo)
 mando group /ruta/al/proyecto andes
 mando agent                   # con qué agente se abre lo nuevo: el de siempre y el de cada carpeta
@@ -324,6 +325,7 @@ panel (`ctrl+shift+[` y `ctrl+shift+]`).
 | `n` | sesión nueva en el proyecto y con el agente de la sesión bajo el cursor (en la ventana única pregunta en qué carpeta) |
 | `r` | restaurar lo que estaba abierto en el último apagado |
 | `c` · `C` | programar «continua» en la sesión elegida · quitarlo |
+| `x` | en la ventana única, cerrar la sesión elegida (se puede reanudar) |
 | `/` | buscar entre todas las sesiones |
 | `t` | alternar entre "en uso" y "recientes" (última semana) |
 | `f` | abrir el panel completo en otra pestaña |
@@ -735,7 +737,7 @@ tiene. Cómo se ve: `docs/vista/ventana-6-atajos.png`.
 | `n` | | sesión nueva: pregunta en qué carpeta |
 | `t` | | terminal suelta, en la carpeta de la sesión que se muestra |
 | `c` | | programar «continúa» en esta sesión |
-| `x` | | cerrar este panel (pregunta antes) |
+| `x` | `alt+x` | cerrar esta sesión: el agente y su terminal. Si el agente no está quieto, o no lo dice, pregunta antes |
 | `d` | | ver dos sesiones a la vez, o volver a una |
 | `/` · `y` | | buscar en lo escrito · copiar todo lo escrito |
 | `p` | | el panel completo: grupos, consumo y cupos |
@@ -743,6 +745,10 @@ tiene. Cómo se ve: `docs/vista/ventana-6-atajos.png`.
 | `:` | `F1` | la lista de comandos, que se filtra escribiendo |
 | `q` | | salir de mando; lo abierto sigue corriendo |
 | `?` | | pasa a las teclas de la barra y del chat, si no caben al lado |
+
+Cerrar una sesión no borra la conversación: se reanuda desde la barra o con
+`mando open`. Con el teclado en la barra, `x` y `alt+x` cierran la que está bajo
+el cursor sin entrar en ella.
 
 El número de cada sesión abierta va en la barra, al final de su título, y
 en la franja de arriba del chat (`2/4`). `ctrl+AvPág` y `ctrl+RePág` también
@@ -777,7 +783,7 @@ htop), los clics son para él: con `mayús` se los queda mando.
 Los comandos de `F1`: sesión nueva, terminal suelta en la carpeta de la
 sesión que se muestra, programar «continúa» para ella, buscar en lo escrito
 (`↵` o `↑` van al hallazgo anterior, `↓` al siguiente), copiar todo lo
-escrito, ver dos sesiones a la vez, el panel completo, cerrar el panel y
+escrito, ver dos sesiones a la vez, el panel completo, cerrar la sesión y
 salir.
 
 **Sesión nueva** (`n` en la barra, o `ctrl+espacio` y `n`) pregunta en qué

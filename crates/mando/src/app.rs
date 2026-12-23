@@ -880,6 +880,19 @@ impl App {
         next.copied().unwrap_or(current).to_string()
     }
 
+    /// Si se puede cerrar sin cortar nada: su agente dice que está quieto
+    /// ahora mismo y no le queda nada en marcha. Del que no lo dice, no se
+    /// sabe.
+    pub fn at_rest(&self, row: &Row) -> bool {
+        let same = |l: &&LiveRow| l.agent == row.meta.agent && l.id == row.meta.id;
+        let live = self.sync_live().unwrap_or_default();
+        if !live.iter().find(same).is_some_and(|l| l.status == STATUS_IDLE) {
+            return false;
+        }
+        let doing = self.adapter(&row.meta.agent).ok().and_then(|a| a.activity(&row.meta.source));
+        doing.is_none_or(|a| a.running.is_empty() && a.agents.is_empty())
+    }
+
     pub fn new_session(&self, cwd: &Path, agent: &str) -> Result<()> {
         let adapter = self.adapter(agent)?;
         let cmd = adapter.new_command(cwd);

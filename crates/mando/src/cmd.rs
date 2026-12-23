@@ -448,6 +448,57 @@ pub fn send(reference: &str, text: &str, enter: bool) -> Result<()> {
     app.host.send_text(window, &payload)
 }
 
+/// Cierra sesiones abiertas: el agente y su terminal. La conversación queda
+/// en disco. Una que no consta que esté quieta se cierra solo con permiso.
+pub fn close(references: &[String], yes: bool) -> Result<()> {
+    crate::team::only_who_leads()?;
+    let (app, rows) = reachable()?;
+    // Primero se comprueban todas: con una mal escrita no se cierra ninguna.
+    let mut chosen: Vec<(&Row, WindowRef)> = Vec::new();
+    for reference in references {
+        let row = app::find(&rows, reference)?;
+        let (_, window) = live_window(row)?;
+        if !chosen.iter().any(|(_, w)| *w == window) {
+            chosen.push((row, window));
+        }
+    }
+    let mut left = 0;
+    for (row, window) in chosen {
+        let title = &row.meta.title;
+        if !yes && !app.at_rest(row) && !sure(title)? {
+            println!("sigue abierta: {title}");
+            left += 1;
+            continue;
+        }
+        app.host.close(window)?;
+        // Hasta que termine, otra lectura la volvería a dar por abierta.
+        let end = Instant::now() + Duration::from_secs(3);
+        while Instant::now() < end
+            && app.host.list().is_ok_and(|all| all.iter().any(|w| w.window == window))
+        {
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        app.store.closed_on_purpose(&row.meta.agent, &row.meta.id)?;
+        println!("cerrada: {title} (reanudar: mando open {})", row.meta.tag());
+    }
+    if left > 0 && !std::io::stdin().is_terminal() {
+        bail!("no consta que estén quietas: para cerrarlas igual, agrega --yes");
+    }
+    Ok(())
+}
+
+fn sure(title: &str) -> Result<bool> {
+    use std::io::Write;
+    if !std::io::stdin().is_terminal() {
+        return Ok(false);
+    }
+    print!("«{title}» puede estar haciendo algo, y se cortaría. ¿Cerrarla? [s/N] ");
+    std::io::stdout().flush()?;
+    let mut answer = String::new();
+    std::io::stdin().read_line(&mut answer)?;
+    Ok(matches!(answer.trim(), "s" | "S" | "si" | "sí" | "y"))
+}
+
 /// En `mando continua`, la palabra que pide esperar al cupo del agente.
 const QUOTA_WORD: &str = "cupo";
 /// Cómo se reinicia el vigilante en este sistema.

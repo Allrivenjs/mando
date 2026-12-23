@@ -84,6 +84,16 @@ enum Cmd {
         #[arg(long)]
         enter: bool,
     },
+    /// Cierra sesiones abiertas, con su terminal. La conversación no se borra:
+    /// se puede reanudar. Pregunta si la sesión no está quieta
+    #[command(visible_alias = "cerrar")]
+    Close {
+        #[arg(required = true, value_name = "SESIÓN")]
+        sessions: Vec<String>,
+        /// Sin preguntar, aunque esté haciendo algo
+        #[arg(short, long)]
+        yes: bool,
+    },
     /// Programa que mando escriba «continua» en una sesión abierta, a una
     /// hora o cuando el agente vuelva a tener cupo. Sin sesión, lista lo programado
     Continua(ContinuaArgs),
@@ -494,6 +504,7 @@ fn main() -> ExitCode {
         Some(Cmd::Clean(args)) => clean::run(args),
         Some(Cmd::Peek { session, all }) => cmd::peek(&session, all),
         Some(Cmd::Send { session, text, enter }) => cmd::send(&session, &text.join(" "), enter),
+        Some(Cmd::Close { sessions, yes }) => cmd::close(&sessions, yes),
         Some(Cmd::Continua(args)) => cmd::continua(args),
         Some(Cmd::Lanzar(args)) => team::launch(args),
         Some(Cmd::Flujo { name, request, title, dir, json }) => {

@@ -79,7 +79,7 @@ fn codex_session() -> Option<String> {
 
 /// Quien hace una tarea entrega y lee; repartir y administrar es de quien la
 /// encargó. Así un encargo no se multiplica solo.
-fn only_who_leads() -> Result<()> {
+pub(crate) fn only_who_leads() -> Result<()> {
     match own_task() {
         Some(id) => bail!(
             "esta sesión hace la tarea {id}: no puede encargar ni administrar otras. Si hace \

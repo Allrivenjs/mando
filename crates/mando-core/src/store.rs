@@ -542,6 +542,13 @@ impl Store {
         Ok(())
     }
 
+    /// La persona cerró esta sesión: no es de las que cortó un apagado, así
+    /// que no se ofrece restaurarla.
+    pub fn closed_on_purpose(&self, agent: &str, id: &str) -> Result<()> {
+        self.conn.execute("DELETE FROM live WHERE agent = ?1 AND id = ?2", [agent, id])?;
+        self.remove_from_restore_set(agent, id)
+    }
+
     pub fn remove_from_restore_set(&self, agent: &str, id: &str) -> Result<()> {
         self.conn
             .execute("DELETE FROM restore_set WHERE agent = ?1 AND id = ?2", params![agent, id])?;

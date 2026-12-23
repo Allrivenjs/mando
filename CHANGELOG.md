@@ -5,6 +5,13 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+### Agregado
+
+- Cerrar una sesión con una tecla: `alt+x` cierra la que se ve y `x` en la barra
+  la que está bajo el cursor, con su terminal. Solo pregunta si el agente está
+  haciendo algo o no dice cómo está. También `mando close <sesión>` (o `mando
+  cerrar`). La conversación queda en disco y se puede reanudar.
+
 ## 0.1.4 — 2026-12-23
 
 ### Agregado

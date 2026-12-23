@@ -81,6 +81,7 @@ pub(crate) const KEYS: &[(&str, &str)] = &[
     ("n", "sesión nueva"),
     ("r", "restaurar"),
     ("c  C", "continua · quitarlo"),
+    ("x", "cerrar la sesión"),
     ("/", "buscar"),
     ("t", "en uso / recientes"),
     ("f", "panel completo"),
@@ -324,6 +325,8 @@ pub(crate) enum Want {
     Keys,
     /// Preguntar en qué carpeta abrir una sesión nueva.
     New,
+    /// Cerrar la sesión bajo el cursor.
+    Close,
 }
 
 pub(crate) struct Side {
@@ -1003,6 +1006,7 @@ impl Side {
                 // La ventana única pregunta antes: una letra escrita en el
                 // lado equivocado no se lleva todo de la vista.
                 KeyCode::Char('q') if self.hosted => self.mode = Mode::ConfirmQuit,
+                KeyCode::Char('x') if self.hosted => self.wants.push(Want::Close),
                 KeyCode::Char('q' | 'x') if !self.hosted => return true,
                 KeyCode::Up | KeyCode::Char('k') => self.move_selection(-1),
                 KeyCode::Down | KeyCode::Char('j') => self.move_selection(1),
