@@ -66,6 +66,12 @@ impl World {
         let var = |name: &str, value: PathBuf| (name.to_string(), value.display().to_string());
         let env = vec![
             var("HOME", path("home")),
+            // Donde guardan lo suyo los agentes de verdad: quien corre la prueba
+            // puede tenerlo en otra parte, y no es asunto de estas pruebas.
+            var("XDG_CONFIG_HOME", path("home").join(".config")),
+            var("XDG_DATA_HOME", path("home").join(".local/share")),
+            var("CLAUDE_CONFIG_DIR", path("home").join(".claude")),
+            var("GEMINI_CLI_HOME", path("home")),
             var("CODEX_HOME", path("home").join(".codex")),
             var("MANDO_DATA_DIR", path("data")),
             var("MANDO_CONFIG_DIR", path("config")),
@@ -90,6 +96,8 @@ impl World {
         Command::new(MANDO)
             .args(args)
             .current_dir(self.path("repo"))
+            // Por si las pruebas las corre un agente.
+            .env_remove("CODEX_THREAD_ID")
             .envs(self.env.iter().map(|(k, v)| (k, v)))
             .env_remove("MANDO_TASK")
             .stdin(Stdio::null())
@@ -317,4 +325,74 @@ fn the_guide_is_installed_without_stepping_on_another_skill() {
     world.ok(&["equipo", "iniciar"]);
     assert!(world.ok(&["equipo", "definiciones"]).contains("revisor"));
     assert!(world.fails(&["equipo", "iniciar"]).contains("ya existe"));
+}
+
+/// Codex corre sus órdenes encerradas en la carpeta y desde un servicio suyo:
+/// sin escribir en los datos de mando y sin las variables de su terminal.
+#[test]
+fn a_task_that_cannot_write_our_data_leaves_its_delivery_in_its_folder() {
+    let world = World::new("");
+    let data = world.dir.path().join("data");
+    let repo = world.dir.path().join("repo");
+    let left = repo.join(".mando/entregas/1");
+    // Una que ya estuviera ahí no vale.
+    std::fs::create_dir_all(left.parent().unwrap()).unwrap();
+    std::fs::write(&left, "done\nfalsa").unwrap();
+    world.ok(&["lanzar", "-a", "codex", "algo"]);
+    assert!(!left.exists());
+
+    let lock = |file: u32, dir: u32| {
+        for entry in std::fs::read_dir(&data).unwrap().flatten() {
+            if entry.file_name().to_string_lossy().starts_with("mando.db") {
+                let mode = std::fs::Permissions::from_mode(file);
+                std::fs::set_permissions(entry.path(), mode).unwrap();
+            }
+        }
+        std::fs::set_permissions(&data, std::fs::Permissions::from_mode(dir)).unwrap();
+    };
+    // Alguien la tiene abierta, como el vigilante.
+    let watcher = mando_core::store::Store::open(&data.join("mando.db")).unwrap();
+    lock(0o444, 0o555);
+    let brief = world.run(&["tarea", "1", "--encargo"]);
+    let done = world.run(&["listo", "1", "desde adentro"]);
+    lock(0o644, 0o755);
+    drop(watcher);
+    assert!(brief.status.success() && said(&brief).contains("algo"), "{}", said(&brief));
+    assert!(done.status.success() && left.exists(), "{}", said(&done));
+
+    let got = world.ok(&["esperar", "1", "--max", "5"]);
+    assert!(got.contains("desde adentro") && got.contains("lista"), "{got}");
+    assert!(!left.exists());
+}
+
+#[test]
+fn a_flow_can_be_given_a_title() {
+    let world = World::new("");
+    world.ok(&["flujo", "revision", "--titulo", "envíos", "un encargo que empieza largo"]);
+    let list = world.ok(&["equipo"]);
+    assert!(list.contains("una: envíos") && list.contains("junta: envíos"), "{list}");
+}
+
+#[test]
+fn a_codex_task_is_known_by_its_conversation_and_told_its_instance() {
+    let mut world = World::new("");
+    world.env.push(("MANDO_INSTANCE".into(), "otra".into()));
+    world.ok(&["lanzar", "-a", "codex", "algo"]);
+    assert!(world.noted("1").contains("mando --instance otra listo 1"), "{}", world.noted("1"));
+
+    let db = world.dir.path().join("data/mando.db");
+    let store = mando_core::store::Store::open(&db).unwrap();
+    store.set_task_session(1, "codex:hilo-1").unwrap();
+    world.env.push(("CODEX_THREAD_ID".into(), "hilo-1".into()));
+    let refused = world.run(&["lanzar", "otra más"]);
+    assert!(!refused.status.success() && said(&refused).contains("tarea 1"), "{}", said(&refused));
+    // Quien no hace una tarea sí puede, y queda como quien la encargó.
+    world.env.push(("CODEX_THREAD_ID".into(), "hilo-2".into()));
+    world.ok(&["lanzar", "otra más"]);
+    let parent = store.tasks(0).unwrap().iter().find(|t| t.id == 2).unwrap().parent.clone();
+    assert_eq!(parent.as_deref(), Some("codex:hilo-2"));
+}
+
+fn said(out: &Output) -> String {
+    format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr))
 }

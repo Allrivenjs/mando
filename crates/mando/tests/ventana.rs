@@ -128,6 +128,13 @@ impl World {
         let var = |name: &str, value: PathBuf| (name.to_string(), value.display().to_string());
         let env = vec![
             var("HOME", path("home")),
+            // Donde guardan lo suyo los agentes de verdad: quien corre la prueba
+            // puede tenerlo en otra parte, y no es asunto de estas pruebas.
+            var("XDG_CONFIG_HOME", path("home").join(".config")),
+            var("XDG_DATA_HOME", path("home").join(".local/share")),
+            var("CLAUDE_CONFIG_DIR", path("home").join(".claude")),
+            var("GEMINI_CLI_HOME", path("home")),
+            var("CODEX_HOME", path("home").join(".codex")),
             var("MANDO_DATA_DIR", path("data")),
             var("MANDO_CONFIG_DIR", path("config")),
             ("PATH".to_string(), search),

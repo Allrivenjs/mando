@@ -27,6 +27,10 @@ una persona. Con `--alguna` vuelve en cuanto termine la primera.
 - `--despues 12` espera a que la 12 esté lista y recibe lo que entregó.
   `--en 12` además trabaja en su carpeta.
 - `--dir`, `--formato`, `--skill`, `--modelo` y `--titulo` ajustan lo demás.
+- En un flujo, todos los pasos reciben el mismo encargo, cada uno con lo que le
+  toca según su rol: escribe solo el objetivo. En `desarrollo`, las pruebas y la
+  revisión trabajan en la copia del código. Ponle `--titulo`: da nombre a los
+  pasos y a la rama.
 - Un encargo largo va por la entrada: `mando lanzar -r autor - <<'FIN'`.
 - `--json` en `lanzar`, `flujo`, `equipo`, `tarea` y `esperar`.
 

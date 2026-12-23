@@ -6,7 +6,7 @@
 //! llama a mando (encarga, espera o entrega). Tras un reinicio no se abre
 //! ningún agente solo.
 
-use crate::app::App;
+use crate::app::{App, db_path};
 use crate::cmd::print_table;
 use crate::nudge::{deliver, limits_of};
 use crate::{DoneArgs, LaunchArgs, TeamCmd, WaitArgs};
@@ -17,7 +17,7 @@ use mando_core::host::{HostWindow, OpenRequest, TerminalHost, WindowRef};
 use mando_core::nudge::{clean_text, out_of_quota};
 use mando_core::proc;
 use mando_core::shell;
-use mando_core::store::LiveRow;
+use mando_core::store::{LiveRow, Store};
 use mando_core::task::{ENV_TASK, Task, TaskState};
 use mando_core::team::{self, PLACEHOLDER, PROJECT_DIR, Team, valid_model};
 use mando_core::util::{fmt_tokens, home, now_ms, plain, rel_time, tildify, truncate, which};
@@ -37,6 +37,8 @@ const START_GRACE_MS: i64 = 60_000;
 const ENV_GRACE: &str = "MANDO_TASK_GRACE_MS";
 /// Hasta cuándo se recuerdan las que terminaron.
 const KEEP_MS: i64 = 30 * 24 * 3_600_000;
+/// Donde Codex dice qué conversación corre una orden.
+const ENV_CODEX_THREAD: &str = "CODEX_THREAD_ID";
 /// Con estas variables dice un agente que lo que corre va encerrado. Lo que
 /// se abriera desde ahí nacería igual de encerrado.
 const SANDBOX_ENV: [&str; 3] =
@@ -59,7 +61,20 @@ const TITLE_MAX: usize = 60;
 
 /// La tarea que hace esta sesión, si mando la abrió para una.
 fn own_task() -> Option<i64> {
-    std::env::var(ENV_TASK).ok()?.parse().ok()
+    if let Some(id) = std::env::var(ENV_TASK).ok().and_then(|id| id.parse().ok()) {
+        return Some(id);
+    }
+    let session = codex_session()?;
+    let marks = Store::open_to_read(&db_path()).ok()?.task_marks().ok()?;
+    marks.iter().rev().find(|t| t.session.as_ref() == Some(&session)).map(|t| t.id)
+}
+
+/// La conversación de Codex que corre esta orden, si es una. Codex puede
+/// correrlas desde un servicio suyo, que no es hijo de su terminal ni recibe
+/// las variables de ella: solo queda lo que él mismo dice.
+fn codex_session() -> Option<String> {
+    let id = std::env::var(ENV_CODEX_THREAD).ok().filter(|id| !id.is_empty())?;
+    Some(format!("codex:{id}"))
 }
 
 /// Quien hace una tarea entrega y lee; repartir y administrar es de quien la
@@ -76,6 +91,10 @@ fn only_who_leads() -> Result<()> {
 
 /// La sesión de agente desde la que se llamó a mando, como `agente:id`.
 fn caller(app: &App, live: &[LiveRow]) -> Option<String> {
+    caller_above(app, live).or_else(codex_session)
+}
+
+fn caller_above(app: &App, live: &[LiveRow]) -> Option<String> {
     let mut pid = std::process::id();
     for _ in 0..ANCESTORS_MAX {
         let info = proc::info(pid)?;
@@ -218,6 +237,9 @@ fn look(app: &App) -> Result<Board> {
             }
             continue;
         };
+        if collect(app, task, now)? {
+            continue;
+        }
         let row = live.iter().find(|l| l.window == Some(window) && l.agent == task.agent);
         if let Some(row) = row {
             let session = format!("{}:{}", row.agent, row.id);
@@ -292,14 +314,71 @@ fn turn(app: &App) -> Result<Board> {
 
 /// Cómo se llama a mando desde la sesión de una tarea: por su nombre o, si
 /// ese es otro (o no está en PATH), por la ruta del que la abrió.
+///
+/// La instancia va escrita: la variable que la dice no siempre llega a lo que
+/// corre el agente, y sin ella la orden iría a parar al mando principal.
 fn mando() -> String {
     let real = |path: PathBuf| path.canonicalize().ok();
-    match crate::app::own_exe().ok().and_then(real) {
+    let name = match crate::app::own_exe().ok().and_then(real) {
         Some(exe) if which("mando").and_then(real) != Some(exe.clone()) => {
             plain(exe).display().to_string()
         }
         _ => "mando".into(),
+    };
+    match config::instance() {
+        Some(instance) => format!("{name} --instance {instance}"),
+        None => name,
     }
+}
+
+/// Dónde deja su entrega quien no puede escribir en los datos de mando: en la
+/// raíz de la carpeta donde trabaja, que es lo que sí puede tocar. `None` si
+/// esa ruta lleva fuera de ella.
+fn left_at(dir: &Path, id: i64) -> Option<PathBuf> {
+    let root = dir.ancestors().find(|d| d.join(".git").exists()).unwrap_or(dir);
+    let folder = root.join(PROJECT_DIR).join("entregas");
+    let inside = match folder.canonicalize() {
+        Ok(real) => real.starts_with(root.canonicalize().ok()?),
+        Err(_) => true,
+    };
+    inside.then(|| folder.join(id.to_string()))
+}
+
+fn leave(id: i64, to: TaskState, text: &str) -> Result<PathBuf> {
+    let store = Store::open_to_read(&db_path());
+    let tasks = store.and_then(|store| store.tasks(0)).unwrap_or_default();
+    let dir = match tasks.iter().find(|t| t.id == id) {
+        Some(task) => task.place().to_path_buf(),
+        None => std::env::current_dir()?,
+    };
+    let file = left_at(&dir, id).context("la carpeta .mando/entregas lleva fuera del proyecto")?;
+    let folder = file.parent().context("no hay dónde dejarla")?;
+    std::fs::create_dir_all(folder)?;
+    std::fs::write(folder.join(".gitignore"), "*\n")?;
+    // De una vez: quien la recoja no puede ver media.
+    let half = folder.join(format!("{id}.a-medias"));
+    std::fs::write(&half, format!("{}\n{text}", to.as_str()))?;
+    std::fs::rename(&half, &file)?;
+    Ok(file)
+}
+
+/// Recoge lo que dejó con [`leave`] quien hace una tarea.
+fn collect(app: &App, task: &Task, now: i64) -> Result<bool> {
+    let Some(file) = left_at(task.place(), task.id) else { return Ok(false) };
+    let fits = |m: std::fs::Metadata| m.is_file() && m.len() <= (RESULT_MAX * 4 + 64) as u64;
+    if !std::fs::symlink_metadata(&file).is_ok_and(fits) {
+        return Ok(false);
+    }
+    let Ok(left) = std::fs::read_to_string(&file) else { return Ok(false) };
+    let (state, text) = left.split_once('\n').unwrap_or_default();
+    let to = match TaskState::parse(state) {
+        TaskState::Done => TaskState::Done,
+        _ => TaskState::Failed,
+    };
+    let text: String = text.chars().take(RESULT_MAX).collect();
+    let taken = app.store.finish_task(task.id, TaskState::Running, to, Some(&text), None, now)?;
+    let _ = std::fs::remove_file(&file);
+    Ok(taken)
 }
 
 /// Todo lo que recibe quien hace la tarea: el encargo, lo que entregaron las
@@ -372,6 +451,10 @@ fn start(app: &App, board: &Board, task: &Task) -> Result<()> {
     };
     if !workdir.is_dir() {
         bail!("la carpeta ya no existe: {}", workdir.display());
+    }
+    // Una entrega que ya estuviera ahí no es de esta vez.
+    if let Some(old) = left_at(&workdir, task.id) {
+        let _ = std::fs::remove_file(old);
     }
     let shell = shell::pick(&app.cfg.terminal.shell);
     let posix = !app.cfg.terminal.launch_via_shell || shell::kind_of(&shell) == shell::Kind::Posix;
@@ -697,7 +780,13 @@ pub fn launch(args: LaunchArgs) -> Result<()> {
 }
 
 /// Encarga todos los pasos de un flujo. Sin nombre, muestra los que hay.
-pub fn flow(name: Option<&str>, words: &[String], dir: Option<&Path>, json: bool) -> Result<()> {
+pub fn flow(
+    name: Option<&str>,
+    words: &[String],
+    title: Option<&str>,
+    dir: Option<&Path>,
+    json: bool,
+) -> Result<()> {
     let cwd = folder(dir)?;
     let team = Team::load(&config::config_dir(), &cwd)?;
     let Some(name) = name else {
@@ -711,7 +800,7 @@ pub fn flow(name: Option<&str>, words: &[String], dir: Option<&Path>, json: bool
         bail!("falta el encargo: mando flujo {name} \"qué hay que hacer\"");
     }
     let app = App::load_embedded()?;
-    let headline = request.lines().next().unwrap_or_default();
+    let headline = title.unwrap_or_else(|| request.lines().next().unwrap_or_default());
     let mut tasks = Vec::with_capacity(flow.steps.len());
     // Todavía sin número: -1 es el primer paso, -2 el segundo.
     let place =
@@ -840,8 +929,16 @@ fn close_finished() -> Result<()> {
 }
 
 pub fn show(id: i64, brief: bool, json: bool) -> Result<()> {
-    let app = App::load_embedded()?;
-    let board = look(&app)?;
+    let board = match App::load_embedded().and_then(|app| look(&app)) {
+        // Quien hace la tarea puede no tener permiso de escribir ahí, pero sí
+        // de leer su encargo.
+        Err(e) if Store::not_writable(&e) => Board {
+            tasks: Store::open_to_read(&db_path())?.tasks(0)?,
+            seen: HashMap::new(),
+            live: Vec::new(),
+        },
+        other => other?,
+    };
     let task = board.task(id)?;
     if brief {
         println!("{}", full_brief(&board, task));
@@ -972,14 +1069,28 @@ pub fn done(args: DoneArgs) -> Result<()> {
         bail!("falta lo que entregas: mando listo {id} \"…\"");
     }
     let text: String = text.chars().take(RESULT_MAX).collect();
-    let app = App::load_embedded()?;
     let to = if args.failed { TaskState::Failed } else { TaskState::Done };
     let now = now_ms();
     // También vale para una que se dio por perdida, y para corregir la entrega.
-    let mut taken = false;
-    for from in [TaskState::Running, TaskState::Failed, TaskState::Done] {
-        taken = taken || app.store.finish_task(id, from, to, Some(&text), None, now)?;
-    }
+    let deliver = || -> Result<(App, bool)> {
+        let app = App::load_embedded()?;
+        let mut taken = false;
+        for from in [TaskState::Running, TaskState::Failed, TaskState::Done] {
+            taken = taken || app.store.finish_task(id, from, to, Some(&text), None, now)?;
+        }
+        Ok((app, taken))
+    };
+    let (app, taken) = match deliver() {
+        Err(e) if Store::not_writable(&e) => {
+            let file = leave(id, to, &text)?;
+            println!(
+                "entregada la tarea {id}: quedó en {} y mando la recoge cuando la esperen",
+                file.display()
+            );
+            return Ok(());
+        }
+        other => other?,
+    };
     if !taken {
         let board = look(&app)?;
         bail!("la tarea {id} está {}: no hay nada que entregar", board.label(board.task(id)?));

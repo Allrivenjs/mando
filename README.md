@@ -639,6 +639,10 @@ Límites:
   como «te espera» y lo respondes tú. Eso incluye el `mando listo` con que
   entrega: en Claude Code puedes permitirlo con `Bash(mando listo:*)`. No
   permitas `mando` entero: ahí cabe `mando clean`.
+- Codex corre sus órdenes encerradas en la carpeta y no puede escribir en los
+  datos de mando. Su entrega queda en `.mando/entregas` de esa carpeta y mando
+  la recoge cuando alguien la espera. Si es Codex quien encarga, tendrá que
+  pedirte permiso para correr `mando lanzar` fuera de su encierro.
 - Las copias aparte quedan en `.mando/aparte/<nº>`, en su rama. mando no las
   fusiona ni las borra (`git worktree remove <carpeta>`).
 - Solo Claude Code dice si está ocupado, quieto o esperando. De los demás se

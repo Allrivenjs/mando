@@ -25,6 +25,10 @@ Lo notable de cada versión. El formato sigue
 
 ### Corregido
 
+- `mando send` y `mando peek` llegan también a una sesión recién abierta, que
+  todavía no tiene ningún mensaje.
+- Quien hace una tarea la entrega aunque su agente no le deje escribir en los
+  datos de mando, como Codex, y en la instancia que la encargó.
 - Un agente abierto desde la terminal de otro, dentro de la ventana de mando,
   ya no hereda las variables de esa conversación.
 

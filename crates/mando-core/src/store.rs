@@ -162,6 +162,24 @@ impl Store {
         Self::init(conn)
     }
 
+    /// Para mirar sin escribir nada, desde donde no se puede escribir.
+    pub fn open_to_read(path: &Path) -> Result<Store> {
+        let conn = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .with_context(|| format!("no se pudo abrir {}", path.display()))?;
+        conn.busy_timeout(Duration::from_secs(5))?;
+        Ok(Store { conn })
+    }
+
+    /// Si algo falló porque desde aquí no se puede escribir en la base: pasa
+    /// en las órdenes que un agente corre encerradas en su carpeta.
+    pub fn not_writable(error: &anyhow::Error) -> bool {
+        use rusqlite::ErrorCode::{CannotOpen, ReadOnly};
+        error.chain().any(|cause| {
+            let code = cause.downcast_ref::<rusqlite::Error>().and_then(|e| e.sqlite_error_code());
+            matches!(code, Some(CannotOpen | ReadOnly))
+        })
+    }
+
     pub fn in_memory() -> Result<Store> {
         Self::init(Connection::open_in_memory()?)
     }

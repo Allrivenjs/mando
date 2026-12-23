@@ -110,6 +110,7 @@ impl World {
             .envs(self.env.iter().map(|(name, value)| (name.as_str(), value.as_str())))
             // Por si la prueba la corre un agente que hace una tarea.
             .env_remove("MANDO_TASK")
+            .env_remove("CODEX_THREAD_ID")
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())

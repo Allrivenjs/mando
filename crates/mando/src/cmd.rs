@@ -416,8 +416,23 @@ fn live_window(row: &Row) -> Result<(&LiveRow, mando_core::host::WindowRef)> {
     Ok((live, window))
 }
 
+/// Las sesiones, y también las abiertas que todavía no tienen ningún mensaje:
+/// el índice no las conoce, pero es cuando hace falta escribirles el primero.
+fn reachable() -> Result<(App, Vec<Row>)> {
+    let (app, mut rows) = fresh()?;
+    for live in app.sync_live()?.iter().filter(|l| l.window.is_some()) {
+        if rows.iter().any(|r| r.meta.agent == live.agent && r.meta.id == live.id) {
+            continue;
+        }
+        if let Some(group) = app.resolver.resolve(&live.cwd) {
+            rows.push(Row::unindexed(live, group, now_ms()));
+        }
+    }
+    Ok((app, rows))
+}
+
 pub fn peek(reference: &str, all: bool) -> Result<()> {
-    let (app, rows) = fresh()?;
+    let (app, rows) = reachable()?;
     let (_, window) = live_window(app::find(&rows, reference)?)?;
     print!("{}", app.host.read_text(window, all)?);
     Ok(())
@@ -427,7 +442,7 @@ pub fn send(reference: &str, text: &str, enter: bool) -> Result<()> {
     if text.is_empty() && !enter {
         bail!("nada que enviar");
     }
-    let (app, rows) = fresh()?;
+    let (app, rows) = reachable()?;
     let (_, window) = live_window(app::find(&rows, reference)?)?;
     let payload = if enter { format!("{text}\r") } else { text.to_string() };
     app.host.send_text(window, &payload)

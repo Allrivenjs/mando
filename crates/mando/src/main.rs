@@ -96,6 +96,10 @@ enum Cmd {
         name: Option<String>,
         /// Qué hay que hacer; `-` lo lee de la entrada
         request: Vec<String>,
+        /// Cómo se llama en la lista y en su rama (por defecto, como empieza
+        /// el encargo)
+        #[arg(long = "titulo", value_name = "TÍTULO")]
+        title: Option<String>,
         #[arg(long, value_name = "CARPETA")]
         dir: Option<PathBuf>,
         #[arg(long)]
@@ -492,8 +496,8 @@ fn main() -> ExitCode {
         Some(Cmd::Send { session, text, enter }) => cmd::send(&session, &text.join(" "), enter),
         Some(Cmd::Continua(args)) => cmd::continua(args),
         Some(Cmd::Lanzar(args)) => team::launch(args),
-        Some(Cmd::Flujo { name, request, dir, json }) => {
-            team::flow(name.as_deref(), &request, dir.as_deref(), json)
+        Some(Cmd::Flujo { name, request, title, dir, json }) => {
+            team::flow(name.as_deref(), &request, title.as_deref(), dir.as_deref(), json)
         }
         Some(Cmd::Equipo { cmd, todo, json }) => team::team(cmd, todo, json),
         Some(Cmd::Tarea { task, pantalla: true, .. }) => team::screen(task),
