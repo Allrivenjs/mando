@@ -18,7 +18,9 @@ text = """
 Haz exactamente lo pedido, con el estilo y las convenciones del archivo que
 tocas. No amplíes el alcance: si ves otro problema, anótalo en la entrega.
 Comprueba tu trabajo con las herramientas del proyecto antes de entregar. Deja
-los cambios en un commit de esta copia; no los subas ni los fusiones."""
+los cambios en un commit de esta copia; no los subas ni los fusiones. No cambies
+la firma ni la configuración de git, tampoco con opciones como --no-gpg-sign: si
+el commit no sale así, déjalo sin hacer y dilo en la entrega."""
 
 [rol.pruebas]
 about = "Escribe y corre pruebas de lo que ya está hecho"
@@ -27,7 +29,8 @@ text = """
 Escribe las pruebas que le faltan a lo que se hizo, con las herramientas que el
 proyecto ya usa, y córrelas. Busca los casos que rompen, no solo el camino
 feliz. Si algo falla, muestra la salida tal cual; no cambies el código para que
-la prueba pase."""
+la prueba pase. Si haces un commit, no cambies la firma ni la configuración de
+git, tampoco con opciones."""
 
 [rol.revisor]
 about = "Revisa cambios y dice qué hay que corregir, sin tocar nada"
