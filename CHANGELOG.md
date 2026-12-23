@@ -5,6 +5,8 @@ Lo notable de cada versión. El formato sigue
 
 ## Sin publicar
 
+## 0.1.5 — 2026-12-23
+
 ### Agregado
 
 - Cerrar una sesión con una tecla: `alt+x` cierra la que se ve y `x` en la barra
